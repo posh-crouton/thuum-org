@@ -1,0 +1,992 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+    				<title>Thuum.org - The Dragon Language Dictionary</title>
+                <link rel="stylesheet" href="assets/style5.min.css%3Fv=4.css"  />
+        <link rel="stylesheet" href="assets/jquery-ui.css"  />
+        <meta http-equiv="Content-Type" content="text/html" charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="mobile-web-app-capable" content="yes">
+                	<meta name="description" content="Browse and learn the dragon language of Skyrim, with translator and search tool, and detailed dictionary entries.">
+                <meta property="og:image" content="https://www.thuum.org/assets/images/og.jpg" />
+        			<meta property="og:description" content="Browse and learn the dragon language of Skyrim, with translator and search tool, and detailed dictionary entries." />
+        		<link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:700' rel='stylesheet' type='text/css'>
+
+	</head>
+    
+        
+    <body>
+   <script type="text/javascript" 
+   src="assets/jquery-1.10.2.min.js"></script>
+	<script src="assets/jquery-ui.js"></script>
+<script type="text/javascript">
+$(function() {
+    $( document ).tooltip();
+});
+
+	<!-- Google Analytics -->
+	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+	
+	ga('create', 'UA-37351553-1', 'auto');
+	
+		
+	ga('send', 'pageview');
+	<!-- End Google Analytics -->
+
+
+</script>
+
+
+
+ <div class="container">
+ <div class="mobilenav">
+        	<div class="dropdown">
+            	<img id="nav-dropdown" src="assets/images/mobile-nav-icon.png" />
+            </div>
+            <div id="nav-main" class="nav-list">
+            	<a href="index.php.html">
+                    <div class="nav-item"><p>Home</p></div>
+                </a>
+                
+				                
+                <div class="nav-item up"><p>Language</p></div>
+                <div class="nav-list">
+                    <div class="nav-item up"><p>Dictionary</p></div>
+                    <div class="nav-list">
+                        <a href="dictionary.php%3Fletter=A.html">
+                            <div class="nav-item"><p>Dragon-English</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=english.html">
+                            <div class="nav-item"><p>English-Dragon</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;lang=deutsch.html">
+                            <div class="nav-item"><p>Drachen-Deutsch</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=deutsch.html">
+                            <div class="nav-item"><p>Drachen-Deutsch</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;lang=francais.html">
+                            <div class="nav-item"><p>Dragon-Français</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=francais.html">
+                            <div class="nav-item"><p>Français-Dragon</p></div>
+                        </a>
+                    </div>
+                    <div class="nav-item up"><p>Legacy Dictionary</p></div>
+                    <div class="nav-list">
+                        <a href="dictionary-legacy.php%3Fletter=A.html">
+                            <div class="nav-item"><p>Dragon-English</p></div>
+                        </a>
+                  		<a href="dictionary-legacy.php%3Fletter=A&amp;mode=english.html">
+                            <div class="nav-item"><p>English-Dragon</p></div>
+                        </a>
+                  		<a href="translate-legacy.php.html">
+                            <div class="nav-item"><p>Legacy Translator</p></div>
+                        </a>
+                  		<a href="search-legacy.php.html">
+                            <div class="nav-item"><p>Legacy Search</p></div>
+                        </a>
+                    </div>
+                    <a href="lesson1.php.html">
+                        <div class="nav-item"><p>Alphabet</p></div>
+                    </a>
+                    <a href="translate.php.html">
+                        <div class="nav-item"><p>Translator</p></div>
+                    </a>
+                    <a href="lesson1.php.html#3">
+                        <div class="nav-item"><p>Transcriber</p></div>
+                    </a>
+                    <a href="search.php.html">
+                        <div class="nav-item"><p>Search</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>Learn</p></div>
+                <div class="nav-list">
+                    <a href="lessons.php.html">
+                        <div class="nav-item"><p>Lessons</p></div>
+                    </a>
+                    <a href="library.php.html">
+                        <div class="nav-item"><p>Library</p></div>
+                    </a>
+                    <a href="https://www.memrise.com/course/183924/dovahzul-canon/">
+                        <div class="nav-item"><p>Memrise Course</p></div>
+                    </a>
+                    <a href="sikaav/index.html">
+                        <div class="nav-item"><p>Sikaav</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>Community</p></div>
+                <div class="nav-list">
+                    <a href="forums.php.html">
+                        <div class="nav-item"><p>Forums</p></div>
+                    </a>
+                    <a href="questions.php.html">
+                        <div class="nav-item"><p>Question Board</p></div>
+                    </a>
+					                    <a href="viewthread.php%3Fthread=390.html">
+                        <div class="nav-item"><p>Pel Pals</p></div>
+                    </a>
+                    <a href="memberslist.php.html">
+                        <div class="nav-item"><p>Members List</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>About</p></div>
+                <div class="nav-list">
+                    <a href="about.php.html">
+                        <div class="nav-item"><p>About Thuum.org</p></div>
+                    </a>
+                    <a href="faq.php.html">
+                        <div class="nav-item"><p>FAQ</p></div>
+                    </a>
+                </div>
+                <a href="library.php.html">
+                    <div class="nav-item"><p>Library</p></div>
+                </a>
+                <a href="sitemap.php.html">
+                    <div class="nav-item"><p>Site Map</p></div>
+                </a>
+                                <a href="login.php.html">
+                    <div class="nav-item"><p>Login</p></div>
+                </a>
+                            </div>
+        </div>
+        
+        <div class="headingbar">
+        	<a href="message.php%3Fto=1.html" class="heading-content">
+            	<div class="square square-large square-t"></div>
+        		<h1>Thuum.org</h1>
+                <p>A community for the dragon language of <em>The Elder Scrolls V: Skyrim</em></p>
+            </a>
+        </div>
+        
+        <div class="mobile-header">
+        	<h1>Thuum.org</h1>
+            <p>A community for the dragon language of <em>The Elder Scrolls V: Skyrim</em></p>
+        </div>
+  <div class="content">
+<ul class="topnav">
+    <li><a href="index.php.html">Home</a></li>
+    <li>
+        <a href="dictionary.php%3Fletter=A.html">Language</a>
+        <ul class="subnav">
+            <li><a href="dictionary.php%3Fletter=A.html">Dictionary
+            <img src="assets/images/subscribed.png" style="position:relative; left:52px; top: 3px; border:0px;"/>
+            </a>
+                <ul class="subsubnav">
+                    <li><a href="dictionary.php%3Fletter=A.html">Dragon-English</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=english.html">English-Dragon</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;lang=deutsch.html">Drachen-Deutsch</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=deutsch.html">Deutsch-Drachen</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;lang=francais.html">Dragon-Français</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=francais.html">Français-Dragon</a></li>
+                </ul>
+            </li>
+            <li><a href="dictionary-legacy.php%3Fletter=A.html">Legacy Dictionary
+            <img src="assets/images/subscribed.png" style="position:relative; left:5px; top: 3px; border:0px;"/>
+            </a>
+                <ul class="subsubnav">
+                    <li><a href="dictionary-legacy.php%3Fletter=A.html">Dragon-English</a></li>
+                    <li><a href="dictionary-legacy.php%3Fletter=A&amp;mode=english.html">English-Dragon</a></li>
+                    <li><a href="translate-legacy.php.html">Legacy Translator</a></li>
+                    <li><a href="search-legacy.php.html">Legacy Search</a></li>
+                </ul>
+            </li>
+            <li><a href="lesson1.php.html">Alphabet</a></li>
+            <li><a href="translate.php.html">Translator</a></li>
+            <li><a href="lesson1.php.html#3">Transcriber</a></li>
+            <li><a href="search.php.html">Search</a></li>
+        </ul>
+    </li>
+    <li>
+        <a href="lessons.php.html">Learn</a>
+        <ul class="subnav">
+            <li><a href="lessons.php.html">Lessons</a></li>
+            <li><a href="library.php.html">Library</a></li>
+            <li><a href="postsbyauthor.php%3Fauthor=1359.html#">Games
+            <img src="assets/images/subscribed.png" style="position:relative; left:40px; top: 3px; border:0px;"/></a>
+            	<ul class="subsubnav">
+                	<li><a href="sikaav/index.html">Sikaav</a></li>
+                	<li><a href="forelnaar/index.html">Forelnaar</a></li>
+                    <li><a href="labyrinth.php.html">The Labyrinth</a></li>
+                </ul>
+            </li>
+            <li><a href="https://www.memrise.com/course/183924/dovahzul-canon/">Memrise Course</a></li>
+    	</ul>
+    </li>
+    <li>
+        <a href="forums.php.html">Community</a>
+        <ul class="subnav">
+            <li><a href="forums.php.html">Forums
+				<img src="assets/images/subscribed.png" style="position:relative; left:50px; top: 3px; border:0px;"/></a>
+                    <ul class="subsubnav">
+                        <li><a href="viewforum.php%3Fforum=2.html">Rules, FAQ & Help</a></li>
+                        <li><a href="viewforum.php%3Fforum=3.html">Site Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=4.html">Dragon Language Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=5.html">The Elder Scrolls General Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=10.html">International Translation Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=14.html">Roleplay Forum</a></li>
+                        <li><a href="viewforum.php%3Fforum=6.html">The Hearth</a></li>
+                    </ul>
+                </li>
+            <li><a href="questions.php.html">Question Board</a></li>
+                            <li><a href="viewthread.php%3Fthread=390.html">Pel Pals</a></li>
+            <li><a href="memberslist.php.html">Members List</a></li>
+        </ul>
+    </li>
+    <li>
+    	<a href="about.php.html">About</a>
+        <ul class="subnav">
+            <li><a href="about.php.html">About Thuum.org</a></li>
+            <li><a href="faq.php.html">FAQ</a></li>
+        </ul>
+    </li>
+    <li>
+    	<a href="sitemap.php.html">Site Map</a>
+    </li>
+       
+              
+    	<li><a href="login.php%3Ferror=0.html">Login</a></li>  
+            </ul>
+    <div id="maincolumn">
+<script type="text/javascript">
+
+$(document).ready(function(){	
+	$("ul.topnav li ").mouseover(function() { //When trigger is clicked...
+		
+		//Following events are applied to the subnav itself (moving subnav up and down)
+		$(this).find("ul.subnav").show(); //Drop down the subnav on click
+
+		$(this).hover(function() {
+		}, function(){	
+			$(this).parent().find("ul.subnav").hide(); //When the mouse hovers out of the subnav, move it back up
+		});
+
+		//Following events are applied to the trigger (Hover events for the trigger)
+		}).hover(function() { 
+			$(this).addClass("subhover"); //On hover over, add class "subhover"
+		}, function(){	//On Hover Out
+			$(this).removeClass("subhover"); //On hover out, remove class "subhover"
+	});
+	
+	$(".subnav li ").mouseover(function() { //When trigger is clicked...
+		
+		//Following events are applied to the subnav itself (moving subnav up and down)
+		$(this).find("ul.subsubnav").show(); //Drop down the subnav on click
+
+		$(this).hover(function() {
+		}, function(){	
+			$(this).parent().find("ul.subsubnav").hide(); //When the mouse hovers out of the subnav, move it back up
+		});
+
+		//Following events are applied to the trigger (Hover events for the trigger)
+		}).hover(function() { 
+			$(this).addClass("subhover"); //On hover over, add class "subhover"
+		}, function(){	//On Hover Out
+			$(this).removeClass("subhover"); //On hover out, remove class "subhover"
+	});
+	
+	$("#nav-dropdown").click(function(){
+		if($("#nav-main").css("display") == "none"){
+			$("#nav-main").slideDown(250);
+		} else{
+			$("#nav-main").slideUp(250);
+		}
+	});
+	
+	$(".nav-item").click(function(){
+		$list = $(this).next();
+		if($list.attr("class") == "nav-list"){
+			if($list.css("display") == "none"){
+				$(this).removeClass("up");
+				$(this).addClass("down");
+				$list.slideDown(250);
+			} else{
+				$(this).removeClass("down");
+				$(this).addClass("up");
+				$list.slideUp(250);
+			}
+		}
+	});
+	
+	$(".notification-link").click(function(e){
+		e.preventDefault();
+		
+		$('<div id="modal"></div>').appendTo('body')
+			.html('<div id="content"><div id="msg-form"><p>Getting notifications...</p></div></div>')
+			.dialog({
+				modal: true, title: '', zIndex: 10000, autoOpen: true,
+				width: '480', resizable: false,
+				close: function (event, ui) {
+					$(this).remove();
+				}
+			});
+		
+		$.ajax({
+		   type: "POST",
+		   url: "ajax/get-notifications.php",
+		   success: function(data)
+		   {
+				$("#modal").dialog("close");
+				$('<div id="modal"></div>').appendTo('body')
+					.html('<div id="content"><div id="msg-form">'+data+'</div></div>')
+					.dialog({
+						modal: true, title: '', zIndex: 10000, autoOpen: true,
+						width: '480', resizable: false,
+						close: function (event, ui) {
+							$(this).remove();
+						}
+					});
+					
+				var notes = $(".ui-front #msg-form .notification").length;
+				
+				$(".total-notifications").each(function(){
+					var count = parseInt($(this).html());
+					count -= notes;
+					$(this).html(count);
+				});
+				
+				document.activeElement.blur();
+		   },
+		   error: function(){
+			   $(".ui-front #msg-form").html("An error occured while getting notifications. Please refresh and try again.");
+		   }
+		});
+		
+	});
+
+});
+</script>
+
+    <h3>All posts by <a href="viewuser.php%3Fauthor=1359.html">Mulhahlor</a></h3>
+    <div>
+    <table class="forumtable" cellpadding="6">
+    	<tr class="forumitem" style="background-color:#151515;">
+        	<td>Date Posted</td>
+            <td>Post</td>
+            <td>Thread</td>
+        </tr>
+                        <tr class="forumitem">
+                    <td style="width:150px">November 2, 2016</td>
+                    <td><a href="viewthread.php%3Fpage=4&amp;thread=423.html#53115">The core of the problem is what a god is defined as. If god = Aedra, then Talos could&nbsp;be a god,...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=423.html"><b>Is Talos a &#34;god&#34; or not?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 11, 2016</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1388.html#49854">The guy who does this, Miracle of Sound, does lots of game-based songs. One of my personal favorites...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1388.html"><b>Khajiit Like to Sneak</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 6, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1213.html#42677">Would the fifth item be oil, the slippery thing in Shroud Hearth?</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1213.html"><b>The Great Hunt - Day 6</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 6, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1213.html#42668">The WandererYes indeed, the teeth of winter, but these certain wraiths haunt an ancient shrine.The I...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1213.html"><b>The Great Hunt - Day 6</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 6, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1213.html#42596">In today&#39;s clue, the north dawn is Dawnstar, and a maw of frost would be Ice Wraith Teeth?...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1213.html"><b>The Great Hunt - Day 6</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 5, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1209.html#42352">Hmm...is the fifth ingredient Philter of the Specter?</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1209.html"><b>The Great Hunt - Day 5</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 5, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1209.html#42340">At Gjukar&#39;s Monument, there are Blue mountain flowers.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1209.html"><b>The Great Hunt - Day 5</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 4, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1207.html#41947">This is today&#39;s translated clue.&quot;Motmahus pel /&nbsp;dein ko qoth /&nbsp;kolos nahlaas gaaf...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1207.html"><b>The Great Hunt - Day 4</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 3, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1200.html#41735">skrebornI have looked over it again, put my transcription onto the image and it aligns perfectly. Th...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1200.html"><b>The Great Hunt - Day 2</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 3, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1203.html#41623">AmativEreiDinokNo, atleast, the item itself isn&#39;t. It may have something to do with a sigil ston...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1203.html"><b>The Great Hunt Day 3</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 3, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1203.html#41606">Here&#39;s what I got from Ok:&quot;Faal kulaan do al laan daar golz nuz faal drog piraak nii.&quot;...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1203.html"><b>The Great Hunt Day 3</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 3, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1200.html#41559">Unfortunately, I don&#39;t have an Imgur account, but I found the third stone. It&#39;s under &quot;...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1200.html"><b>The Great Hunt - Day 2</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">October 8, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=423.html#34947">Is Talos a god? Yes. Is Talos an Aedra? No. In a sense, the Aedra, Daedric Lords, and Talos are all ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=423.html"><b>Is Talos a &#34;god&#34; or not?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 20, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=7&amp;thread=131.html#29044">Alduin World EaterI was thinking maybe something like a ward:SP1N J1RIL DUN1K&nbsp;or shield protect...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=131.html"><b>Make-A-Shout!</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 31, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=6&amp;thread=131.html#25059">Ralam HlaaluNo, I think that&#39;s a variant of Soul Tear. Miraak has been around almost as long as ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=131.html"><b>Make-A-Shout!</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 23, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=856.html#23898">&quot;Strong Mind Thought&quot;, or you could read it as &quot;Strong Brain&quot;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=856.html"><b>What do all of your names mean?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 15, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=93&amp;thread=361.html#18180">FilkiirI think a word based on Fahliil would be better here. Maybe Volgfahliil, Wild Elf?...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=361.html"><b>Word Revision Thread</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 15, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=230.html#18179">I just realized this, but the Throat of the World was possibly named after Kyne, as Monahven can be ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=230.html"><b>The Science of Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 13, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=688.html#10823">Dinok wah faal Dovahdaan! Hi neh grut hin mindopah. Paarthurnax is to the Dovah as&nbsp;Serana is to...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=688.html"><b>Paarthurnax</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 13, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=631.html#10822">DovahKiinZaanOnly just realised: Dragon tongue appears in elder scrolls 6, they&#39;ll use a differe...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=631.html"><b>the curse of foresight</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">October 27, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=429.html#9943">Mul klo riikMulhahlorDid you still get the mask?Sadly I hit him with a battleaxe and the entire figh...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=429.html"><b>Favorite Daedric Artifact</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">October 18, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=429.html#9038">Mul klo riikSingh1699Wabbajack. No contest. I love turning jerkish beggars and priests into cheese w...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=429.html"><b>Favorite Daedric Artifact</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">October 15, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=4&amp;thread=335.html#8834">Mul klo riikMulqoreynMul klo riikMulhahlorRolmulaag may draw their power from the souls of those who...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=335.html"><b>Possible Magickal Concept Behind Thu&#39;um?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">October 13, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=335.html#8683">KrahlokiizRegarding the Kelle ahrk Rotmulaag, Kelle don&#39;t have imbuned power because it isn&#39;...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=335.html"><b>Possible Magickal Concept Behind Thu&#39;um?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">October 10, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=335.html#8616">Mul klo riikIf that is the case, it could also be a concept&nbsp;vomindoraan to mere&nbsp;joore. For...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=335.html"><b>Possible Magickal Concept Behind Thu&#39;um?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">October 8, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=335.html#8590">Mul klo riikMulhahlorKrahlokiizNahkriin will tell you something along the lines of: Hi fent ni kotin...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=335.html"><b>Possible Magickal Concept Behind Thu&#39;um?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">October 6, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=335.html#8570">KrahlokiizNahkriin will tell you something along the lines of: Hi fent ni kotin fin Miiraak. Not as ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=335.html"><b>Possible Magickal Concept Behind Thu&#39;um?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">October 3, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=626.html#8534">Relics of Hyrule - Get weapons and items from the Legend of Zelda, including a Light Master Sword wi...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=626.html"><b>Mod/Cheat/Plug-In Suggestions!</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 29, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=631.html#8444">Maybe we will see another game with Dovahzul, perhaps set in the Dragon War.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=631.html"><b>the curse of foresight</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 28, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=4&amp;thread=131.html#8428">ToxikylepaarthurnaxI think you guys are mixing up Alduin&#39;s resurrection dialogue&nbsp;(ziil gro ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=131.html"><b>Make-A-Shout!</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 26, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=4&amp;thread=131.html#8396">ToxikyleMulhahlorDovaKiinZaanHow about break-rip-dragon&nbsp;&nbsp;insta-kill for dragonsDoesn&#39;t...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=131.html"><b>Make-A-Shout!</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 26, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=335.html#8392">KroniidI&#39;ve never heard dragon priests saying anything .-.Morokei is pretty longwinded in Labrin...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=335.html"><b>Possible Magickal Concept Behind Thu&#39;um?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 26, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=215.html#8391">If you have the Dragonborn DLC, get the Black Book bonus &quot;Dragonborn Force&quot;. It lets you v...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=215.html"><b>How to deal with Frostbite Spiders I Arachnophobic</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 26, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=131.html#8390">DovaKiinZaanHow about break-rip-dragon&nbsp;&nbsp;insta-kill for dragonsDoesn&#39;t Miraak have that...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=131.html"><b>Make-A-Shout!</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 23, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=335.html#8300">KroniidI don&#39;t have read all this thread so maybe someone already speek of that but, in Norse My...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=335.html"><b>Possible Magickal Concept Behind Thu&#39;um?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 20, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=131.html#8241">Ace WarbringerI&nbsp;created a shout for a bit of fanfiction I&#39;m writing. So its more literary t...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=131.html"><b>Make-A-Shout!</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 13, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=335.html#8087">KrahlokiizBut wards aren&#39;t blocking magic, they are blocking the effect of the magic. When you u...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=335.html"><b>Possible Magickal Concept Behind Thu&#39;um?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 10, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=597.html#8056">Once, I was being attacked by an Imperial camp (High bounty, not going into it...), and one of the s...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=597.html"><b>Ever happened to you?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 10, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=607.html#8055">Mul klo riikMulhahlorAaliizahOut of curiosity, why not sahlo?Because it&#39;s not just any fool, it&...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=607.html"><b>Word Requests</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 10, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=607.html#8052">AaliizahOut of curiosity, why not sahlo?Because it&#39;s not just any fool, it&#39;s a specific case...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=607.html"><b>Word Requests</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 9, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=37&amp;thread=361.html#8037">AhmuldeinhiithMulhahlorI was going through a dragon&#39;s mind-process. It would see both as a struc...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=361.html"><b>Word Revision Thread</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 9, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=37&amp;thread=361.html#8036">HaarAdd "Column" to the meaning.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=361.html"><b>Word Revision Thread</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 9, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=335.html#8035">MirkrilaarMulhahlorMirkrilaarNot going into much detail, but I have noticed that when an enemy puts ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=335.html"><b>Possible Magickal Concept Behind Thu&#39;um?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 8, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=335.html#8022">MirkrilaarNot going into much detail, but I have noticed that when an enemy puts up a ward and you s...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=335.html"><b>Possible Magickal Concept Behind Thu&#39;um?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 7, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=607.html#8021">Sounds good.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=607.html"><b>Word Requests</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 7, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=602.html#8020">Mul klo riikKaazlozAll of us are labeled &#39;nerds&#39; or &#39;geeks&#39;. Apparently I&#39;m labe...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=602.html"><b>Confession</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 6, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=586.html#7993">hiithThat was meant to be a general message for anyone who was interested in getting a wallpaper.Oop...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=586.html"><b>Dovahzul Wallpapers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 6, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=586.html#7988">hiithPerhaps I should have mentioned this earlier, but I am colour-blind, so your wallpaper may be o...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=586.html"><b>Dovahzul Wallpapers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 6, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=607.html#7987">Mul klo riikMulhahlorThat is a mortal concept. If a dovah were to see one of his bretheren about to ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=607.html"><b>Word Requests</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 5, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=440.html#7982">&quot;I am sworn to carry your burdens.&quot;-Lydia (Damn straight, you are. Dragon bones are heavy!...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=440.html"><b>Quotes</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 5, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=36&amp;thread=361.html#7981">FoduiizMulhahlorHofkiinThis should also be &quot;House&quot;.I disagree. House and home, though syno...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=361.html"><b>Word Revision Thread</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 5, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=586.html#7980">hiithHmm... I&#39;m having trouble with this one. How does this do:Awe. Some. Thank you so much! It&...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=586.html"><b>Dovahzul Wallpapers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 5, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=586.html#7970">Could you make one saying &quot;Power&quot;, &quot;Wisdom, and &quot;Courage&quot; over a golden fie...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=586.html"><b>Dovahzul Wallpapers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 5, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=36&amp;thread=361.html#7969">HofkiinThis should also be "House".</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=361.html"><b>Word Revision Thread</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 5, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=36&amp;thread=361.html#7962">WahlMaybe should add "Form", "Shape", and "Cast" to the definition....</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=361.html"><b>Word Revision Thread</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 4, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=273.html#7960">I like the Dragonscale and&nbsp;Nightingale/All Thieves Guild armors.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=273.html"><b>What is your favorite armor?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 4, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=35&amp;thread=361.html#7945">LunCould add the noun as well.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=361.html"><b>Word Revision Thread</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 3, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=204.html#7925">If we are doing item sugestions, I suggest the Dragon Priest&#39;s Staff at Skuldafn, Auriel&#39;s B...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=204.html"><b>New Hoard Items and Chests</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 2, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=35&amp;thread=361.html#7914">RazaanShould add "beat" and "tempo" to the meaning....</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=361.html"><b>Word Revision Thread</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 2, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=602.html#7908">Mul klo riikMaarstrunahnot wanting to be treated differently.&nbsp;C&#39;mon, you&#39;re on this sit...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=602.html"><b>Confession</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 1, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=594.html#7886">The mammoth tusk quest for Ysolda. The fist time I played Skyrim, I went out and tried to kill a mam...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=594.html"><b>Worst mission ever</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 1, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=504.html#7885">The book just say there was a sighting, not that it was the first. It was probably just a while sinc...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=504.html"><b>Dwemer/Dovah lore confusion</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 1, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=607.html#7884">Phelan1019I made this thread for the purpose of creating a word in Dovahzul for this Latin word: Aga...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=607.html"><b>Word Requests</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 31, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=600.html#7865">MirkrilaarRottweiler! Dont get sucked in to that biased &#39;devil dog&#39; stereotype. Rottweilers ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=600.html"><b>Moving!</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 30, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=606.html#7838">If you have a link to good sheet music for Skyrim, particularly &quot;The Song of the Dragonborn&quo...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=606.html"><b>Songs of Victory</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 30, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=600.html#7837">If you can find one, a German Shepard or a mix with one is a good choice. My brother has two of them...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=600.html"><b>Moving!</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 30, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=602.html#7836">I love how there are girls interested in TES. It gives hope to nerdy guys like me. Mindosaal gein mu...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=602.html"><b>Confession</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 30, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=601.html#7835">Thank you for the Zelda one. Zokeyr!</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=601.html"><b>Dovahzul ads</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 30, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=598.html#7834">I believe that he sensed the Dovahkiin at Helgen, because he looked right at you in-game. Also, Mirm...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=598.html"><b>who is older?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 29, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=350.html#7813">GallantBlade475I think of wyverns&nbsp;as being bestial and&nbsp;having&nbsp;two legs and no breath ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=350.html"><b>Dragons or wyvern</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 25, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=593.html#7591">MirkrilaarMulhahlorI would say &quot;Oh, the humanity&quot;, but I don&#39;t think that works for do...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=593.html"><b>Dragon lair</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 25, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=593.html#7588">I would say &quot;Oh, the humanity&quot;, but I don&#39;t think that works for dovah. But that makes...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=593.html"><b>Dragon lair</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 24, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=593.html#7511">QolordremAnd if you ever get lonely, you can just shout at that... globe... thing, and Vulthuryol ap...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=593.html"><b>Dragon lair</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 21, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=589.html#7388">Eh, like I said. I&#39;m not that great at it. Math is my best language.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=589.html"><b>Help?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 21, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=583.html#7387">I just thought it was funny. But Paarthurnax means &quot;Ambition Overlord Cruelty&quot;, so... stil...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=583.html"><b>Dovah names!</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 21, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=589.html#7373">Try &quot;All-Nor-Rock-Hah&quot;, saying it fairly fast. I tried to use easy to pronounce words, sin...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=589.html"><b>Help?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 21, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=583.html#7372">Nahvultoor Lot DovahNaxthurin-Cruelty Overlord MasterIt&#39;s a mashup of Alduin and Parthurnaax!Min...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=583.html"><b>Dovah names!</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 14, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=508.html#7152">Be Tiber or Martin Septim and either become a god or beat one down.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=508.html"><b>Best Way to Piss of a god</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 14, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=215.html#7151">I would just try to focus on killing them. Try to replace the fear with anger. Imagine that they did...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=215.html"><b>How to deal with Frostbite Spiders I Arachnophobic</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 14, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=485.html#7149">The Blades need to stop hunting Dovah and realize that not all of them are evil. Zu&#39;u aazrii fin...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=485.html"><b>Greybeards or The Blades?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 14, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=523.html#7148">ikaramI wor if a chemical weapon would kill it. Because I am not quite sure they BREATHE. Anybody go...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=523.html"><b>Kill a dragon</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 13, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=31&amp;thread=361.html#7147">BruzWouldn't "Mindaziir" work for this?</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=361.html"><b>Word Revision Thread</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 9, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=349.html#6967">MahlaansaviikFoduiizikaramWHY AMERICA?! I know must of you guys are from America, but what about THE...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=349.html"><b>Alduin, meet America</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 6, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=429.html#5543">I&#39;m a fan of the &quot;breaker&quot; items: Dawnbreaker and Spellbreaker. You can tear through u...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=429.html"><b>Favorite Daedric Artifact</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 6, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=24&amp;thread=361.html#5540">VuukCould add "Construct" in the sense of a robot....</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=361.html"><b>Word Revision Thread</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">May 31, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=230.html#4267">I think Mundus draws off of the pre-scientific era ideas, and what I mean by that is the Celestial S...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=230.html"><b>The Science of Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">May 7, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=371.html#3407">Hi viingnu, jusknu, joor aar! (You wingless, clawless, mortal servant!)</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=371.html"><b>best dovahzul insults</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">May 6, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=380.html#3371">Fusrodah must be a very powerful dovah. His wingbeats would put the Big Bad Wolf to shame. He would ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=380.html"><b>Dragon Shouts as Dragons</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">May 6, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=376.html#3370">The tenth day is missing from the last two. Otherwise...That&#39;s just plain funny.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=376.html"><b>the Twelve Days of Skyrim</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">May 5, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=368.html#3361">I don&#39;t know if it&#39;s very funny at all, as I made it up, but here goes...&quot;That chick fr...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=368.html"><b>Moorus Dovah...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 26, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=361.html#3224">HankalI screwed up when I submitted this. "Stick" is the verb, "Sticky" is an adjective....</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=361.html"><b>Word Revision Thread</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 26, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=361.html#3223">OnliinSynonym: companion</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=361.html"><b>Word Revision Thread</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 26, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=349.html#3222">Zuruniik I think that there should be some sort of barrier, maybe a test or a certain age&nbsp;when ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=349.html"><b>Alduin, meet America</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 25, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=349.html#3207">Zuruniik Although I think a bigger problem is seeing a gigantic friggin frosbite spider has made a h...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=349.html"><b>Alduin, meet America</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 25, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=131.html#3206">koorahsuI would want one that turns you into a dov likeVULD FRUL DOVI said that would be cool in the...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=131.html"><b>Make-A-Shout!</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 23, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=361.html#3075">BormahAkatosh should also be one of the definitions of Bormah, &quot;Father&quot;, since that is how...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=361.html"><b>Word Revision Thread</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 22, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=368.html#3016">Give your favorite Skyrim-related joke, or provide a link to the meme. New jokes are preferred, if y...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=368.html"><b>Moorus Dovah...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 21, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=354.html#2985">No chance for Paarthurnax in an outright fight. Alduin isn&#39;t hindered by age and has powers that...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=354.html"><b>Alduin VS Paarthurnax</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 21, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=349.html#2982">From the Mounds in Skyrim, it would appear that you can kill dovah, but only a Dragonborn can kill t...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=349.html"><b>Alduin, meet America</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 17, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=342.html#2795">Meridia, because she sends you on the quest to get the Dawnbreaker (favorite Daedric weapon). And sh...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=342.html"><b>Favourite Deadric Prince.</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 17, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=342.html#2794">goffermanI forgot his name but he is the one that has the talking dog come for you. just amazing xPC...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=342.html"><b>Favourite Deadric Prince.</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 17, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=350.html#2788">Question: Does Smaug from the new The Hobbit movie look like a gigantic Alduin? That dragon is massi...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=350.html"><b>Dragons or wyvern</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 16, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=326.html#2764">No reason at all. The more the merrier!</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=326.html"><b>Dovah Metal!</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 15, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=340.html#2753">dragonrider58MulhahlorMul Qah Diiv. Dragon Aspect.&nbsp;&nbsp;It gives you increased melee attack po...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=340.html"><b>What Shout is your favourite?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 14, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=350.html#2740">Wyverns are generally accepted to be the ones with two legs, yes, but aren&#39;t wyverns (aka wind v...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=350.html"><b>Dragons or wyvern</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 11, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=115.html#2714">I&nbsp;initially sided with the Stormcloaks, but that is because I believed the Empire to be weak fo...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=115.html"><b>stormcloaks or imperials?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 10, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=349.html#2711">Imagine that Tamriel is instead, for example, North America, and Alduin returned some time in 2014.W...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=349.html"><b>Alduin, meet America</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 10, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=340.html#2710">Mul Qah Diiv. Dragon Aspect.&nbsp;&nbsp;It gives you increased melee attack power, defenses, and pow...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=340.html"><b>What Shout is your favourite?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 9, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=4&amp;thread=346.html#2688">I voted for. I tried to submit &quot;Tape&quot; without thinking that it doesn&#39;t exist in Skyrim...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=346.html"><b>Modern words poll.</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 4, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=131.html#2582">I would make an elemental shout for lightning. &quot;Qo Nos Strun&quot;, or &quot;Lightning Strike S...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=131.html"><b>Make-A-Shout!</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 4, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=335.html#2581">This theory reminds me of Eragon. &quot;The&nbsp;word&nbsp;is the thing. Know the word, and you cont...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=335.html"><b>Possible Magickal Concept Behind Thu&#39;um?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 4, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=283.html#2580">I am a one handed sword/shield warrior, with an emphasis on the Thu&#39;um and&nbsp;a hint of mage a...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=283.html"><b>Favorite Class</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 3, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=326.html#2565">This is a great idea. You should totally make some coins and Talos amulets!</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=326.html"><b>Dovah Metal!</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 3, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=336.html#2564">Cool!My personal favorite&nbsp;is Nord, Warrior, all Dragonplate armor and Dragonbone Sword with Amu...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=336.html"><b>What is Your Favorite?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 3, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=336.html#2560">Give your preferred:Race (ex. Nord)Class ( Mage/magic, Warrior/melee/battle, Thief/melee/stealth, an...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=336.html"><b>What is Your Favorite?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">April 2, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=45.html#2545">Legend of Zelda is my favorite series, and of those, Ocarina of Time, Twilight Princess, and Skyward...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=45.html"><b>Video Game Discussion</b></a></td>
+                </tr>
+                    </table>
+        </div>
+<br style="clear:both" />
+
+</div>
+</div>
+<div class="footer-new">
+	<div class="footer-tile">
+    	<h3>Language</h3>
+        <ul>
+        	<li><a href="dictionary.php%3Fletter=A.html">Dictionary</a></li>
+            <li><a href="lesson1.php.html">Alphabet</a></li>
+            <li><a href="library.php.html">Library</a></li>
+            <li><a href="lessons.php.html">Learn</a></li>
+        </ul>
+    </div>
+	<div class="footer-tile tile-middle">
+    	<h3>Community</h3>
+        <ul>
+        	<li><a href="forums.php.html">Forums</a></li>
+            <li><a href="questions.php.html">Question Board</a></li>
+            <li><a href="memberslist.php.html">Members List</a></li>
+			<li><a href="privacy-policy.php.html">Privacy Policy</a></li>
+            <li><a href="useraccount.php%3Ferror=0.html">Sign up</a></li>
+        </ul>
+    </div>
+	<div class="footer-tile">
+		<h3>Social</h3>
+		<div class="footer-social"><a href="https://www.facebook.com/Thuumorg"><img src="assets/images/facebook.png" height="32" width="32" /></a>
+        </div>
+		<div class="footer-social"><a href="https://diaryofadragonborn.tumblr.com"><img src="assets/images/tumblr.png" height="32" width="32" /></a>
+        </div>
+		<div class="footer-social"><a href="https://twitter.com/thuumorg"><img src="assets/images/twitter.png" height="32" width="32" /></a>
+        </div>
+    </div>
+    <p>This is an independent site and is not affiliated with Bethesda Softworks, LLC<br/>Background art by <a href="https://www.videogamesartwork.com/games/elder-scrolls-v-skyrim/barrow-entrance" target="_blank">Adam Adamowicz</a></p>
+    </div>
+</div>
+</body>
+
+</html>

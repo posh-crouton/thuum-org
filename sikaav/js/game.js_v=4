@@ -1,0 +1,194 @@
+// JavaScript Document
+$("document").ready(function(){
+	
+	/*==================
+	* Game turn functions and replay
+	*===================*/
+	
+	$(".game .turns").scrollTop($(".game .turns")[0].scrollHeight);
+	
+	$("body").on("mouseenter", ".game .turn", function(e) {
+		var id = $(e.target).closest(".turn").attr("turn-id");
+		
+		showTurn(id);
+	});
+	
+	$("body").click(function(e) {
+		$(".game .turn").removeClass("selected");
+		
+		var $turn = $(e.target).closest(".turn");
+		
+		if($turn.length > 0){
+			$turn.addClass("selected");
+		} else{
+			$(".game .turn").css("opacity", 1);
+			$(".board-tile.letter").css("opacity", 1);
+			$(".board-tile.letter").removeClass("new");
+		}
+	});
+	
+	$(".game .turns").mouseleave(function(e) {
+		$(".game .turn").css("opacity", 1);
+		$(".board-tile.letter").css("opacity", 1);
+		$(".board-tile.letter").removeClass("new");
+		
+		if($(".game .turn.selected").length > 0){
+			showTurn($(".game .turn.selected").first().attr("turn-id"));
+		}
+	});
+	
+	function showTurn(id){
+		$(".game .turn").css("opacity", .5);
+		$(".game .turn[turn-id="+id+"]").css("opacity", 1);
+		
+		$(".board-tile.letter").removeClass("new");
+		$(".board-tile.letter").css("opacity", .4);
+		
+		$(".game .turn").each(function(index, value){
+			var tiles = $(this).attr('spaces').split(',');
+			
+			for(var i = 0; i < tiles.length; i++){
+				$("#board-" + tiles[i]).css("opacity", 1);
+				
+				if($(this).css("opacity") == 1){
+					//$("#board-" + tiles[i]).css("opacity", 1);
+					$("#board-" + tiles[i]).addClass("new");
+				}
+			}
+			
+			if($(this).css("opacity") == 1){
+				return false;
+			}
+			
+		});
+	}
+		
+	/*==================
+	* Toggle functions
+	*===================*/
+	
+	$("a.toggle").click(function(e){
+		e.preventDefault();
+		
+		$(this).toggleClass("open");
+		$($(this).attr("href")).toggle();
+	});
+	
+	/*==================
+	* Options functions
+	*===================*/
+	
+	$("a.option").click(function(e){
+		e.preventDefault();
+		
+		$(this).toggleClass("on");
+		
+		switch($(this).attr("id")){
+			case "letter-mode":
+				runeMode = ! runeMode;
+				
+				setRunes(runeMode);
+				
+				// Commit to cookie
+				
+				$.ajax({
+					type: "GET",
+					url: "ajax/set-runes.php",
+					data: { r: runeMode},
+					success: function(data)
+					{
+						console.log(data);
+					},
+					error: function(){
+					   outputMessage(5, '');
+					}
+				});
+			
+			break;
+		}
+	});
+	
+	/*==================
+	* Share link function
+	*===================*/
+	
+	$("#share").click(function(e){
+		$("#share input").get(0).select();
+		$("#share input").get(0).setSelectionRange(0, $("#share input").get(0).val().length);
+	});
+	
+});
+
+/*==================
+* Converts a dragon word to display format
+*===================*/
+
+function dragonToLatin(word){
+	word = word.replace('1', 'aa');
+	word = word.replace('2', 'ei');
+	word = word.replace('3', 'ii');
+	word = word.replace('4', 'ah');
+	word = word.replace('5', 'u\'u');
+	word = word.replace('6', 'ur');
+	word = word.replace('7', 'ir');
+	word = word.replace('8', 'oo');
+	word = word.replace('9', 'ey');
+	word = word.replace('0', '?');
+	
+	word = word.charAt(0).toUpperCase() + word.slice(1);
+	
+	return word;
+}
+
+function latinToDragon(word){
+	word = word.toLowerCase();
+	
+	word = word.replace('aa', '1');
+	word = word.replace('ei', '2');
+	word = word.replace('ii', '3');
+	word = word.replace('ah', '4');
+	word = word.replace('u\'u', '5');
+	word = word.replace('ur', '6');
+	word = word.replace('ir', '7');
+	word = word.replace('oo', '8');
+	word = word.replace('ey', '9');
+	word = word.replace('?', '0');
+	
+	word = word.charAt(0).toUpperCase() + word.slice(1);
+	
+	return word;
+}
+
+/*==================
+* Displays tiles in letter mode
+*===================*/
+var runeMode = false;
+
+$(function(){
+	setRunes(runeMode);
+});
+
+function setRunes(mode){
+	
+	runeMode = mode;
+
+	if(mode){
+		$(".tile.letter").removeClass("latin");
+		$(".tile.letter").each(function(index, value){
+			var str = latinToDragon( $(this).find("div").html() );
+			if(str.length > 1){
+				str = str.toLowerCase();
+			}
+			$(this).find("div").html(str);
+		});
+	} else{
+		$(".tile.letter").addClass("latin");
+		$(".tile.letter").each(function(index, value){
+			var str = dragonToLatin( $(this).find("div").html() );
+			if(str.length > 1){
+				str = str.toLowerCase();
+			}
+			$(this).find("div").html(str);
+		});
+	}
+}

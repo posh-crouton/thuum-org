@@ -1,0 +1,814 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+    	        	<title>Programming with Thuum! | Thuum.org - The Dragon Language Dictionary</title>
+                <link rel="stylesheet" href="assets/style5.min.css%3Fv=4.css"  />
+        <link rel="stylesheet" href="assets/jquery-ui.css"  />
+        <meta http-equiv="Content-Type" content="text/html" charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="mobile-web-app-capable" content="yes">
+                	<meta name="description" content="Thuum combined with Programming. Is that an idea?">
+                <meta property="og:image" content="https://www.thuum.org/assets/images/og.jpg" />
+        			<meta property="og:description" content="Thuum combined with Programming. Is that an idea?" />
+        		<link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:700' rel='stylesheet' type='text/css'>
+
+	</head>
+    
+        
+    <body>
+   <script type="text/javascript" 
+   src="assets/jquery-1.10.2.min.js"></script>
+	<script src="assets/jquery-ui.js"></script>
+<script type="text/javascript">
+$(function() {
+    $( document ).tooltip();
+});
+
+	<!-- Google Analytics -->
+	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+	
+	ga('create', 'UA-37351553-1', 'auto');
+	
+		
+	ga('send', 'pageview');
+	<!-- End Google Analytics -->
+
+
+</script>
+
+
+
+ <div class="container">
+ <div class="mobilenav">
+        	<div class="dropdown">
+            	<img id="nav-dropdown" src="assets/images/mobile-nav-icon.png" />
+            </div>
+            <div id="nav-main" class="nav-list">
+            	<a href="index.php.html">
+                    <div class="nav-item"><p>Home</p></div>
+                </a>
+                
+				                
+                <div class="nav-item up"><p>Language</p></div>
+                <div class="nav-list">
+                    <div class="nav-item up"><p>Dictionary</p></div>
+                    <div class="nav-list">
+                        <a href="dictionary.php%3Fletter=A.html">
+                            <div class="nav-item"><p>Dragon-English</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=english.html">
+                            <div class="nav-item"><p>English-Dragon</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;lang=deutsch.html">
+                            <div class="nav-item"><p>Drachen-Deutsch</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=deutsch.html">
+                            <div class="nav-item"><p>Drachen-Deutsch</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;lang=francais.html">
+                            <div class="nav-item"><p>Dragon-Français</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=francais.html">
+                            <div class="nav-item"><p>Français-Dragon</p></div>
+                        </a>
+                    </div>
+                    <div class="nav-item up"><p>Legacy Dictionary</p></div>
+                    <div class="nav-list">
+                        <a href="dictionary-legacy.php%3Fletter=A.html">
+                            <div class="nav-item"><p>Dragon-English</p></div>
+                        </a>
+                  		<a href="dictionary-legacy.php%3Fletter=A&amp;mode=english.html">
+                            <div class="nav-item"><p>English-Dragon</p></div>
+                        </a>
+                  		<a href="translate-legacy.php.html">
+                            <div class="nav-item"><p>Legacy Translator</p></div>
+                        </a>
+                  		<a href="search-legacy.php.html">
+                            <div class="nav-item"><p>Legacy Search</p></div>
+                        </a>
+                    </div>
+                    <a href="lesson1.php.html">
+                        <div class="nav-item"><p>Alphabet</p></div>
+                    </a>
+                    <a href="translate.php.html">
+                        <div class="nav-item"><p>Translator</p></div>
+                    </a>
+                    <a href="lesson1.php.html#3">
+                        <div class="nav-item"><p>Transcriber</p></div>
+                    </a>
+                    <a href="search.php.html">
+                        <div class="nav-item"><p>Search</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>Learn</p></div>
+                <div class="nav-list">
+                    <a href="lessons.php.html">
+                        <div class="nav-item"><p>Lessons</p></div>
+                    </a>
+                    <a href="library.php.html">
+                        <div class="nav-item"><p>Library</p></div>
+                    </a>
+                    <a href="https://www.memrise.com/course/183924/dovahzul-canon/">
+                        <div class="nav-item"><p>Memrise Course</p></div>
+                    </a>
+                    <a href="sikaav/index.html">
+                        <div class="nav-item"><p>Sikaav</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>Community</p></div>
+                <div class="nav-list">
+                    <a href="forums.php.html">
+                        <div class="nav-item"><p>Forums</p></div>
+                    </a>
+                    <a href="questions.php.html">
+                        <div class="nav-item"><p>Question Board</p></div>
+                    </a>
+					                    <a href="viewthread.php%3Fthread=390.html">
+                        <div class="nav-item"><p>Pel Pals</p></div>
+                    </a>
+                    <a href="memberslist.php.html">
+                        <div class="nav-item"><p>Members List</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>About</p></div>
+                <div class="nav-list">
+                    <a href="about.php.html">
+                        <div class="nav-item"><p>About Thuum.org</p></div>
+                    </a>
+                    <a href="faq.php.html">
+                        <div class="nav-item"><p>FAQ</p></div>
+                    </a>
+                </div>
+                <a href="library.php.html">
+                    <div class="nav-item"><p>Library</p></div>
+                </a>
+                <a href="sitemap.php.html">
+                    <div class="nav-item"><p>Site Map</p></div>
+                </a>
+                                <a href="login.php.html">
+                    <div class="nav-item"><p>Login</p></div>
+                </a>
+                            </div>
+        </div>
+        
+        <div class="headingbar">
+        	<a href="message.php%3Fto=1.html" class="heading-content">
+            	<div class="square square-large square-t"></div>
+        		<h1>Thuum.org</h1>
+                <p>A community for the dragon language of <em>The Elder Scrolls V: Skyrim</em></p>
+            </a>
+        </div>
+        
+        <div class="mobile-header">
+        	<h1>Thuum.org</h1>
+            <p>A community for the dragon language of <em>The Elder Scrolls V: Skyrim</em></p>
+        </div>
+  <div class="content">
+<ul class="topnav">
+    <li><a href="index.php.html">Home</a></li>
+    <li>
+        <a href="dictionary.php%3Fletter=A.html">Language</a>
+        <ul class="subnav">
+            <li><a href="dictionary.php%3Fletter=A.html">Dictionary
+            <img src="assets/images/subscribed.png" style="position:relative; left:52px; top: 3px; border:0px;"/>
+            </a>
+                <ul class="subsubnav">
+                    <li><a href="dictionary.php%3Fletter=A.html">Dragon-English</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=english.html">English-Dragon</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;lang=deutsch.html">Drachen-Deutsch</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=deutsch.html">Deutsch-Drachen</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;lang=francais.html">Dragon-Français</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=francais.html">Français-Dragon</a></li>
+                </ul>
+            </li>
+            <li><a href="dictionary-legacy.php%3Fletter=A.html">Legacy Dictionary
+            <img src="assets/images/subscribed.png" style="position:relative; left:5px; top: 3px; border:0px;"/>
+            </a>
+                <ul class="subsubnav">
+                    <li><a href="dictionary-legacy.php%3Fletter=A.html">Dragon-English</a></li>
+                    <li><a href="dictionary-legacy.php%3Fletter=A&amp;mode=english.html">English-Dragon</a></li>
+                    <li><a href="translate-legacy.php.html">Legacy Translator</a></li>
+                    <li><a href="search-legacy.php.html">Legacy Search</a></li>
+                </ul>
+            </li>
+            <li><a href="lesson1.php.html">Alphabet</a></li>
+            <li><a href="translate.php.html">Translator</a></li>
+            <li><a href="lesson1.php.html#3">Transcriber</a></li>
+            <li><a href="search.php.html">Search</a></li>
+        </ul>
+    </li>
+    <li>
+        <a href="lessons.php.html">Learn</a>
+        <ul class="subnav">
+            <li><a href="lessons.php.html">Lessons</a></li>
+            <li><a href="library.php.html">Library</a></li>
+            <li><a href="viewthread.php%3Fthread=1363.html#">Games
+            <img src="assets/images/subscribed.png" style="position:relative; left:40px; top: 3px; border:0px;"/></a>
+            	<ul class="subsubnav">
+                	<li><a href="sikaav/index.html">Sikaav</a></li>
+                	<li><a href="forelnaar/index.html">Forelnaar</a></li>
+                    <li><a href="labyrinth.php.html">The Labyrinth</a></li>
+                </ul>
+            </li>
+            <li><a href="https://www.memrise.com/course/183924/dovahzul-canon/">Memrise Course</a></li>
+    	</ul>
+    </li>
+    <li>
+        <a href="forums.php.html">Community</a>
+        <ul class="subnav">
+            <li><a href="forums.php.html">Forums
+				<img src="assets/images/subscribed.png" style="position:relative; left:50px; top: 3px; border:0px;"/></a>
+                    <ul class="subsubnav">
+                        <li><a href="viewforum.php%3Fforum=2.html">Rules, FAQ & Help</a></li>
+                        <li><a href="viewforum.php%3Fforum=3.html">Site Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=4.html">Dragon Language Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=5.html">The Elder Scrolls General Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=10.html">International Translation Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=14.html">Roleplay Forum</a></li>
+                        <li><a href="viewforum.php%3Fforum=6.html">The Hearth</a></li>
+                    </ul>
+                </li>
+            <li><a href="questions.php.html">Question Board</a></li>
+                            <li><a href="viewthread.php%3Fthread=390.html">Pel Pals</a></li>
+            <li><a href="memberslist.php.html">Members List</a></li>
+        </ul>
+    </li>
+    <li>
+    	<a href="about.php.html">About</a>
+        <ul class="subnav">
+            <li><a href="about.php.html">About Thuum.org</a></li>
+            <li><a href="faq.php.html">FAQ</a></li>
+        </ul>
+    </li>
+    <li>
+    	<a href="sitemap.php.html">Site Map</a>
+    </li>
+       
+              
+    	<li><a href="login.php%3Ferror=0.html">Login</a></li>  
+            </ul>
+    <div id="maincolumn">
+<script type="text/javascript">
+
+$(document).ready(function(){	
+	$("ul.topnav li ").mouseover(function() { //When trigger is clicked...
+		
+		//Following events are applied to the subnav itself (moving subnav up and down)
+		$(this).find("ul.subnav").show(); //Drop down the subnav on click
+
+		$(this).hover(function() {
+		}, function(){	
+			$(this).parent().find("ul.subnav").hide(); //When the mouse hovers out of the subnav, move it back up
+		});
+
+		//Following events are applied to the trigger (Hover events for the trigger)
+		}).hover(function() { 
+			$(this).addClass("subhover"); //On hover over, add class "subhover"
+		}, function(){	//On Hover Out
+			$(this).removeClass("subhover"); //On hover out, remove class "subhover"
+	});
+	
+	$(".subnav li ").mouseover(function() { //When trigger is clicked...
+		
+		//Following events are applied to the subnav itself (moving subnav up and down)
+		$(this).find("ul.subsubnav").show(); //Drop down the subnav on click
+
+		$(this).hover(function() {
+		}, function(){	
+			$(this).parent().find("ul.subsubnav").hide(); //When the mouse hovers out of the subnav, move it back up
+		});
+
+		//Following events are applied to the trigger (Hover events for the trigger)
+		}).hover(function() { 
+			$(this).addClass("subhover"); //On hover over, add class "subhover"
+		}, function(){	//On Hover Out
+			$(this).removeClass("subhover"); //On hover out, remove class "subhover"
+	});
+	
+	$("#nav-dropdown").click(function(){
+		if($("#nav-main").css("display") == "none"){
+			$("#nav-main").slideDown(250);
+		} else{
+			$("#nav-main").slideUp(250);
+		}
+	});
+	
+	$(".nav-item").click(function(){
+		$list = $(this).next();
+		if($list.attr("class") == "nav-list"){
+			if($list.css("display") == "none"){
+				$(this).removeClass("up");
+				$(this).addClass("down");
+				$list.slideDown(250);
+			} else{
+				$(this).removeClass("down");
+				$(this).addClass("up");
+				$list.slideUp(250);
+			}
+		}
+	});
+	
+	$(".notification-link").click(function(e){
+		e.preventDefault();
+		
+		$('<div id="modal"></div>').appendTo('body')
+			.html('<div id="content"><div id="msg-form"><p>Getting notifications...</p></div></div>')
+			.dialog({
+				modal: true, title: '', zIndex: 10000, autoOpen: true,
+				width: '480', resizable: false,
+				close: function (event, ui) {
+					$(this).remove();
+				}
+			});
+		
+		$.ajax({
+		   type: "POST",
+		   url: "ajax/get-notifications.php",
+		   success: function(data)
+		   {
+				$("#modal").dialog("close");
+				$('<div id="modal"></div>').appendTo('body')
+					.html('<div id="content"><div id="msg-form">'+data+'</div></div>')
+					.dialog({
+						modal: true, title: '', zIndex: 10000, autoOpen: true,
+						width: '480', resizable: false,
+						close: function (event, ui) {
+							$(this).remove();
+						}
+					});
+					
+				var notes = $(".ui-front #msg-form .notification").length;
+				
+				$(".total-notifications").each(function(){
+					var count = parseInt($(this).html());
+					count -= notes;
+					$(this).html(count);
+				});
+				
+				document.activeElement.blur();
+		   },
+		   error: function(){
+			   $(".ui-front #msg-form").html("An error occured while getting notifications. Please refresh and try again.");
+		   }
+		});
+		
+	});
+
+});
+</script>
+
+	<h1>Programming with Thuum!</h1>
+
+<div class="forumtable">
+    	<div class="forumitem">
+            <a href="forums.php.html">Forums</a> >
+            <a href="viewforum.php%3Fforum=4.html">Dragon Language Discussion</a> ><a href="viewthread.php%3Fthread=1363.html" > Programming with Thuum!</a>        </div>
+</div>
+<div class="forumtable">
+    <div class="forumitem">
+    	<div style="text-align:right">
+        &nbsp;<span style="font-weight:bold; padding:5px; color:#111; background:#ccc;">1</span>&nbsp;        </div>
+    </div>
+</div>
+		<a name="48735"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://y01.imgup.net/DovahCubeA46ab.png" width="100" height="100"  /><br />
+                        <span id="postname48735" style="display: none"><a href="viewuser.php%3Fauthor=6040.html">ImaginaryPart</a></span>
+                        <span id="postbody48735" style="display:none"><p>(Not perfect English, I know. Sorry)</p><p>One day I worked on a Python Program while my dragon friend was sleeping next to me.</p><p>Suddenly he woke up and saw what I was working on. He was fascinated and caught. Very interested! &quot;That looks very spellbounding! What are you doing? I want to learn that! That looks awesome!&quot;</p><p>The one and only thing I was able to say, was: &quot;That gets difficult for you, my friend. Because then you have to learn to read and to write every latin letter. The letters you are using doesn&#39;t work with this. But you have a well evolved brain and you won&#39;t get any problems learning programming. Too bad.&quot; Because of this one and only little thing he won&#39;t be able to do this. But I tried fixing it. A language he was able to write. A solution. I found: THUUM-PYTHON!</p><p>What about other ideas (I didn&#39;t try Java, C++ and other)? And how is this idea? (It&#39;s crazy and really not lore-friendly, but why not?)</p><p>I didn&#39;t know how to write numbers. So I thought that Dragons can read numbers with base 2 (10110 = 22). Also I invented Brackets () [] and #.</p><p>This program should display a window with &quot;Hello World&quot; in Dovahzul. On a Thuum-Based system. If there would be one.</p><p>(Next time I think about Mathematic-Formula with that. It looks interesting.</p><p>A simple Hello World Program, Handwritten using Photoshop:</p><p><img style="width: 600px; height: 505px;" alt="" src="http://i01.imgup.net/DovahzulPy5987.png" /></p></span>
+                        <a href="viewuser.php%3Fauthor=6040.html">ImaginaryPart</a>
+							<br/><span style="font-size:12px;">February 17, 2016</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>(Not perfect English, I know. Sorry)</p><p>One day I worked on a Python Program while my dragon friend was sleeping next to me.</p><p>Suddenly he woke up and saw what I was working on. He was fascinated and caught. Very interested! &quot;That looks very spellbounding! What are you doing? I want to learn that! That looks awesome!&quot;</p><p>The one and only thing I was able to say, was: &quot;That gets difficult for you, my friend. Because then you have to learn to read and to write every latin letter. The letters you are using doesn&#39;t work with this. But you have a well evolved brain and you won&#39;t get any problems learning programming. Too bad.&quot; Because of this one and only little thing he won&#39;t be able to do this. But I tried fixing it. A language he was able to write. A solution. I found: THUUM-PYTHON!</p><p>What about other ideas (I didn&#39;t try Java, C++ and other)? And how is this idea? (It&#39;s crazy and really not lore-friendly, but why not?)</p><p>I didn&#39;t know how to write numbers. So I thought that Dragons can read numbers with base 2 (10110 = 22). Also I invented Brackets () [] and #.</p><p>This program should display a window with &quot;Hello World&quot; in Dovahzul. On a Thuum-Based system. If there would be one.</p><p>(Next time I think about Mathematic-Formula with that. It looks interesting.</p><p>A simple Hello World Program, Handwritten using Photoshop:</p><p><img style="width: 600px; height: 505px;" alt="" src="http://i01.imgup.net/DovahzulPy5987.png" /></p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=6040.html">
+                            <img class="thread-preview-img" src="http://y01.imgup.net/DovahCubeA46ab.png" />
+                            <div>by ImaginaryPart</div>
+                        </a>
+                        <div>February 17, 2016</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>(Not perfect English, I know. Sorry)</p><p>One day I worked on a Python Program while my dragon friend was sleeping next to me.</p><p>Suddenly he woke up and saw what I was working on. He was fascinated and caught. Very interested! &quot;That looks very spellbounding! What are you doing? I want to learn that! That looks awesome!&quot;</p><p>The one and only thing I was able to say, was: &quot;That gets difficult for you, my friend. Because then you have to learn to read and to write every latin letter. The letters you are using doesn&#39;t work with this. But you have a well evolved brain and you won&#39;t get any problems learning programming. Too bad.&quot; Because of this one and only little thing he won&#39;t be able to do this. But I tried fixing it. A language he was able to write. A solution. I found: THUUM-PYTHON!</p><p>What about other ideas (I didn&#39;t try Java, C++ and other)? And how is this idea? (It&#39;s crazy and really not lore-friendly, but why not?)</p><p>I didn&#39;t know how to write numbers. So I thought that Dragons can read numbers with base 2 (10110 = 22). Also I invented Brackets () [] and #.</p><p>This program should display a window with &quot;Hello World&quot; in Dovahzul. On a Thuum-Based system. If there would be one.</p><p>(Next time I think about Mathematic-Formula with that. It looks interesting.</p><p>A simple Hello World Program, Handwritten using Photoshop:</p><p><img style="width: 600px; height: 505px;" alt="" src="http://i01.imgup.net/DovahzulPy5987.png" /></p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="48737"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="https://i.imgur.com/uy763a5.png" width="100" height="100"  /><br />
+                        <span id="postname48737" style="display: none"><a href="viewuser.php%3Fauthor=2815.html">Frinmulaar</a></span>
+                        <span id="postbody48737" style="display:none"><p>That was quite the translation! Here&#39;s a romanization for less rune-oriented people such as myself:</p><p>0&nbsp;&nbsp; &nbsp;kosil tkinter<br />01&nbsp;&nbsp; &nbsp;voth tkinter kosil ttk<br />11<br />100&nbsp;&nbsp; &nbsp;vorul maag_vandul(tkinter.tk):<br />101&nbsp;&nbsp; &nbsp;vorul_faan = &quot;maag vandul&quot;<br />110<br />111&nbsp;&nbsp; &nbsp;v = maag_vandul() // pelaak vandul<br />1000<br />1001&nbsp;&nbsp; &nbsp;kuldde = (101101, &quot;ahnok lein&quot;, &quot;!&quot;)<br />1010&nbsp;&nbsp; &nbsp;k = &quot;&quot;<br />1011<br />1100&nbsp;&nbsp; &nbsp;for i ko weyt(0,ling(kuldde)):<br />1101&nbsp;&nbsp; &nbsp;k += trin(kuldde)<br />1110&nbsp;&nbsp; &nbsp;waan(ni i == 10):<br />1111&nbsp;&nbsp; &nbsp;k += &quot; &quot;<br />10000<br />10001&nbsp;&nbsp; &nbsp;i = tkinter.faan(v)<br />10010&nbsp;&nbsp; &nbsp;pelaak hel_kuld(kuld):<br />10011&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;pahleinuv i<br />10100&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;i.kuld = kuld<br />10101<br />10110&nbsp;&nbsp; &nbsp;hel_kuld(k)<br />10111&nbsp;&nbsp; &nbsp;i.koris()<br />11000<br />11001&nbsp;&nbsp; &nbsp;// bex vekduul<br />11011&nbsp;&nbsp; &nbsp;v.maagkenlok()</p><p>followed by a translation to English and the best Python my limited skill will allow:</p><p>0&nbsp;&nbsp; &nbsp;import tkinter<br />01&nbsp;&nbsp; &nbsp;with tkinter import ttk<br />11<br />100&nbsp;&nbsp; &nbsp;class main_window(tkinter.tk):<br />101&nbsp;&nbsp; &nbsp;class_name = &quot;main window&quot;<br />110<br />111&nbsp;&nbsp; &nbsp;v = main_window() // define window<br />1000<br />1001&nbsp;&nbsp; &nbsp;texts = (101101, &quot;hello world&quot;, &quot;!&quot;)<br />1010&nbsp;&nbsp; &nbsp;k = &quot;&quot;<br />1011<br />1100&nbsp;&nbsp; &nbsp;for i in range(0,len(texts)):<br />1101&nbsp;&nbsp; &nbsp;k += string(texts)<br />1110&nbsp;&nbsp; &nbsp;if(not i == 10):<br />1111&nbsp;&nbsp; &nbsp;k += &quot; &quot;<br />10000<br />10001&nbsp;&nbsp; &nbsp;i = tkinter.name(v)<br />10010&nbsp;&nbsp; &nbsp;def set_text(text):<br />10011&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;global i<br />10100&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;i.text = text<br />10101<br />10110&nbsp;&nbsp; &nbsp;set_text(k)<br />10111&nbsp;&nbsp; &nbsp;i.input()<br />11000<br />11001&nbsp;&nbsp; &nbsp;// open window<br />11011&nbsp;&nbsp; &nbsp;v.maincycle()</p><p>This might just be the single most creative thing I have ever seen on the site. Your brackets and punctuation fit the rune aesthetic very well. In all likelihood, such an undertaking was only possible in the age of invented vocabulary.</p></span>
+                        <a href="viewuser.php%3Fauthor=2815.html">Frinmulaar</a>
+							<br/><span style="font-size:12px;">February 17, 2016</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>That was quite the translation! Here&#39;s a romanization for less rune-oriented people such as myself:</p><p>0&nbsp;&nbsp; &nbsp;kosil tkinter<br />01&nbsp;&nbsp; &nbsp;voth tkinter kosil ttk<br />11<br />100&nbsp;&nbsp; &nbsp;vorul maag_vandul(tkinter.tk):<br />101&nbsp;&nbsp; &nbsp;vorul_faan = &quot;maag vandul&quot;<br />110<br />111&nbsp;&nbsp; &nbsp;v = maag_vandul() // pelaak vandul<br />1000<br />1001&nbsp;&nbsp; &nbsp;kuldde = (101101, &quot;ahnok lein&quot;, &quot;!&quot;)<br />1010&nbsp;&nbsp; &nbsp;k = &quot;&quot;<br />1011<br />1100&nbsp;&nbsp; &nbsp;for i ko weyt(0,ling(kuldde)):<br />1101&nbsp;&nbsp; &nbsp;k += trin(kuldde)<br />1110&nbsp;&nbsp; &nbsp;waan(ni i == 10):<br />1111&nbsp;&nbsp; &nbsp;k += &quot; &quot;<br />10000<br />10001&nbsp;&nbsp; &nbsp;i = tkinter.faan(v)<br />10010&nbsp;&nbsp; &nbsp;pelaak hel_kuld(kuld):<br />10011&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;pahleinuv i<br />10100&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;i.kuld = kuld<br />10101<br />10110&nbsp;&nbsp; &nbsp;hel_kuld(k)<br />10111&nbsp;&nbsp; &nbsp;i.koris()<br />11000<br />11001&nbsp;&nbsp; &nbsp;// bex vekduul<br />11011&nbsp;&nbsp; &nbsp;v.maagkenlok()</p><p>followed by a translation to English and the best Python my limited skill will allow:</p><p>0&nbsp;&nbsp; &nbsp;import tkinter<br />01&nbsp;&nbsp; &nbsp;with tkinter import ttk<br />11<br />100&nbsp;&nbsp; &nbsp;class main_window(tkinter.tk):<br />101&nbsp;&nbsp; &nbsp;class_name = &quot;main window&quot;<br />110<br />111&nbsp;&nbsp; &nbsp;v = main_window() // define window<br />1000<br />1001&nbsp;&nbsp; &nbsp;texts = (101101, &quot;hello world&quot;, &quot;!&quot;)<br />1010&nbsp;&nbsp; &nbsp;k = &quot;&quot;<br />1011<br />1100&nbsp;&nbsp; &nbsp;for i in range(0,len(texts)):<br />1101&nbsp;&nbsp; &nbsp;k += string(texts)<br />1110&nbsp;&nbsp; &nbsp;if(not i == 10):<br />1111&nbsp;&nbsp; &nbsp;k += &quot; &quot;<br />10000<br />10001&nbsp;&nbsp; &nbsp;i = tkinter.name(v)<br />10010&nbsp;&nbsp; &nbsp;def set_text(text):<br />10011&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;global i<br />10100&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;i.text = text<br />10101<br />10110&nbsp;&nbsp; &nbsp;set_text(k)<br />10111&nbsp;&nbsp; &nbsp;i.input()<br />11000<br />11001&nbsp;&nbsp; &nbsp;// open window<br />11011&nbsp;&nbsp; &nbsp;v.maincycle()</p><p>This might just be the single most creative thing I have ever seen on the site. Your brackets and punctuation fit the rune aesthetic very well. In all likelihood, such an undertaking was only possible in the age of invented vocabulary.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=2815.html">
+                            <img class="thread-preview-img" src="https://i.imgur.com/uy763a5.png" />
+                            <div>by Frinmulaar</div>
+                        </a>
+                        <div>February 17, 2016</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>That was quite the translation! Here&#39;s a romanization for less rune-oriented people such as myself:</p><p>0&nbsp;&nbsp; &nbsp;kosil tkinter<br />01&nbsp;&nbsp; &nbsp;voth tkinter kosil ttk<br />11<br />100&nbsp;&nbsp; &nbsp;vorul maag_vandul(tkinter.tk):<br />101&nbsp;&nbsp; &nbsp;vorul_faan = &quot;maag vandul&quot;<br />110<br />111&nbsp;&nbsp; &nbsp;v = maag_vandul() // pelaak vandul<br />1000<br />1001&nbsp;&nbsp; &nbsp;kuldde = (101101, &quot;ahnok lein&quot;, &quot;!&quot;)<br />1010&nbsp;&nbsp; &nbsp;k = &quot;&quot;<br />1011<br />1100&nbsp;&nbsp; &nbsp;for i ko weyt(0,ling(kuldde)):<br />1101&nbsp;&nbsp; &nbsp;k += trin(kuldde)<br />1110&nbsp;&nbsp; &nbsp;waan(ni i == 10):<br />1111&nbsp;&nbsp; &nbsp;k += &quot; &quot;<br />10000<br />10001&nbsp;&nbsp; &nbsp;i = tkinter.faan(v)<br />10010&nbsp;&nbsp; &nbsp;pelaak hel_kuld(kuld):<br />10011&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;pahleinuv i<br />10100&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;i.kuld = kuld<br />10101<br />10110&nbsp;&nbsp; &nbsp;hel_kuld(k)<br />10111&nbsp;&nbsp; &nbsp;i.koris()<br />11000<br />11001&nbsp;&nbsp; &nbsp;// bex vekduul<br />11011&nbsp;&nbsp; &nbsp;v.maagkenlok()</p><p>followed by a translation to English and the best Python my limited skill will allow:</p><p>0&nbsp;&nbsp; &nbsp;import tkinter<br />01&nbsp;&nbsp; &nbsp;with tkinter import ttk<br />11<br />100&nbsp;&nbsp; &nbsp;class main_window(tkinter.tk):<br />101&nbsp;&nbsp; &nbsp;class_name = &quot;main window&quot;<br />110<br />111&nbsp;&nbsp; &nbsp;v = main_window() // define window<br />1000<br />1001&nbsp;&nbsp; &nbsp;texts = (101101, &quot;hello world&quot;, &quot;!&quot;)<br />1010&nbsp;&nbsp; &nbsp;k = &quot;&quot;<br />1011<br />1100&nbsp;&nbsp; &nbsp;for i in range(0,len(texts)):<br />1101&nbsp;&nbsp; &nbsp;k += string(texts)<br />1110&nbsp;&nbsp; &nbsp;if(not i == 10):<br />1111&nbsp;&nbsp; &nbsp;k += &quot; &quot;<br />10000<br />10001&nbsp;&nbsp; &nbsp;i = tkinter.name(v)<br />10010&nbsp;&nbsp; &nbsp;def set_text(text):<br />10011&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;global i<br />10100&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;i.text = text<br />10101<br />10110&nbsp;&nbsp; &nbsp;set_text(k)<br />10111&nbsp;&nbsp; &nbsp;i.input()<br />11000<br />11001&nbsp;&nbsp; &nbsp;// open window<br />11011&nbsp;&nbsp; &nbsp;v.maincycle()</p><p>This might just be the single most creative thing I have ever seen on the site. Your brackets and punctuation fit the rune aesthetic very well. In all likelihood, such an undertaking was only possible in the age of invented vocabulary.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="48743"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/oAqaFzQ.jpg" width="100" height="100"  /><br />
+                        <span id="postname48743" style="display: none"><a href="viewuser.php%3Fauthor=1.html">paarthurnax</a></span>
+                        <span id="postbody48743" style="display:none"><p>Just commenting to say that your handwriting looks amazing! Nice work!</p></span>
+                        <a href="viewuser.php%3Fauthor=1.html">paarthurnax</a>
+							<br/><span style="color:#e8a523; font-size:12px;">Administrator</span><br/><span style="font-size:12px;">February 17, 2016</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Just commenting to say that your handwriting looks amazing! Nice work!</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/oAqaFzQ.jpg" />
+                            <div>by paarthurnax</div>
+                        </a>
+                        <div>February 17, 2016</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Just commenting to say that your handwriting looks amazing! Nice work!</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="48777"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://y01.imgup.net/DovahCubeA46ab.png" width="100" height="100"  /><br />
+                        <span id="postname48777" style="display: none"><a href="viewuser.php%3Fauthor=6040.html">ImaginaryPart</a></span>
+                        <span id="postbody48777" style="display:none"><p>@paarthurnax: Thank you ^^. When I started learning I instantly begun to learn to write/read the runes. But while I was working - my hand begun to hurt...</p><p>@freymulaar:</p><p>In Python for commentation &quot;#&quot; is used. // does work in Java, JavaScript, C++ or C#, (and lot more) but not here.</p><p>Line 10: It has to be &quot;from tkinter import ttk&quot;, maybe I mixed them up while looking them up.</p><p>Line 1001: Here I used a list, not a tuple (would be possible too). I wanted to use angular brackets. (Compare them with the other brackets, I wrote them differently)</p><p>Line 1101: The method for getting a string object out of integer or list for example, is str(x).</p><p>Line 10001: I tried to express a tkinter.Label() object.</p><p>Line 10111: Here I tried to express i.pack(), but there&#39;s no word &quot;to pack&quot;. It is a method to &quot;build&quot; a widget into a window.</p><p>Line 11011: v.mainloop() is the method to start the mainloop of a window (Here v).</p><p>It isn&#39;t easy to find ways (with these runes&#39; rules) to express a symmetry and a sorrounding around an expression. I needed here: +, =, (, ), . (no fullstop, here it&#39;s an &quot;inheritence mark&quot;), :, #, angular brackets.</p><p>Today I thought about possibilities, how such a source-code could be used in the lore. I thought about dragons using magic flat stone plates (maybe basalt), where something is written on and then instantly a sollution will be printed out (like a command console, or Python IDLE). Maybe I will draw a picture to show this idea.</p><p>I wonder, why there is no idea like this here. My opinion: Dragons should also be able to do things like programming or maths. Once they ruled. Not only communication is important to be successful. Mathematic searching for a sollution for example for answering questions like &quot;How do I have to fly, that I take the shortest way to be at least once in Windhelm, Solitude and so on?&quot;, or simply: &quot;How much stamina do I have? Is it enough to fly from point A to point B? How long does it take then? Will it be night, when I arrive?&quot;</p><p>Next time I try to do that with Maths (with german conventions, because I&#39;m german, but it&#39;s not that different). I like writing thinks like this. Because when I write mathematic expressions, it&#39;s not only work - it&#39;s art.</p></span>
+                        <a href="viewuser.php%3Fauthor=6040.html">ImaginaryPart</a>
+							<br/><span style="font-size:12px;">February 18, 2016</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>@paarthurnax: Thank you ^^. When I started learning I instantly begun to learn to write/read the runes. But while I was working - my hand begun to hurt...</p><p>@freymulaar:</p><p>In Python for commentation &quot;#&quot; is used. // does work in Java, JavaScript, C++ or C#, (and lot more) but not here.</p><p>Line 10: It has to be &quot;from tkinter import ttk&quot;, maybe I mixed them up while looking them up.</p><p>Line 1001: Here I used a list, not a tuple (would be possible too). I wanted to use angular brackets. (Compare them with the other brackets, I wrote them differently)</p><p>Line 1101: The method for getting a string object out of integer or list for example, is str(x).</p><p>Line 10001: I tried to express a tkinter.Label() object.</p><p>Line 10111: Here I tried to express i.pack(), but there&#39;s no word &quot;to pack&quot;. It is a method to &quot;build&quot; a widget into a window.</p><p>Line 11011: v.mainloop() is the method to start the mainloop of a window (Here v).</p><p>It isn&#39;t easy to find ways (with these runes&#39; rules) to express a symmetry and a sorrounding around an expression. I needed here: +, =, (, ), . (no fullstop, here it&#39;s an &quot;inheritence mark&quot;), :, #, angular brackets.</p><p>Today I thought about possibilities, how such a source-code could be used in the lore. I thought about dragons using magic flat stone plates (maybe basalt), where something is written on and then instantly a sollution will be printed out (like a command console, or Python IDLE). Maybe I will draw a picture to show this idea.</p><p>I wonder, why there is no idea like this here. My opinion: Dragons should also be able to do things like programming or maths. Once they ruled. Not only communication is important to be successful. Mathematic searching for a sollution for example for answering questions like &quot;How do I have to fly, that I take the shortest way to be at least once in Windhelm, Solitude and so on?&quot;, or simply: &quot;How much stamina do I have? Is it enough to fly from point A to point B? How long does it take then? Will it be night, when I arrive?&quot;</p><p>Next time I try to do that with Maths (with german conventions, because I&#39;m german, but it&#39;s not that different). I like writing thinks like this. Because when I write mathematic expressions, it&#39;s not only work - it&#39;s art.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=6040.html">
+                            <img class="thread-preview-img" src="http://y01.imgup.net/DovahCubeA46ab.png" />
+                            <div>by ImaginaryPart</div>
+                        </a>
+                        <div>February 18, 2016</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>@paarthurnax: Thank you ^^. When I started learning I instantly begun to learn to write/read the runes. But while I was working - my hand begun to hurt...</p><p>@freymulaar:</p><p>In Python for commentation &quot;#&quot; is used. // does work in Java, JavaScript, C++ or C#, (and lot more) but not here.</p><p>Line 10: It has to be &quot;from tkinter import ttk&quot;, maybe I mixed them up while looking them up.</p><p>Line 1001: Here I used a list, not a tuple (would be possible too). I wanted to use angular brackets. (Compare them with the other brackets, I wrote them differently)</p><p>Line 1101: The method for getting a string object out of integer or list for example, is str(x).</p><p>Line 10001: I tried to express a tkinter.Label() object.</p><p>Line 10111: Here I tried to express i.pack(), but there&#39;s no word &quot;to pack&quot;. It is a method to &quot;build&quot; a widget into a window.</p><p>Line 11011: v.mainloop() is the method to start the mainloop of a window (Here v).</p><p>It isn&#39;t easy to find ways (with these runes&#39; rules) to express a symmetry and a sorrounding around an expression. I needed here: +, =, (, ), . (no fullstop, here it&#39;s an &quot;inheritence mark&quot;), :, #, angular brackets.</p><p>Today I thought about possibilities, how such a source-code could be used in the lore. I thought about dragons using magic flat stone plates (maybe basalt), where something is written on and then instantly a sollution will be printed out (like a command console, or Python IDLE). Maybe I will draw a picture to show this idea.</p><p>I wonder, why there is no idea like this here. My opinion: Dragons should also be able to do things like programming or maths. Once they ruled. Not only communication is important to be successful. Mathematic searching for a sollution for example for answering questions like &quot;How do I have to fly, that I take the shortest way to be at least once in Windhelm, Solitude and so on?&quot;, or simply: &quot;How much stamina do I have? Is it enough to fly from point A to point B? How long does it take then? Will it be night, when I arrive?&quot;</p><p>Next time I try to do that with Maths (with german conventions, because I&#39;m german, but it&#39;s not that different). I like writing thinks like this. Because when I write mathematic expressions, it&#39;s not only work - it&#39;s art.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="48779"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="https://i.imgur.com/uy763a5.png" width="100" height="100"  /><br />
+                        <span id="postname48779" style="display: none"><a href="viewuser.php%3Fauthor=2815.html">Frinmulaar</a></span>
+                        <span id="postbody48779" style="display:none"><p>Extremely stretchy speculations like these are ultimately made futile by dragonkind&#39;s immortality. If one is the &quot;apex predator&quot; of all the material planes and doesn&#39;t fear even death itself, what reason is there to change one&#39;s culture?</p><p>Of course that doesn&#39;t mean such thinking can&#39;t be fun and engaging. Contrast <a href="http://i.imgur.com/oYhDQVc.jpg">these campaign posters</a>.</p></span>
+                        <a href="viewuser.php%3Fauthor=2815.html">Frinmulaar</a>
+							<br/><span style="font-size:12px;">February 18, 2016</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Extremely stretchy speculations like these are ultimately made futile by dragonkind&#39;s immortality. If one is the &quot;apex predator&quot; of all the material planes and doesn&#39;t fear even death itself, what reason is there to change one&#39;s culture?</p><p>Of course that doesn&#39;t mean such thinking can&#39;t be fun and engaging. Contrast <a href="http://i.imgur.com/oYhDQVc.jpg">these campaign posters</a>.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=2815.html">
+                            <img class="thread-preview-img" src="https://i.imgur.com/uy763a5.png" />
+                            <div>by Frinmulaar</div>
+                        </a>
+                        <div>February 18, 2016</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Extremely stretchy speculations like these are ultimately made futile by dragonkind&#39;s immortality. If one is the &quot;apex predator&quot; of all the material planes and doesn&#39;t fear even death itself, what reason is there to change one&#39;s culture?</p><p>Of course that doesn&#39;t mean such thinking can&#39;t be fun and engaging. Contrast <a href="http://i.imgur.com/oYhDQVc.jpg">these campaign posters</a>.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="48783"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://www.ukurbex.com/uploads/profile/photo-thumb-19439.jpg" width="100" height="100"  /><br />
+                        <span id="postname48783" style="display: none"><a href="viewuser.php%3Fauthor=6089.html">Ahkrin Descol</a></span>
+                        <span id="postbody48783" style="display:none"><p>I wonder if there&#39;s a font file lying around, might use the runes to stop prying eyes at uni. &nbsp;I don&#39;t want to know how long it took to draw a hello world program, very pretty.</p></span>
+                        <a href="viewuser.php%3Fauthor=6089.html">Ahkrin Descol</a>
+							<br/><span style="font-size:12px;">February 18, 2016</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>I wonder if there&#39;s a font file lying around, might use the runes to stop prying eyes at uni. &nbsp;I don&#39;t want to know how long it took to draw a hello world program, very pretty.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=6089.html">
+                            <img class="thread-preview-img" src="http://www.ukurbex.com/uploads/profile/photo-thumb-19439.jpg" />
+                            <div>by Ahkrin Descol</div>
+                        </a>
+                        <div>February 18, 2016</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>I wonder if there&#39;s a font file lying around, might use the runes to stop prying eyes at uni. &nbsp;I don&#39;t want to know how long it took to draw a hello world program, very pretty.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="48784"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://y01.imgup.net/DovahCubeA46ab.png" width="100" height="100"  /><br />
+                        <span id="postname48784" style="display: none"><a href="viewuser.php%3Fauthor=6040.html">ImaginaryPart</a></span>
+                        <span id="postbody48784" style="display:none"><p>@{Ahkrin Descol}: I think I would be able to create a font file. But at the moment I only would be able. I have to understand my program used for font creation ... Also I have to fix the &quot;double-runes&quot; in the file then. The file used here uses 1,2,3,4,5,6,7,8,9,0 for the runes ii,ir,aa,ah(...). With my counting system (base 2) I only need 2 spaces for 0 and 1. This rune-system just doesn&#39;t give enough room to create more unique but not too complex runes as the latin letters do. There&#39;s no rune with two lines crossing for example. Whereas it wouldn&#39;t seem illogical. I think I have to use this, if I want to start creating translations for mathematic expressions like sqrt,sinh,cosh,tan,asin,Im,Re and the special characters.</p></span>
+                        <a href="viewuser.php%3Fauthor=6040.html">ImaginaryPart</a>
+							<br/><span style="font-size:12px;">February 18, 2016</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>@{Ahkrin Descol}: I think I would be able to create a font file. But at the moment I only would be able. I have to understand my program used for font creation ... Also I have to fix the &quot;double-runes&quot; in the file then. The file used here uses 1,2,3,4,5,6,7,8,9,0 for the runes ii,ir,aa,ah(...). With my counting system (base 2) I only need 2 spaces for 0 and 1. This rune-system just doesn&#39;t give enough room to create more unique but not too complex runes as the latin letters do. There&#39;s no rune with two lines crossing for example. Whereas it wouldn&#39;t seem illogical. I think I have to use this, if I want to start creating translations for mathematic expressions like sqrt,sinh,cosh,tan,asin,Im,Re and the special characters.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=6040.html">
+                            <img class="thread-preview-img" src="http://y01.imgup.net/DovahCubeA46ab.png" />
+                            <div>by ImaginaryPart</div>
+                        </a>
+                        <div>February 18, 2016</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>@{Ahkrin Descol}: I think I would be able to create a font file. But at the moment I only would be able. I have to understand my program used for font creation ... Also I have to fix the &quot;double-runes&quot; in the file then. The file used here uses 1,2,3,4,5,6,7,8,9,0 for the runes ii,ir,aa,ah(...). With my counting system (base 2) I only need 2 spaces for 0 and 1. This rune-system just doesn&#39;t give enough room to create more unique but not too complex runes as the latin letters do. There&#39;s no rune with two lines crossing for example. Whereas it wouldn&#39;t seem illogical. I think I have to use this, if I want to start creating translations for mathematic expressions like sqrt,sinh,cosh,tan,asin,Im,Re and the special characters.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="48785"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="https://yt3.ggpht.com/-rG_bqDzL3e8/AAAAAAAAAAI/AAAAAAAAAAA/-l7kyZENf0o/s100-c-k-no/photo.jpg" width="100" height="100"  /><br />
+                        <span id="postname48785" style="display: none"><a href="viewuser.php%3Fauthor=3376.html">Orkar Isber</a></span>
+                        <span id="postbody48785" style="display:none"><blockquote><a href="viewuser.php%3Fauthor=6089.html">Ahkrin Descol</a><p>I wonder if there&#39;s a font file lying around, might use the runes to stop prying eyes at uni. &nbsp;I don&#39;t want to know how long it took to draw a hello world program, very pretty.</p></blockquote><p>if you mean a dovahzul font file...there are. Just google - we also have 2 stored on thios website im using one myself ^^</p></span>
+                        <a href="viewuser.php%3Fauthor=3376.html">Orkar Isber</a>
+							<br/><span style="font-size:12px;">February 19, 2016</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <blockquote><a href="viewuser.php%3Fauthor=6089.html">Ahkrin Descol</a><p>I wonder if there&#39;s a font file lying around, might use the runes to stop prying eyes at uni. &nbsp;I don&#39;t want to know how long it took to draw a hello world program, very pretty.</p></blockquote><p>if you mean a dovahzul font file...there are. Just google - we also have 2 stored on thios website im using one myself ^^</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=3376.html">
+                            <img class="thread-preview-img" src="https://yt3.ggpht.com/-rG_bqDzL3e8/AAAAAAAAAAI/AAAAAAAAAAA/-l7kyZENf0o/s100-c-k-no/photo.jpg" />
+                            <div>by Orkar Isber</div>
+                        </a>
+                        <div>February 19, 2016</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <blockquote><a href="viewuser.php%3Fauthor=6089.html">Ahkrin Descol</a><p>I wonder if there&#39;s a font file lying around, might use the runes to stop prying eyes at uni. &nbsp;I don&#39;t want to know how long it took to draw a hello world program, very pretty.</p></blockquote><p>if you mean a dovahzul font file...there are. Just google - we also have 2 stored on thios website im using one myself ^^</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="48792"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://y01.imgup.net/DovahCubeA46ab.png" width="100" height="100"  /><br />
+                        <span id="postname48792" style="display: none"><a href="viewuser.php%3Fauthor=6040.html">ImaginaryPart</a></span>
+                        <span id="postbody48792" style="display:none"><p>I&#39;ll make on for myself. Working, working, working, drawing, drawing, drawing, until I&#39;m happy. What would be possibilities (not yet written here) like { or } ? (and the rest of it) I would think about my method for writing the angular brackets, but with a point before the opening brackets and a point after the closing brackets...</p></span>
+                        <a href="viewuser.php%3Fauthor=6040.html">ImaginaryPart</a>
+							<br/><span style="font-size:12px;">February 19, 2016</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>I&#39;ll make on for myself. Working, working, working, drawing, drawing, drawing, until I&#39;m happy. What would be possibilities (not yet written here) like { or } ? (and the rest of it) I would think about my method for writing the angular brackets, but with a point before the opening brackets and a point after the closing brackets...</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=6040.html">
+                            <img class="thread-preview-img" src="http://y01.imgup.net/DovahCubeA46ab.png" />
+                            <div>by ImaginaryPart</div>
+                        </a>
+                        <div>February 19, 2016</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>I&#39;ll make on for myself. Working, working, working, drawing, drawing, drawing, until I&#39;m happy. What would be possibilities (not yet written here) like { or } ? (and the rest of it) I would think about my method for writing the angular brackets, but with a point before the opening brackets and a point after the closing brackets...</p>                    </div>
+                </div>
+                                </div>
+        </div>
+	<p>This thread is more than 6 months old and is no longer open to new posts. If you have a topic you want to discuss, consider starting a new thread. Contact the administrator for assistance if you are the author of this thread.</p><script type="text/javascript">
+function replyToPost(nameelement, postelement){
+	var namehtml = document.getElementById(nameelement).innerHTML;
+	
+	$("#"+postelement + " blockquote").remove();
+	
+	var $post = $(".forumtable #"+postelement).clone();
+	$post.remove("blockquote");
+	
+	var posthtml = $post.html();
+	location.hash = "";
+	location.hash = "reply";
+
+if($(window).width() > 800){
+	document.getElementById('postspan').innerHTML = '<textarea name="body" id="postreply"><blockquote>' + namehtml + '<br />' + posthtml + '</blockquote><br /></textarea>';
+	CKEDITOR.replace( 'body', {
+		  uiColor : '#0B0B0B'});
+	CKEDITOR.on('instanceReady', function(e) {
+		// First time
+		e.editor.document.getBody().setStyle('background-color', '#0b0b0b');
+		e.editor.document.getBody().setStyle('color', '#a3a3a3');
+		e.editor.document.getBody().setStyle('font', '100%/1.4 "Palatino Linotype", "Book Antiqua", Palatino, serif');
+		// in case the user switches to source and back
+		e.editor.on('contentDom', function() {
+			e.editor.document.getBody().setStyle('background-color', '#0b0b0b');
+			e.editor.document.getBody().setStyle('color', '#a3a3a3');
+			e.editor.document.getBody().setStyle('font', '100%/1.4 "Palatino Linotype", "Book Antiqua", Palatino, serif');
+		});
+	});
+	} else{
+		document.getElementById('postreply').innerHTML = '@' + $(namehtml).html() + ' ';
+	}
+}
+
+function makesureDelete() {
+  if (confirm('Are you sure you want to delete this thread?  This will entirely remove the thread and all associated posts from the database.')) {
+    document.getElementById('editthreadform').action = "transact-thread.php?action=Delete%20Thread"
+    document.getElementById('editthreadform').submit();
+  }
+}
+function validatePost(){
+	var valid = true;
+	var error = "";
+	
+	if(CKEDITOR.instances.postreply){
+		if(CKEDITOR.instances.postreply.getData() == ""){
+			error = "Please enter text for your post";
+			valid = false;
+		}
+	} else{
+		if(document.getElementById("postreply").value == ""){
+			error = "Please enter text for your post";
+			valid = false;
+		}
+	}
+
+	if(! valid){
+		document.getElementById('errorText').innerHTML = '<div class="forumtable"><div class="forumitem">' + error + '</div></div>';
+	}
+	
+	if(valid){
+		window.onbeforeunload = null;
+		document.getElementById('newpost').target = "";
+		document.getElementById('newpost').action = "transact-thread.php?action=Post"
+		document.getElementById('newpost').submit();
+	}
+}
+
+function previewPost(){
+	document.getElementById('newpost').action = "previewpost.php"
+	document.getElementById('newpost').target = "_blank";
+	document.getElementById('newpost').submit();
+}
+
+/* Safety net for posts in progress */
+
+var confirmOnPageExit = function (e) 
+{
+	e = e || window.event;
+	
+	var postInProgress = false;
+	
+	if(CKEDITOR.instances.postreply){
+		if(CKEDITOR.instances.postreply.getData() != ""){
+			postInProgress = true;
+		}
+	} else{
+		if(document.getElementById("postreply").value != ""){
+			postInProgress = true;
+		}
+	}
+	
+	if(postInProgress){
+		var message = "If you leave this page, your post in progress will be lost.";
+		if (e) 
+		{
+			e.returnValue = message;
+		}
+		return message;
+	}
+};
+
+window.onbeforeunload = confirmOnPageExit;
+
+$(document).ready(function(){
+	
+	//Dragonscript conversion
+	$(".post-content").each(function(){
+		var content = $(this).html();
+		
+		content = content.replace(/\[/gi, '<span class="dragonspan" style="font-family:dragonscript">');
+		content = content.replace(/\]/gi, '</span>');
+		
+		$(this).html(content);
+		
+		$(this).find(".dragonspan").each(function(){
+			var text = $(this).html();
+			var dragonText = text.replace("", ""); //set by value
+			
+			dragonText = dragonText.replace(/aa/gi, "1");
+			dragonText = dragonText.replace(/ei/gi, "2");
+			dragonText = dragonText.replace(/ii/gi, "3");
+			dragonText = dragonText.replace(/ah/gi, "4");
+			dragonText = dragonText.replace(/uu/gi, "5");
+			dragonText = dragonText.replace(/u'u/gi, "5");
+			dragonText = dragonText.replace(/ur/gi, "6");
+			dragonText = dragonText.replace(/ir/gi, "7");
+			dragonText = dragonText.replace(/oo/gi, "8");
+			dragonText = dragonText.replace(/ey/gi, "9");
+			
+			$(this).html(dragonText);
+			$(this).attr("title", text);			
+		});
+		
+	});
+	
+});
+</script>
+    <br style="clear:both" />
+
+</div>
+</div>
+<div class="footer-new">
+	<div class="footer-tile">
+    	<h3>Language</h3>
+        <ul>
+        	<li><a href="dictionary.php%3Fletter=A.html">Dictionary</a></li>
+            <li><a href="lesson1.php.html">Alphabet</a></li>
+            <li><a href="library.php.html">Library</a></li>
+            <li><a href="lessons.php.html">Learn</a></li>
+        </ul>
+    </div>
+	<div class="footer-tile tile-middle">
+    	<h3>Community</h3>
+        <ul>
+        	<li><a href="forums.php.html">Forums</a></li>
+            <li><a href="questions.php.html">Question Board</a></li>
+            <li><a href="memberslist.php.html">Members List</a></li>
+			<li><a href="privacy-policy.php.html">Privacy Policy</a></li>
+            <li><a href="useraccount.php%3Ferror=0.html">Sign up</a></li>
+        </ul>
+    </div>
+	<div class="footer-tile">
+		<h3>Social</h3>
+		<div class="footer-social"><a href="https://www.facebook.com/Thuumorg"><img src="assets/images/facebook.png" height="32" width="32" /></a>
+        </div>
+		<div class="footer-social"><a href="https://diaryofadragonborn.tumblr.com"><img src="assets/images/tumblr.png" height="32" width="32" /></a>
+        </div>
+		<div class="footer-social"><a href="https://twitter.com/thuumorg"><img src="assets/images/twitter.png" height="32" width="32" /></a>
+        </div>
+    </div>
+    <p>This is an independent site and is not affiliated with Bethesda Softworks, LLC<br/>Background art by <a href="https://www.videogamesartwork.com/games/elder-scrolls-v-skyrim/barrow-entrance" target="_blank">Adam Adamowicz</a></p>
+    </div>
+</div>
+</body>
+
+</html>

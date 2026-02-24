@@ -1,0 +1,994 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+    	        	<title>Rethinking Parts of Speech | Thuum.org - The Dragon Language Dictionary</title>
+                <link rel="stylesheet" href="assets/style5.min.css%3Fv=4.css"  />
+        <link rel="stylesheet" href="assets/jquery-ui.css"  />
+        <meta http-equiv="Content-Type" content="text/html" charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="mobile-web-app-capable" content="yes">
+                	<meta name="description" content="Analyzing the parts of speech in Dovahzul, and a proposal for a new system in place of the English parts of speech.">
+                <meta property="og:image" content="https://www.thuum.org/assets/images/og.jpg" />
+        			<meta property="og:description" content="Analyzing the parts of speech in Dovahzul, and a proposal for a new system in place of the English parts of speech." />
+        		<link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:700' rel='stylesheet' type='text/css'>
+
+	</head>
+    
+        
+    <body>
+   <script type="text/javascript" 
+   src="assets/jquery-1.10.2.min.js"></script>
+	<script src="assets/jquery-ui.js"></script>
+<script type="text/javascript">
+$(function() {
+    $( document ).tooltip();
+});
+
+	<!-- Google Analytics -->
+	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+	
+	ga('create', 'UA-37351553-1', 'auto');
+	
+		
+	ga('send', 'pageview');
+	<!-- End Google Analytics -->
+
+
+</script>
+
+
+
+ <div class="container">
+ <div class="mobilenav">
+        	<div class="dropdown">
+            	<img id="nav-dropdown" src="assets/images/mobile-nav-icon.png" />
+            </div>
+            <div id="nav-main" class="nav-list">
+            	<a href="index.php.html">
+                    <div class="nav-item"><p>Home</p></div>
+                </a>
+                
+				                
+                <div class="nav-item up"><p>Language</p></div>
+                <div class="nav-list">
+                    <div class="nav-item up"><p>Dictionary</p></div>
+                    <div class="nav-list">
+                        <a href="dictionary.php%3Fletter=A.html">
+                            <div class="nav-item"><p>Dragon-English</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=english.html">
+                            <div class="nav-item"><p>English-Dragon</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;lang=deutsch.html">
+                            <div class="nav-item"><p>Drachen-Deutsch</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=deutsch.html">
+                            <div class="nav-item"><p>Drachen-Deutsch</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;lang=francais.html">
+                            <div class="nav-item"><p>Dragon-Français</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=francais.html">
+                            <div class="nav-item"><p>Français-Dragon</p></div>
+                        </a>
+                    </div>
+                    <div class="nav-item up"><p>Legacy Dictionary</p></div>
+                    <div class="nav-list">
+                        <a href="dictionary-legacy.php%3Fletter=A.html">
+                            <div class="nav-item"><p>Dragon-English</p></div>
+                        </a>
+                  		<a href="dictionary-legacy.php%3Fletter=A&amp;mode=english.html">
+                            <div class="nav-item"><p>English-Dragon</p></div>
+                        </a>
+                  		<a href="translate-legacy.php.html">
+                            <div class="nav-item"><p>Legacy Translator</p></div>
+                        </a>
+                  		<a href="search-legacy.php.html">
+                            <div class="nav-item"><p>Legacy Search</p></div>
+                        </a>
+                    </div>
+                    <a href="lesson1.php.html">
+                        <div class="nav-item"><p>Alphabet</p></div>
+                    </a>
+                    <a href="translate.php.html">
+                        <div class="nav-item"><p>Translator</p></div>
+                    </a>
+                    <a href="lesson1.php.html#3">
+                        <div class="nav-item"><p>Transcriber</p></div>
+                    </a>
+                    <a href="search.php.html">
+                        <div class="nav-item"><p>Search</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>Learn</p></div>
+                <div class="nav-list">
+                    <a href="lessons.php.html">
+                        <div class="nav-item"><p>Lessons</p></div>
+                    </a>
+                    <a href="library.php.html">
+                        <div class="nav-item"><p>Library</p></div>
+                    </a>
+                    <a href="https://www.memrise.com/course/183924/dovahzul-canon/">
+                        <div class="nav-item"><p>Memrise Course</p></div>
+                    </a>
+                    <a href="sikaav/index.html">
+                        <div class="nav-item"><p>Sikaav</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>Community</p></div>
+                <div class="nav-list">
+                    <a href="forums.php.html">
+                        <div class="nav-item"><p>Forums</p></div>
+                    </a>
+                    <a href="questions.php.html">
+                        <div class="nav-item"><p>Question Board</p></div>
+                    </a>
+					                    <a href="viewthread.php%3Fthread=390.html">
+                        <div class="nav-item"><p>Pel Pals</p></div>
+                    </a>
+                    <a href="memberslist.php.html">
+                        <div class="nav-item"><p>Members List</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>About</p></div>
+                <div class="nav-list">
+                    <a href="about.php.html">
+                        <div class="nav-item"><p>About Thuum.org</p></div>
+                    </a>
+                    <a href="faq.php.html">
+                        <div class="nav-item"><p>FAQ</p></div>
+                    </a>
+                </div>
+                <a href="library.php.html">
+                    <div class="nav-item"><p>Library</p></div>
+                </a>
+                <a href="sitemap.php.html">
+                    <div class="nav-item"><p>Site Map</p></div>
+                </a>
+                                <a href="login.php.html">
+                    <div class="nav-item"><p>Login</p></div>
+                </a>
+                            </div>
+        </div>
+        
+        <div class="headingbar">
+        	<a href="message.php%3Fto=1.html" class="heading-content">
+            	<div class="square square-large square-t"></div>
+        		<h1>Thuum.org</h1>
+                <p>A community for the dragon language of <em>The Elder Scrolls V: Skyrim</em></p>
+            </a>
+        </div>
+        
+        <div class="mobile-header">
+        	<h1>Thuum.org</h1>
+            <p>A community for the dragon language of <em>The Elder Scrolls V: Skyrim</em></p>
+        </div>
+  <div class="content">
+<ul class="topnav">
+    <li><a href="index.php.html">Home</a></li>
+    <li>
+        <a href="dictionary.php%3Fletter=A.html">Language</a>
+        <ul class="subnav">
+            <li><a href="dictionary.php%3Fletter=A.html">Dictionary
+            <img src="assets/images/subscribed.png" style="position:relative; left:52px; top: 3px; border:0px;"/>
+            </a>
+                <ul class="subsubnav">
+                    <li><a href="dictionary.php%3Fletter=A.html">Dragon-English</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=english.html">English-Dragon</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;lang=deutsch.html">Drachen-Deutsch</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=deutsch.html">Deutsch-Drachen</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;lang=francais.html">Dragon-Français</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=francais.html">Français-Dragon</a></li>
+                </ul>
+            </li>
+            <li><a href="dictionary-legacy.php%3Fletter=A.html">Legacy Dictionary
+            <img src="assets/images/subscribed.png" style="position:relative; left:5px; top: 3px; border:0px;"/>
+            </a>
+                <ul class="subsubnav">
+                    <li><a href="dictionary-legacy.php%3Fletter=A.html">Dragon-English</a></li>
+                    <li><a href="dictionary-legacy.php%3Fletter=A&amp;mode=english.html">English-Dragon</a></li>
+                    <li><a href="translate-legacy.php.html">Legacy Translator</a></li>
+                    <li><a href="search-legacy.php.html">Legacy Search</a></li>
+                </ul>
+            </li>
+            <li><a href="lesson1.php.html">Alphabet</a></li>
+            <li><a href="translate.php.html">Translator</a></li>
+            <li><a href="lesson1.php.html#3">Transcriber</a></li>
+            <li><a href="search.php.html">Search</a></li>
+        </ul>
+    </li>
+    <li>
+        <a href="lessons.php.html">Learn</a>
+        <ul class="subnav">
+            <li><a href="lessons.php.html">Lessons</a></li>
+            <li><a href="library.php.html">Library</a></li>
+            <li><a href="viewthread.php%3Fpage=2&amp;thread=464.html#">Games
+            <img src="assets/images/subscribed.png" style="position:relative; left:40px; top: 3px; border:0px;"/></a>
+            	<ul class="subsubnav">
+                	<li><a href="sikaav/index.html">Sikaav</a></li>
+                	<li><a href="forelnaar/index.html">Forelnaar</a></li>
+                    <li><a href="labyrinth.php.html">The Labyrinth</a></li>
+                </ul>
+            </li>
+            <li><a href="https://www.memrise.com/course/183924/dovahzul-canon/">Memrise Course</a></li>
+    	</ul>
+    </li>
+    <li>
+        <a href="forums.php.html">Community</a>
+        <ul class="subnav">
+            <li><a href="forums.php.html">Forums
+				<img src="assets/images/subscribed.png" style="position:relative; left:50px; top: 3px; border:0px;"/></a>
+                    <ul class="subsubnav">
+                        <li><a href="viewforum.php%3Fforum=2.html">Rules, FAQ & Help</a></li>
+                        <li><a href="viewforum.php%3Fforum=3.html">Site Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=4.html">Dragon Language Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=5.html">The Elder Scrolls General Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=10.html">International Translation Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=14.html">Roleplay Forum</a></li>
+                        <li><a href="viewforum.php%3Fforum=6.html">The Hearth</a></li>
+                    </ul>
+                </li>
+            <li><a href="questions.php.html">Question Board</a></li>
+                            <li><a href="viewthread.php%3Fthread=390.html">Pel Pals</a></li>
+            <li><a href="memberslist.php.html">Members List</a></li>
+        </ul>
+    </li>
+    <li>
+    	<a href="about.php.html">About</a>
+        <ul class="subnav">
+            <li><a href="about.php.html">About Thuum.org</a></li>
+            <li><a href="faq.php.html">FAQ</a></li>
+        </ul>
+    </li>
+    <li>
+    	<a href="sitemap.php.html">Site Map</a>
+    </li>
+       
+              
+    	<li><a href="login.php%3Ferror=0.html">Login</a></li>  
+            </ul>
+    <div id="maincolumn">
+<script type="text/javascript">
+
+$(document).ready(function(){	
+	$("ul.topnav li ").mouseover(function() { //When trigger is clicked...
+		
+		//Following events are applied to the subnav itself (moving subnav up and down)
+		$(this).find("ul.subnav").show(); //Drop down the subnav on click
+
+		$(this).hover(function() {
+		}, function(){	
+			$(this).parent().find("ul.subnav").hide(); //When the mouse hovers out of the subnav, move it back up
+		});
+
+		//Following events are applied to the trigger (Hover events for the trigger)
+		}).hover(function() { 
+			$(this).addClass("subhover"); //On hover over, add class "subhover"
+		}, function(){	//On Hover Out
+			$(this).removeClass("subhover"); //On hover out, remove class "subhover"
+	});
+	
+	$(".subnav li ").mouseover(function() { //When trigger is clicked...
+		
+		//Following events are applied to the subnav itself (moving subnav up and down)
+		$(this).find("ul.subsubnav").show(); //Drop down the subnav on click
+
+		$(this).hover(function() {
+		}, function(){	
+			$(this).parent().find("ul.subsubnav").hide(); //When the mouse hovers out of the subnav, move it back up
+		});
+
+		//Following events are applied to the trigger (Hover events for the trigger)
+		}).hover(function() { 
+			$(this).addClass("subhover"); //On hover over, add class "subhover"
+		}, function(){	//On Hover Out
+			$(this).removeClass("subhover"); //On hover out, remove class "subhover"
+	});
+	
+	$("#nav-dropdown").click(function(){
+		if($("#nav-main").css("display") == "none"){
+			$("#nav-main").slideDown(250);
+		} else{
+			$("#nav-main").slideUp(250);
+		}
+	});
+	
+	$(".nav-item").click(function(){
+		$list = $(this).next();
+		if($list.attr("class") == "nav-list"){
+			if($list.css("display") == "none"){
+				$(this).removeClass("up");
+				$(this).addClass("down");
+				$list.slideDown(250);
+			} else{
+				$(this).removeClass("down");
+				$(this).addClass("up");
+				$list.slideUp(250);
+			}
+		}
+	});
+	
+	$(".notification-link").click(function(e){
+		e.preventDefault();
+		
+		$('<div id="modal"></div>').appendTo('body')
+			.html('<div id="content"><div id="msg-form"><p>Getting notifications...</p></div></div>')
+			.dialog({
+				modal: true, title: '', zIndex: 10000, autoOpen: true,
+				width: '480', resizable: false,
+				close: function (event, ui) {
+					$(this).remove();
+				}
+			});
+		
+		$.ajax({
+		   type: "POST",
+		   url: "ajax/get-notifications.php",
+		   success: function(data)
+		   {
+				$("#modal").dialog("close");
+				$('<div id="modal"></div>').appendTo('body')
+					.html('<div id="content"><div id="msg-form">'+data+'</div></div>')
+					.dialog({
+						modal: true, title: '', zIndex: 10000, autoOpen: true,
+						width: '480', resizable: false,
+						close: function (event, ui) {
+							$(this).remove();
+						}
+					});
+					
+				var notes = $(".ui-front #msg-form .notification").length;
+				
+				$(".total-notifications").each(function(){
+					var count = parseInt($(this).html());
+					count -= notes;
+					$(this).html(count);
+				});
+				
+				document.activeElement.blur();
+		   },
+		   error: function(){
+			   $(".ui-front #msg-form").html("An error occured while getting notifications. Please refresh and try again.");
+		   }
+		});
+		
+	});
+
+});
+</script>
+
+	<h1>Rethinking Parts of Speech</h1>
+
+<div class="forumtable">
+    	<div class="forumitem">
+            <a href="forums.php.html">Forums</a> >
+            <a href="viewforum.php%3Fforum=4.html">Dragon Language Discussion</a> ><a href="viewthread.php%3Fthread=464.html" > Rethinking Parts of Speech</a>        </div>
+</div>
+<div class="forumtable">
+    <div class="forumitem">
+    	<div style="text-align:right">
+        <a href="viewthread.php%3Fpage=1&amp;thread=464.html" ><< </a>&nbsp;<a href="viewthread.php%3Fpage=1&amp;thread=464.html" >< </a>&nbsp;<a href="viewthread.php%3Fpage=1&amp;thread=464.html" >1</a>&nbsp;&nbsp;<span style="font-weight:bold; padding:5px; color:#111; background:#ccc;">2</span>&nbsp;&nbsp;<a href="viewthread.php%3Fpage=3&amp;thread=464.html" >3</a>&nbsp;&nbsp;<a href="viewthread.php%3Fpage=4&amp;thread=464.html" >4</a>&nbsp;<a href="viewthread.php%3Fpage=3&amp;thread=464.html" >> </a><a href="viewthread.php%3Fpage=4&amp;thread=464.html" >>> </a>&nbsp;        </div>
+    </div>
+</div>
+		<a name="8145"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/0GSBaar.png?1" width="100" height="100"  /><br />
+                        <span id="postname8145" style="display: none"><a href="viewuser.php%3Fauthor=2039.html">Mul klo riik</a></span>
+                        <span id="postbody8145" style="display:none"><p><i>This post has been deleted.</i></p></span>
+                        <a href="viewuser.php%3Fauthor=2039.html">Mul klo riik</a>
+							<br/><span style="font-size:12px;">September 16, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p><i>This post has been deleted.</i></p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=2039.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/0GSBaar.png?1" />
+                            <div>by Mul klo riik</div>
+                        </a>
+                        <div>September 16, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p><i>This post has been deleted.</i></p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="8146"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/oAqaFzQ.jpg" width="100" height="100"  /><br />
+                        <span id="postname8146" style="display: none"><a href="viewuser.php%3Fauthor=1.html">paarthurnax</a></span>
+                        <span id="postbody8146" style="display:none"><blockquote><a href="viewuser.php%3Fauthor=2039.html">Mul klo riik</a><blockquote><a href="viewuser.php%3Fauthor=1453.html">Foduiiz</a><p>How many more opinions do we need to put this idea forward? I know!&nbsp;Get a strawpoll on the front page!</p></blockquote><p>Or a poll system? Eh Paarthurnax? On a more serious note, I do beleive adding more parts of speech would save many people time, and confusion. You wouldn&#39;t beleive how much I struggle to learn these words. If it were a grammar thing, I would have gotten it at first glance. I am pro this change, how long would it take to reformat this?</p></blockquote><p>It would take some work. Something that simplifies it is that, essentially all invented verbs would be strong verbs by default, and then we&#39;ll delete their related noun. Same with adjectives.</p><p>One question that remains is how the search page will be reformatted. I suppose while searching Dovahzul, the options could be the above, and then it could switch to &quot;verb,&quot; &quot;adjective,&quot; etc. while searching English.</p></span>
+                        <a href="viewuser.php%3Fauthor=1.html">paarthurnax</a>
+							<br/><span style="color:#e8a523; font-size:12px;">Administrator</span><br/><span style="font-size:12px;">September 16, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <blockquote><a href="viewuser.php%3Fauthor=2039.html">Mul klo riik</a><blockquote><a href="viewuser.php%3Fauthor=1453.html">Foduiiz</a><p>How many more opinions do we need to put this idea forward? I know!&nbsp;Get a strawpoll on the front page!</p></blockquote><p>Or a poll system? Eh Paarthurnax? On a more serious note, I do beleive adding more parts of speech would save many people time, and confusion. You wouldn&#39;t beleive how much I struggle to learn these words. If it were a grammar thing, I would have gotten it at first glance. I am pro this change, how long would it take to reformat this?</p></blockquote><p>It would take some work. Something that simplifies it is that, essentially all invented verbs would be strong verbs by default, and then we&#39;ll delete their related noun. Same with adjectives.</p><p>One question that remains is how the search page will be reformatted. I suppose while searching Dovahzul, the options could be the above, and then it could switch to &quot;verb,&quot; &quot;adjective,&quot; etc. while searching English.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/oAqaFzQ.jpg" />
+                            <div>by paarthurnax</div>
+                        </a>
+                        <div>September 16, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <blockquote><a href="viewuser.php%3Fauthor=2039.html">Mul klo riik</a><blockquote><a href="viewuser.php%3Fauthor=1453.html">Foduiiz</a><p>How many more opinions do we need to put this idea forward? I know!&nbsp;Get a strawpoll on the front page!</p></blockquote><p>Or a poll system? Eh Paarthurnax? On a more serious note, I do beleive adding more parts of speech would save many people time, and confusion. You wouldn&#39;t beleive how much I struggle to learn these words. If it were a grammar thing, I would have gotten it at first glance. I am pro this change, how long would it take to reformat this?</p></blockquote><p>It would take some work. Something that simplifies it is that, essentially all invented verbs would be strong verbs by default, and then we&#39;ll delete their related noun. Same with adjectives.</p><p>One question that remains is how the search page will be reformatted. I suppose while searching Dovahzul, the options could be the above, and then it could switch to &quot;verb,&quot; &quot;adjective,&quot; etc. while searching English.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="8195"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/0GSBaar.png?1" width="100" height="100"  /><br />
+                        <span id="postname8195" style="display: none"><a href="viewuser.php%3Fauthor=2039.html">Mul klo riik</a></span>
+                        <span id="postbody8195" style="display:none"><p>Have a check/uncheck&nbsp;option to include strong/weak verbs? &nbsp;Have the English searcher accept the options for&nbsp;either strong or weak verbs/adj as it&#39;s simplified equivilent seems a better idea.</p></span>
+                        <a href="viewuser.php%3Fauthor=2039.html">Mul klo riik</a>
+							<br/><span style="font-size:12px;">September 18, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Have a check/uncheck&nbsp;option to include strong/weak verbs? &nbsp;Have the English searcher accept the options for&nbsp;either strong or weak verbs/adj as it&#39;s simplified equivilent seems a better idea.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=2039.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/0GSBaar.png?1" />
+                            <div>by Mul klo riik</div>
+                        </a>
+                        <div>September 18, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Have a check/uncheck&nbsp;option to include strong/weak verbs? &nbsp;Have the English searcher accept the options for&nbsp;either strong or weak verbs/adj as it&#39;s simplified equivilent seems a better idea.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="12704"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="https://31.media.tumblr.com/f547333fe87a8a1f2310e3cef2e288b1/tumblr_mxofw7CrWo1rse8rro1_100.jpg" width="100" height="100"  /><br />
+                        <span id="postname12704" style="display: none"><a href="viewuser.php%3Fauthor=772.html">Aaliizah</a></span>
+                        <span id="postbody12704" style="display:none"><p>This thread has been inactive for a while. Are we still going through with it? I&#39;d hate to see such a great idea die. :(</p></span>
+                        <a href="viewuser.php%3Fauthor=772.html">Aaliizah</a>
+							<br/><span style="font-size:12px;">January 3, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>This thread has been inactive for a while. Are we still going through with it? I&#39;d hate to see such a great idea die. :(</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=772.html">
+                            <img class="thread-preview-img" src="https://31.media.tumblr.com/f547333fe87a8a1f2310e3cef2e288b1/tumblr_mxofw7CrWo1rse8rro1_100.jpg" />
+                            <div>by Aaliizah</div>
+                        </a>
+                        <div>January 3, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>This thread has been inactive for a while. Are we still going through with it? I&#39;d hate to see such a great idea die. :(</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="12706"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/oAqaFzQ.jpg" width="100" height="100"  /><br />
+                        <span id="postname12706" style="display: none"><a href="viewuser.php%3Fauthor=1.html">paarthurnax</a></span>
+                        <span id="postbody12706" style="display:none"><blockquote><a href="viewuser.php%3Fauthor=772.html">Aaliizah</a><p>This thread has been inactive for a while. Are we still going through with it? I&#39;d hate to see such a great idea die. :(</p></blockquote><p>Thanks for bringing this back up! I&#39;d love to go with the idea, but it&#39;ll take a lot of work to implement. I&#39;d want to change how the dictionary is set up. Right now, word definitions are a line of text. For example:</p><p><em>laan&nbsp;</em>(verb) Want, Request, Question, Ask</p><p>I&#39;d want to change this to something like:</p><p><em>laan (</em>strong verb)</p><p>1. (verb) to want, ask, or request<br />2. (noun) want, request, question</p><p>This would take a lot of work to set up. I&#39;ll have time to figure that out in the near future.</p></span>
+                        <a href="viewuser.php%3Fauthor=1.html">paarthurnax</a>
+							<br/><span style="color:#e8a523; font-size:12px;">Administrator</span><br/><span style="font-size:12px;">January 3, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <blockquote><a href="viewuser.php%3Fauthor=772.html">Aaliizah</a><p>This thread has been inactive for a while. Are we still going through with it? I&#39;d hate to see such a great idea die. :(</p></blockquote><p>Thanks for bringing this back up! I&#39;d love to go with the idea, but it&#39;ll take a lot of work to implement. I&#39;d want to change how the dictionary is set up. Right now, word definitions are a line of text. For example:</p><p><em>laan&nbsp;</em>(verb) Want, Request, Question, Ask</p><p>I&#39;d want to change this to something like:</p><p><em>laan (</em>strong verb)</p><p>1. (verb) to want, ask, or request<br />2. (noun) want, request, question</p><p>This would take a lot of work to set up. I&#39;ll have time to figure that out in the near future.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/oAqaFzQ.jpg" />
+                            <div>by paarthurnax</div>
+                        </a>
+                        <div>January 3, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <blockquote><a href="viewuser.php%3Fauthor=772.html">Aaliizah</a><p>This thread has been inactive for a while. Are we still going through with it? I&#39;d hate to see such a great idea die. :(</p></blockquote><p>Thanks for bringing this back up! I&#39;d love to go with the idea, but it&#39;ll take a lot of work to implement. I&#39;d want to change how the dictionary is set up. Right now, word definitions are a line of text. For example:</p><p><em>laan&nbsp;</em>(verb) Want, Request, Question, Ask</p><p>I&#39;d want to change this to something like:</p><p><em>laan (</em>strong verb)</p><p>1. (verb) to want, ask, or request<br />2. (noun) want, request, question</p><p>This would take a lot of work to set up. I&#39;ll have time to figure that out in the near future.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="12710"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="https://31.media.tumblr.com/f547333fe87a8a1f2310e3cef2e288b1/tumblr_mxofw7CrWo1rse8rro1_100.jpg" width="100" height="100"  /><br />
+                        <span id="postname12710" style="display: none"><a href="viewuser.php%3Fauthor=772.html">Aaliizah</a></span>
+                        <span id="postbody12710" style="display:none"><p>Sounds good!&nbsp;Is there anything we can do to help you or do we just have to wait while you go it alone?</p></span>
+                        <a href="viewuser.php%3Fauthor=772.html">Aaliizah</a>
+							<br/><span style="font-size:12px;">January 3, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Sounds good!&nbsp;Is there anything we can do to help you or do we just have to wait while you go it alone?</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=772.html">
+                            <img class="thread-preview-img" src="https://31.media.tumblr.com/f547333fe87a8a1f2310e3cef2e288b1/tumblr_mxofw7CrWo1rse8rro1_100.jpg" />
+                            <div>by Aaliizah</div>
+                        </a>
+                        <div>January 3, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Sounds good!&nbsp;Is there anything we can do to help you or do we just have to wait while you go it alone?</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="12711"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/oAqaFzQ.jpg" width="100" height="100"  /><br />
+                        <span id="postname12711" style="display: none"><a href="viewuser.php%3Fauthor=1.html">paarthurnax</a></span>
+                        <span id="postbody12711" style="display:none"><p>Most of it I&#39;ll need to do alone, but maybe I can find a way for you all to help out. I&#39;ll need to think on it some more!</p></span>
+                        <a href="viewuser.php%3Fauthor=1.html">paarthurnax</a>
+							<br/><span style="color:#e8a523; font-size:12px;">Administrator</span><br/><span style="font-size:12px;">January 3, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Most of it I&#39;ll need to do alone, but maybe I can find a way for you all to help out. I&#39;ll need to think on it some more!</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/oAqaFzQ.jpg" />
+                            <div>by paarthurnax</div>
+                        </a>
+                        <div>January 3, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Most of it I&#39;ll need to do alone, but maybe I can find a way for you all to help out. I&#39;ll need to think on it some more!</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="12712"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="https://31.media.tumblr.com/f547333fe87a8a1f2310e3cef2e288b1/tumblr_mxofw7CrWo1rse8rro1_100.jpg" width="100" height="100"  /><br />
+                        <span id="postname12712" style="display: none"><a href="viewuser.php%3Fauthor=772.html">Aaliizah</a></span>
+                        <span id="postbody12712" style="display:none"><p>Okay. Let us know if there&#39;s anything we can do!</p></span>
+                        <a href="viewuser.php%3Fauthor=772.html">Aaliizah</a>
+							<br/><span style="font-size:12px;">January 3, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Okay. Let us know if there&#39;s anything we can do!</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=772.html">
+                            <img class="thread-preview-img" src="https://31.media.tumblr.com/f547333fe87a8a1f2310e3cef2e288b1/tumblr_mxofw7CrWo1rse8rro1_100.jpg" />
+                            <div>by Aaliizah</div>
+                        </a>
+                        <div>January 3, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Okay. Let us know if there&#39;s anything we can do!</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="13896"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/oAqaFzQ.jpg" width="100" height="100"  /><br />
+                        <span id="postname13896" style="display: none"><a href="viewuser.php%3Fauthor=1.html">paarthurnax</a></span>
+                        <span id="postbody13896" style="display:none"><p>Okay, I think I&#39;ve finally figured out the logistics of how to make this happen. Before I was thinking of it in terms of a separate table, but I don&#39;t think it needs to be that complicated.&nbsp;There&#39;ll be a separate text field for the definition list, separated by a forward slash, let&#39;s say. So for a word like&nbsp;<em>aak</em> &quot;guide,&quot; it might look like:</p><blockquote><p>v.&nbsp;to guide/n.&nbsp;guide; guidance</p></blockquote><p>And then this&#39;ll be parsed and displayed like so:</p><p><em>v.</em> to guide<br /><em style="font-size: 100%; line-height: 1.4;">n.</em><span style="font-size: 100%; line-height: 1.4;"> guide; guidance</span></p><p>Another example with&nbsp;<em>kinzon&nbsp;</em>&quot;sharp&quot;:</p><blockquote><p><em>adj.&nbsp;</em>sharp/<em>adv. </em>sharply<em>/</em>v.&nbsp;to sharpen<em>/</em><em>n. </em>sharpness</p></blockquote><p>And then this would become:</p><p><em>adj.&nbsp;</em>sharp<br /><em>adv.&nbsp;</em>sharply<br /><em>v.&nbsp;</em>to sharpen<br /><em>n.&nbsp;</em>sharpness</p><p>The good news is this won&#39;t take much technical work to set up. Either way, it&#39;ll still require a lot of manual work. Someone will need to go through the dictionary and fill out these definitions for each word. If you&#39;d like to help out Aaziilah, I&#39;d be more than happy to have the extra hands.</p></span>
+                        <a href="viewuser.php%3Fauthor=1.html">paarthurnax</a>
+							<br/><span style="color:#e8a523; font-size:12px;">Administrator</span><br/><span style="font-size:12px;">January 28, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Okay, I think I&#39;ve finally figured out the logistics of how to make this happen. Before I was thinking of it in terms of a separate table, but I don&#39;t think it needs to be that complicated.&nbsp;There&#39;ll be a separate text field for the definition list, separated by a forward slash, let&#39;s say. So for a word like&nbsp;<em>aak</em> &quot;guide,&quot; it might look like:</p><blockquote><p>v.&nbsp;to guide/n.&nbsp;guide; guidance</p></blockquote><p>And then this&#39;ll be parsed and displayed like so:</p><p><em>v.</em> to guide<br /><em style="font-size: 100%; line-height: 1.4;">n.</em><span style="font-size: 100%; line-height: 1.4;"> guide; guidance</span></p><p>Another example with&nbsp;<em>kinzon&nbsp;</em>&quot;sharp&quot;:</p><blockquote><p><em>adj.&nbsp;</em>sharp/<em>adv. </em>sharply<em>/</em>v.&nbsp;to sharpen<em>/</em><em>n. </em>sharpness</p></blockquote><p>And then this would become:</p><p><em>adj.&nbsp;</em>sharp<br /><em>adv.&nbsp;</em>sharply<br /><em>v.&nbsp;</em>to sharpen<br /><em>n.&nbsp;</em>sharpness</p><p>The good news is this won&#39;t take much technical work to set up. Either way, it&#39;ll still require a lot of manual work. Someone will need to go through the dictionary and fill out these definitions for each word. If you&#39;d like to help out Aaziilah, I&#39;d be more than happy to have the extra hands.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/oAqaFzQ.jpg" />
+                            <div>by paarthurnax</div>
+                        </a>
+                        <div>January 28, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Okay, I think I&#39;ve finally figured out the logistics of how to make this happen. Before I was thinking of it in terms of a separate table, but I don&#39;t think it needs to be that complicated.&nbsp;There&#39;ll be a separate text field for the definition list, separated by a forward slash, let&#39;s say. So for a word like&nbsp;<em>aak</em> &quot;guide,&quot; it might look like:</p><blockquote><p>v.&nbsp;to guide/n.&nbsp;guide; guidance</p></blockquote><p>And then this&#39;ll be parsed and displayed like so:</p><p><em>v.</em> to guide<br /><em style="font-size: 100%; line-height: 1.4;">n.</em><span style="font-size: 100%; line-height: 1.4;"> guide; guidance</span></p><p>Another example with&nbsp;<em>kinzon&nbsp;</em>&quot;sharp&quot;:</p><blockquote><p><em>adj.&nbsp;</em>sharp/<em>adv. </em>sharply<em>/</em>v.&nbsp;to sharpen<em>/</em><em>n. </em>sharpness</p></blockquote><p>And then this would become:</p><p><em>adj.&nbsp;</em>sharp<br /><em>adv.&nbsp;</em>sharply<br /><em>v.&nbsp;</em>to sharpen<br /><em>n.&nbsp;</em>sharpness</p><p>The good news is this won&#39;t take much technical work to set up. Either way, it&#39;ll still require a lot of manual work. Someone will need to go through the dictionary and fill out these definitions for each word. If you&#39;d like to help out Aaziilah, I&#39;d be more than happy to have the extra hands.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="13899"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="https://31.media.tumblr.com/f547333fe87a8a1f2310e3cef2e288b1/tumblr_mxofw7CrWo1rse8rro1_100.jpg" width="100" height="100"  /><br />
+                        <span id="postname13899" style="display: none"><a href="viewuser.php%3Fauthor=772.html">Aaliizah</a></span>
+                        <span id="postbody13899" style="display:none"><p>Oh, absolutely! I would love to help with that. I&#39;m so excited that this is finally being executed!&nbsp;</p><p>Would we be doing this with all four canon levels or just a select few?&nbsp;And how exactly would I change the information in the entry? Would you have to give me access to the entries? Or would I just go through each entry and then send you the information rather than changing it myself? And how should we split up the work? <em style="font-size: 100%; line-height: 22.3999996185303px;">Krosis, unslaad laansemindok.</em><em> Onikaan saraan ko drem, nuz zu&#39;u ni onik.</em> ;)</p></span>
+                        <a href="viewuser.php%3Fauthor=772.html">Aaliizah</a>
+							<br/><span style="font-size:12px;">January 28, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Oh, absolutely! I would love to help with that. I&#39;m so excited that this is finally being executed!&nbsp;</p><p>Would we be doing this with all four canon levels or just a select few?&nbsp;And how exactly would I change the information in the entry? Would you have to give me access to the entries? Or would I just go through each entry and then send you the information rather than changing it myself? And how should we split up the work? <em style="font-size: 100%; line-height: 22.3999996185303px;">Krosis, unslaad laansemindok.</em><em> Onikaan saraan ko drem, nuz zu&#39;u ni onik.</em> ;)</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=772.html">
+                            <img class="thread-preview-img" src="https://31.media.tumblr.com/f547333fe87a8a1f2310e3cef2e288b1/tumblr_mxofw7CrWo1rse8rro1_100.jpg" />
+                            <div>by Aaliizah</div>
+                        </a>
+                        <div>January 28, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Oh, absolutely! I would love to help with that. I&#39;m so excited that this is finally being executed!&nbsp;</p><p>Would we be doing this with all four canon levels or just a select few?&nbsp;And how exactly would I change the information in the entry? Would you have to give me access to the entries? Or would I just go through each entry and then send you the information rather than changing it myself? And how should we split up the work? <em style="font-size: 100%; line-height: 22.3999996185303px;">Krosis, unslaad laansemindok.</em><em> Onikaan saraan ko drem, nuz zu&#39;u ni onik.</em> ;)</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="13900"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/oAqaFzQ.jpg" width="100" height="100"  /><br />
+                        <span id="postname13900" style="display: none"><a href="viewuser.php%3Fauthor=1.html">paarthurnax</a></span>
+                        <span id="postbody13900" style="display:none"><p>I&#39;d promote you to Moderator for this task.&nbsp;I was thinking we&#39;d start with just canon words first, and we could divide it by letter. So I could start from A, you could start at Z, and we could meet in the middle. I&#39;ll be able to provide more specific instructions when we get there.</p></span>
+                        <a href="viewuser.php%3Fauthor=1.html">paarthurnax</a>
+							<br/><span style="color:#e8a523; font-size:12px;">Administrator</span><br/><span style="font-size:12px;">January 28, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>I&#39;d promote you to Moderator for this task.&nbsp;I was thinking we&#39;d start with just canon words first, and we could divide it by letter. So I could start from A, you could start at Z, and we could meet in the middle. I&#39;ll be able to provide more specific instructions when we get there.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/oAqaFzQ.jpg" />
+                            <div>by paarthurnax</div>
+                        </a>
+                        <div>January 28, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>I&#39;d promote you to Moderator for this task.&nbsp;I was thinking we&#39;d start with just canon words first, and we could divide it by letter. So I could start from A, you could start at Z, and we could meet in the middle. I&#39;ll be able to provide more specific instructions when we get there.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="13901"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="https://31.media.tumblr.com/f547333fe87a8a1f2310e3cef2e288b1/tumblr_mxofw7CrWo1rse8rro1_100.jpg" width="100" height="100"  /><br />
+                        <span id="postname13901" style="display: none"><a href="viewuser.php%3Fauthor=772.html">Aaliizah</a></span>
+                        <span id="postbody13901" style="display:none"><p>Oh, and for words (I&#39;m starting with&nbsp;canon for now in my own document) that already have translations for a specific part of speech, should I include that part of speech in the definition of the more vague word or just leave it out? For example, I&#39;m at <em>aak</em> and I&#39;m wondering whether I should include the noun &quot;service&quot; in the definition or leave it to <em>ahmik</em>.</p></span>
+                        <a href="viewuser.php%3Fauthor=772.html">Aaliizah</a>
+							<br/><span style="font-size:12px;">January 28, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Oh, and for words (I&#39;m starting with&nbsp;canon for now in my own document) that already have translations for a specific part of speech, should I include that part of speech in the definition of the more vague word or just leave it out? For example, I&#39;m at <em>aak</em> and I&#39;m wondering whether I should include the noun &quot;service&quot; in the definition or leave it to <em>ahmik</em>.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=772.html">
+                            <img class="thread-preview-img" src="https://31.media.tumblr.com/f547333fe87a8a1f2310e3cef2e288b1/tumblr_mxofw7CrWo1rse8rro1_100.jpg" />
+                            <div>by Aaliizah</div>
+                        </a>
+                        <div>January 28, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Oh, and for words (I&#39;m starting with&nbsp;canon for now in my own document) that already have translations for a specific part of speech, should I include that part of speech in the definition of the more vague word or just leave it out? For example, I&#39;m at <em>aak</em> and I&#39;m wondering whether I should include the noun &quot;service&quot; in the definition or leave it to <em>ahmik</em>.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="13902"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="https://31.media.tumblr.com/f547333fe87a8a1f2310e3cef2e288b1/tumblr_mxofw7CrWo1rse8rro1_100.jpg" width="100" height="100"  /><br />
+                        <span id="postname13902" style="display: none"><a href="viewuser.php%3Fauthor=772.html">Aaliizah</a></span>
+                        <span id="postbody13902" style="display:none"><p>Oh, wow! <em>Lot zin</em>.&nbsp;Thank you! I&#39;m assuming this would just be temporary, yes?</p><p>And that sounds great! I&#39;ll get working on the Zs in my document and work my way up until I have the access.</p></span>
+                        <a href="viewuser.php%3Fauthor=772.html">Aaliizah</a>
+							<br/><span style="font-size:12px;">January 28, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Oh, wow! <em>Lot zin</em>.&nbsp;Thank you! I&#39;m assuming this would just be temporary, yes?</p><p>And that sounds great! I&#39;ll get working on the Zs in my document and work my way up until I have the access.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=772.html">
+                            <img class="thread-preview-img" src="https://31.media.tumblr.com/f547333fe87a8a1f2310e3cef2e288b1/tumblr_mxofw7CrWo1rse8rro1_100.jpg" />
+                            <div>by Aaliizah</div>
+                        </a>
+                        <div>January 28, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Oh, wow! <em>Lot zin</em>.&nbsp;Thank you! I&#39;m assuming this would just be temporary, yes?</p><p>And that sounds great! I&#39;ll get working on the Zs in my document and work my way up until I have the access.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="13903"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/oAqaFzQ.jpg" width="100" height="100"  /><br />
+                        <span id="postname13903" style="display: none"><a href="viewuser.php%3Fauthor=1.html">paarthurnax</a></span>
+                        <span id="postbody13903" style="display:none"><p>For a word like&nbsp;<em>aam</em>, that&#39;ll be considered a &quot;weak verb&quot; since there&#39;s an explicit&nbsp;word for the noun&nbsp;&quot;service.&quot;</p><p>In your document, feel free to expand definitions as you think fit, but for the first pass of entries, we&#39;ll just write what&#39;s currently in the definition. For example, right now&nbsp;<em>kinzon&nbsp;</em>is only listed to mean &quot;sharp,&quot; so I&#39;ll leave that one be. After the first pass, then we can go back and consider words to delete and definitions to move around.</p></span>
+                        <a href="viewuser.php%3Fauthor=1.html">paarthurnax</a>
+							<br/><span style="color:#e8a523; font-size:12px;">Administrator</span><br/><span style="font-size:12px;">January 28, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>For a word like&nbsp;<em>aam</em>, that&#39;ll be considered a &quot;weak verb&quot; since there&#39;s an explicit&nbsp;word for the noun&nbsp;&quot;service.&quot;</p><p>In your document, feel free to expand definitions as you think fit, but for the first pass of entries, we&#39;ll just write what&#39;s currently in the definition. For example, right now&nbsp;<em>kinzon&nbsp;</em>is only listed to mean &quot;sharp,&quot; so I&#39;ll leave that one be. After the first pass, then we can go back and consider words to delete and definitions to move around.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/oAqaFzQ.jpg" />
+                            <div>by paarthurnax</div>
+                        </a>
+                        <div>January 28, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>For a word like&nbsp;<em>aam</em>, that&#39;ll be considered a &quot;weak verb&quot; since there&#39;s an explicit&nbsp;word for the noun&nbsp;&quot;service.&quot;</p><p>In your document, feel free to expand definitions as you think fit, but for the first pass of entries, we&#39;ll just write what&#39;s currently in the definition. For example, right now&nbsp;<em>kinzon&nbsp;</em>is only listed to mean &quot;sharp,&quot; so I&#39;ll leave that one be. After the first pass, then we can go back and consider words to delete and definitions to move around.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="13911"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="https://31.media.tumblr.com/f547333fe87a8a1f2310e3cef2e288b1/tumblr_mxofw7CrWo1rse8rro1_100.jpg" width="100" height="100"  /><br />
+                        <span id="postname13911" style="display: none"><a href="viewuser.php%3Fauthor=772.html">Aaliizah</a></span>
+                        <span id="postbody13911" style="display:none"><p>Okay. So, to summarize and clarify, this is what I understand:</p><ol><li>I will change each entry&#39;s part of speech to correlate with our new system--strong verbs, weak adjectives, etc.</li><li>I will not add any definitions to any entries, which we will do later.</li></ol><p>For example, this is what might&nbsp;come up in the search bar:</p><p><span style="font-size:14px;"><span style="font-size:20px;">Od</span></span></p><p>&nbsp; &nbsp; &nbsp;<em>(strong verb)</em>&nbsp;Snow</p><p>&nbsp; &nbsp; &nbsp;Canon</p><p>And this is what might come up in the actual entry:</p><p>&nbsp;</p><div style="font-family:dragonscript;" title="OD"><div style="font-family:dragonscript;" title="OD">OD</div>&nbsp;<span style="font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif; font-size: 100%; line-height: 1.4;">Od </span><em style="font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif; font-size: 100%; line-height: 1.4;">(strong verb)</em><span style="font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif; font-size: 100%; line-height: 1.4;"> - Snow</span></div><p><span style="font-size:14px;">This is where I&#39;m kind of unclear. How exactly will I parse out the definitions? I understand that I&#39;m not adding any definitions. So would that mean that I would only list the noun definition even though being a strong verb would, by definition, make it&nbsp;both a noun and a verb? This is how I&nbsp;<em>think</em> I should do this:</span></p><div style="font-family:dragonscript;" title="OD"><div style="font-family:dragonscript;" title="OD">OD</div>&nbsp;<span style="font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif; font-size: 100%; line-height: 1.4;">Od&nbsp;(strong verb)&nbsp;- Snow</span></div><p><em>n.</em> snow</p><p><em>v.</em> to snow</p><p>&nbsp;</p><p>Is any of this right? What did I get wrong? Is there more to it?&nbsp;I want to make sure I completely understand what I&#39;m doing.</p></span>
+                        <a href="viewuser.php%3Fauthor=772.html">Aaliizah</a>
+							<br/><span style="font-size:12px;">January 28, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Okay. So, to summarize and clarify, this is what I understand:</p><ol><li>I will change each entry&#39;s part of speech to correlate with our new system--strong verbs, weak adjectives, etc.</li><li>I will not add any definitions to any entries, which we will do later.</li></ol><p>For example, this is what might&nbsp;come up in the search bar:</p><p><span style="font-size:14px;"><span style="font-size:20px;">Od</span></span></p><p>&nbsp; &nbsp; &nbsp;<em>(strong verb)</em>&nbsp;Snow</p><p>&nbsp; &nbsp; &nbsp;Canon</p><p>And this is what might come up in the actual entry:</p><p>&nbsp;</p><div style="font-family:dragonscript;" title="OD"><div style="font-family:dragonscript;" title="OD">OD</div>&nbsp;<span style="font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif; font-size: 100%; line-height: 1.4;">Od </span><em style="font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif; font-size: 100%; line-height: 1.4;">(strong verb)</em><span style="font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif; font-size: 100%; line-height: 1.4;"> - Snow</span></div><p><span style="font-size:14px;">This is where I&#39;m kind of unclear. How exactly will I parse out the definitions? I understand that I&#39;m not adding any definitions. So would that mean that I would only list the noun definition even though being a strong verb would, by definition, make it&nbsp;both a noun and a verb? This is how I&nbsp;<em>think</em> I should do this:</span></p><div style="font-family:dragonscript;" title="OD"><div style="font-family:dragonscript;" title="OD">OD</div>&nbsp;<span style="font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif; font-size: 100%; line-height: 1.4;">Od&nbsp;(strong verb)&nbsp;- Snow</span></div><p><em>n.</em> snow</p><p><em>v.</em> to snow</p><p>&nbsp;</p><p>Is any of this right? What did I get wrong? Is there more to it?&nbsp;I want to make sure I completely understand what I&#39;m doing.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=772.html">
+                            <img class="thread-preview-img" src="https://31.media.tumblr.com/f547333fe87a8a1f2310e3cef2e288b1/tumblr_mxofw7CrWo1rse8rro1_100.jpg" />
+                            <div>by Aaliizah</div>
+                        </a>
+                        <div>January 28, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Okay. So, to summarize and clarify, this is what I understand:</p><ol><li>I will change each entry&#39;s part of speech to correlate with our new system--strong verbs, weak adjectives, etc.</li><li>I will not add any definitions to any entries, which we will do later.</li></ol><p>For example, this is what might&nbsp;come up in the search bar:</p><p><span style="font-size:14px;"><span style="font-size:20px;">Od</span></span></p><p>&nbsp; &nbsp; &nbsp;<em>(strong verb)</em>&nbsp;Snow</p><p>&nbsp; &nbsp; &nbsp;Canon</p><p>And this is what might come up in the actual entry:</p><p>&nbsp;</p><div style="font-family:dragonscript;" title="OD"><div style="font-family:dragonscript;" title="OD">OD</div>&nbsp;<span style="font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif; font-size: 100%; line-height: 1.4;">Od </span><em style="font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif; font-size: 100%; line-height: 1.4;">(strong verb)</em><span style="font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif; font-size: 100%; line-height: 1.4;"> - Snow</span></div><p><span style="font-size:14px;">This is where I&#39;m kind of unclear. How exactly will I parse out the definitions? I understand that I&#39;m not adding any definitions. So would that mean that I would only list the noun definition even though being a strong verb would, by definition, make it&nbsp;both a noun and a verb? This is how I&nbsp;<em>think</em> I should do this:</span></p><div style="font-family:dragonscript;" title="OD"><div style="font-family:dragonscript;" title="OD">OD</div>&nbsp;<span style="font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif; font-size: 100%; line-height: 1.4;">Od&nbsp;(strong verb)&nbsp;- Snow</span></div><p><em>n.</em> snow</p><p><em>v.</em> to snow</p><p>&nbsp;</p><p>Is any of this right? What did I get wrong? Is there more to it?&nbsp;I want to make sure I completely understand what I&#39;m doing.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+	<div class="forumtable">
+    <div class="forumitem">
+    	<div style="text-align:right">
+        <a href="viewthread.php%3Fpage=1&amp;thread=464.html" ><< </a>&nbsp;<a href="viewthread.php%3Fpage=1&amp;thread=464.html" >< </a>&nbsp;<a href="viewthread.php%3Fpage=1&amp;thread=464.html" >1</a>&nbsp;&nbsp;<span style="font-weight:bold; padding:5px; color:#111; background:#ccc;">2</span>&nbsp;&nbsp;<a href="viewthread.php%3Fpage=3&amp;thread=464.html" >3</a>&nbsp;&nbsp;<a href="viewthread.php%3Fpage=4&amp;thread=464.html" >4</a>&nbsp;<a href="viewthread.php%3Fpage=3&amp;thread=464.html" >> </a><a href="viewthread.php%3Fpage=4&amp;thread=464.html" >>> </a>&nbsp;        </div>
+    </div>
+</div>
+    <p>This thread is more than 6 months old and is no longer open to new posts. If you have a topic you want to discuss, consider starting a new thread. Contact the administrator for assistance if you are the author of this thread.</p><script type="text/javascript">
+function replyToPost(nameelement, postelement){
+	var namehtml = document.getElementById(nameelement).innerHTML;
+	
+	$("#"+postelement + " blockquote").remove();
+	
+	var $post = $(".forumtable #"+postelement).clone();
+	$post.remove("blockquote");
+	
+	var posthtml = $post.html();
+	location.hash = "";
+	location.hash = "reply";
+
+if($(window).width() > 800){
+	document.getElementById('postspan').innerHTML = '<textarea name="body" id="postreply"><blockquote>' + namehtml + '<br />' + posthtml + '</blockquote><br /></textarea>';
+	CKEDITOR.replace( 'body', {
+		  uiColor : '#0B0B0B'});
+	CKEDITOR.on('instanceReady', function(e) {
+		// First time
+		e.editor.document.getBody().setStyle('background-color', '#0b0b0b');
+		e.editor.document.getBody().setStyle('color', '#a3a3a3');
+		e.editor.document.getBody().setStyle('font', '100%/1.4 "Palatino Linotype", "Book Antiqua", Palatino, serif');
+		// in case the user switches to source and back
+		e.editor.on('contentDom', function() {
+			e.editor.document.getBody().setStyle('background-color', '#0b0b0b');
+			e.editor.document.getBody().setStyle('color', '#a3a3a3');
+			e.editor.document.getBody().setStyle('font', '100%/1.4 "Palatino Linotype", "Book Antiqua", Palatino, serif');
+		});
+	});
+	} else{
+		document.getElementById('postreply').innerHTML = '@' + $(namehtml).html() + ' ';
+	}
+}
+
+function makesureDelete() {
+  if (confirm('Are you sure you want to delete this thread?  This will entirely remove the thread and all associated posts from the database.')) {
+    document.getElementById('editthreadform').action = "transact-thread.php?action=Delete%20Thread"
+    document.getElementById('editthreadform').submit();
+  }
+}
+function validatePost(){
+	var valid = true;
+	var error = "";
+	
+	if(CKEDITOR.instances.postreply){
+		if(CKEDITOR.instances.postreply.getData() == ""){
+			error = "Please enter text for your post";
+			valid = false;
+		}
+	} else{
+		if(document.getElementById("postreply").value == ""){
+			error = "Please enter text for your post";
+			valid = false;
+		}
+	}
+
+	if(! valid){
+		document.getElementById('errorText').innerHTML = '<div class="forumtable"><div class="forumitem">' + error + '</div></div>';
+	}
+	
+	if(valid){
+		window.onbeforeunload = null;
+		document.getElementById('newpost').target = "";
+		document.getElementById('newpost').action = "transact-thread.php?action=Post"
+		document.getElementById('newpost').submit();
+	}
+}
+
+function previewPost(){
+	document.getElementById('newpost').action = "previewpost.php"
+	document.getElementById('newpost').target = "_blank";
+	document.getElementById('newpost').submit();
+}
+
+/* Safety net for posts in progress */
+
+var confirmOnPageExit = function (e) 
+{
+	e = e || window.event;
+	
+	var postInProgress = false;
+	
+	if(CKEDITOR.instances.postreply){
+		if(CKEDITOR.instances.postreply.getData() != ""){
+			postInProgress = true;
+		}
+	} else{
+		if(document.getElementById("postreply").value != ""){
+			postInProgress = true;
+		}
+	}
+	
+	if(postInProgress){
+		var message = "If you leave this page, your post in progress will be lost.";
+		if (e) 
+		{
+			e.returnValue = message;
+		}
+		return message;
+	}
+};
+
+window.onbeforeunload = confirmOnPageExit;
+
+$(document).ready(function(){
+	
+	//Dragonscript conversion
+	$(".post-content").each(function(){
+		var content = $(this).html();
+		
+		content = content.replace(/\[/gi, '<span class="dragonspan" style="font-family:dragonscript">');
+		content = content.replace(/\]/gi, '</span>');
+		
+		$(this).html(content);
+		
+		$(this).find(".dragonspan").each(function(){
+			var text = $(this).html();
+			var dragonText = text.replace("", ""); //set by value
+			
+			dragonText = dragonText.replace(/aa/gi, "1");
+			dragonText = dragonText.replace(/ei/gi, "2");
+			dragonText = dragonText.replace(/ii/gi, "3");
+			dragonText = dragonText.replace(/ah/gi, "4");
+			dragonText = dragonText.replace(/uu/gi, "5");
+			dragonText = dragonText.replace(/u'u/gi, "5");
+			dragonText = dragonText.replace(/ur/gi, "6");
+			dragonText = dragonText.replace(/ir/gi, "7");
+			dragonText = dragonText.replace(/oo/gi, "8");
+			dragonText = dragonText.replace(/ey/gi, "9");
+			
+			$(this).html(dragonText);
+			$(this).attr("title", text);			
+		});
+		
+	});
+	
+});
+</script>
+    <br style="clear:both" />
+
+</div>
+</div>
+<div class="footer-new">
+	<div class="footer-tile">
+    	<h3>Language</h3>
+        <ul>
+        	<li><a href="dictionary.php%3Fletter=A.html">Dictionary</a></li>
+            <li><a href="lesson1.php.html">Alphabet</a></li>
+            <li><a href="library.php.html">Library</a></li>
+            <li><a href="lessons.php.html">Learn</a></li>
+        </ul>
+    </div>
+	<div class="footer-tile tile-middle">
+    	<h3>Community</h3>
+        <ul>
+        	<li><a href="forums.php.html">Forums</a></li>
+            <li><a href="questions.php.html">Question Board</a></li>
+            <li><a href="memberslist.php.html">Members List</a></li>
+			<li><a href="privacy-policy.php.html">Privacy Policy</a></li>
+            <li><a href="useraccount.php%3Ferror=0.html">Sign up</a></li>
+        </ul>
+    </div>
+	<div class="footer-tile">
+		<h3>Social</h3>
+		<div class="footer-social"><a href="https://www.facebook.com/Thuumorg"><img src="assets/images/facebook.png" height="32" width="32" /></a>
+        </div>
+		<div class="footer-social"><a href="https://diaryofadragonborn.tumblr.com"><img src="assets/images/tumblr.png" height="32" width="32" /></a>
+        </div>
+		<div class="footer-social"><a href="https://twitter.com/thuumorg"><img src="assets/images/twitter.png" height="32" width="32" /></a>
+        </div>
+    </div>
+    <p>This is an independent site and is not affiliated with Bethesda Softworks, LLC<br/>Background art by <a href="https://www.videogamesartwork.com/games/elder-scrolls-v-skyrim/barrow-entrance" target="_blank">Adam Adamowicz</a></p>
+    </div>
+</div>
+</body>
+
+</html>

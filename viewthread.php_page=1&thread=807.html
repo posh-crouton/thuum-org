@@ -1,0 +1,959 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+    	        	<title>Project: Dovahzul Text-to-Speech | Thuum.org - The Dragon Language Dictionary</title>
+                <link rel="stylesheet" href="assets/style5.min.css%3Fv=4.css"  />
+        <link rel="stylesheet" href="assets/jquery-ui.css"  />
+        <meta http-equiv="Content-Type" content="text/html" charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="mobile-web-app-capable" content="yes">
+                	<meta name="description" content="An idea so crazy, it will almost certainly work.">
+                <meta property="og:image" content="https://www.thuum.org/assets/images/og.jpg" />
+        			<meta property="og:description" content="An idea so crazy, it will almost certainly work." />
+        		<link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:700' rel='stylesheet' type='text/css'>
+
+	</head>
+    
+        
+    <body>
+   <script type="text/javascript" 
+   src="assets/jquery-1.10.2.min.js"></script>
+	<script src="assets/jquery-ui.js"></script>
+<script type="text/javascript">
+$(function() {
+    $( document ).tooltip();
+});
+
+	<!-- Google Analytics -->
+	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+	
+	ga('create', 'UA-37351553-1', 'auto');
+	
+		
+	ga('send', 'pageview');
+	<!-- End Google Analytics -->
+
+
+</script>
+
+
+
+ <div class="container">
+ <div class="mobilenav">
+        	<div class="dropdown">
+            	<img id="nav-dropdown" src="assets/images/mobile-nav-icon.png" />
+            </div>
+            <div id="nav-main" class="nav-list">
+            	<a href="index.php.html">
+                    <div class="nav-item"><p>Home</p></div>
+                </a>
+                
+				                
+                <div class="nav-item up"><p>Language</p></div>
+                <div class="nav-list">
+                    <div class="nav-item up"><p>Dictionary</p></div>
+                    <div class="nav-list">
+                        <a href="dictionary.php%3Fletter=A.html">
+                            <div class="nav-item"><p>Dragon-English</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=english.html">
+                            <div class="nav-item"><p>English-Dragon</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;lang=deutsch.html">
+                            <div class="nav-item"><p>Drachen-Deutsch</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=deutsch.html">
+                            <div class="nav-item"><p>Drachen-Deutsch</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;lang=francais.html">
+                            <div class="nav-item"><p>Dragon-Français</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=francais.html">
+                            <div class="nav-item"><p>Français-Dragon</p></div>
+                        </a>
+                    </div>
+                    <div class="nav-item up"><p>Legacy Dictionary</p></div>
+                    <div class="nav-list">
+                        <a href="dictionary-legacy.php%3Fletter=A.html">
+                            <div class="nav-item"><p>Dragon-English</p></div>
+                        </a>
+                  		<a href="dictionary-legacy.php%3Fletter=A&amp;mode=english.html">
+                            <div class="nav-item"><p>English-Dragon</p></div>
+                        </a>
+                  		<a href="translate-legacy.php.html">
+                            <div class="nav-item"><p>Legacy Translator</p></div>
+                        </a>
+                  		<a href="search-legacy.php.html">
+                            <div class="nav-item"><p>Legacy Search</p></div>
+                        </a>
+                    </div>
+                    <a href="lesson1.php.html">
+                        <div class="nav-item"><p>Alphabet</p></div>
+                    </a>
+                    <a href="translate.php.html">
+                        <div class="nav-item"><p>Translator</p></div>
+                    </a>
+                    <a href="lesson1.php.html#3">
+                        <div class="nav-item"><p>Transcriber</p></div>
+                    </a>
+                    <a href="search.php.html">
+                        <div class="nav-item"><p>Search</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>Learn</p></div>
+                <div class="nav-list">
+                    <a href="lessons.php.html">
+                        <div class="nav-item"><p>Lessons</p></div>
+                    </a>
+                    <a href="library.php.html">
+                        <div class="nav-item"><p>Library</p></div>
+                    </a>
+                    <a href="https://www.memrise.com/course/183924/dovahzul-canon/">
+                        <div class="nav-item"><p>Memrise Course</p></div>
+                    </a>
+                    <a href="sikaav/index.html">
+                        <div class="nav-item"><p>Sikaav</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>Community</p></div>
+                <div class="nav-list">
+                    <a href="forums.php.html">
+                        <div class="nav-item"><p>Forums</p></div>
+                    </a>
+                    <a href="questions.php.html">
+                        <div class="nav-item"><p>Question Board</p></div>
+                    </a>
+					                    <a href="viewthread.php%3Fthread=390.html">
+                        <div class="nav-item"><p>Pel Pals</p></div>
+                    </a>
+                    <a href="memberslist.php.html">
+                        <div class="nav-item"><p>Members List</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>About</p></div>
+                <div class="nav-list">
+                    <a href="about.php.html">
+                        <div class="nav-item"><p>About Thuum.org</p></div>
+                    </a>
+                    <a href="faq.php.html">
+                        <div class="nav-item"><p>FAQ</p></div>
+                    </a>
+                </div>
+                <a href="library.php.html">
+                    <div class="nav-item"><p>Library</p></div>
+                </a>
+                <a href="sitemap.php.html">
+                    <div class="nav-item"><p>Site Map</p></div>
+                </a>
+                                <a href="login.php.html">
+                    <div class="nav-item"><p>Login</p></div>
+                </a>
+                            </div>
+        </div>
+        
+        <div class="headingbar">
+        	<a href="message.php%3Fto=1.html" class="heading-content">
+            	<div class="square square-large square-t"></div>
+        		<h1>Thuum.org</h1>
+                <p>A community for the dragon language of <em>The Elder Scrolls V: Skyrim</em></p>
+            </a>
+        </div>
+        
+        <div class="mobile-header">
+        	<h1>Thuum.org</h1>
+            <p>A community for the dragon language of <em>The Elder Scrolls V: Skyrim</em></p>
+        </div>
+  <div class="content">
+<ul class="topnav">
+    <li><a href="index.php.html">Home</a></li>
+    <li>
+        <a href="dictionary.php%3Fletter=A.html">Language</a>
+        <ul class="subnav">
+            <li><a href="dictionary.php%3Fletter=A.html">Dictionary
+            <img src="assets/images/subscribed.png" style="position:relative; left:52px; top: 3px; border:0px;"/>
+            </a>
+                <ul class="subsubnav">
+                    <li><a href="dictionary.php%3Fletter=A.html">Dragon-English</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=english.html">English-Dragon</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;lang=deutsch.html">Drachen-Deutsch</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=deutsch.html">Deutsch-Drachen</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;lang=francais.html">Dragon-Français</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=francais.html">Français-Dragon</a></li>
+                </ul>
+            </li>
+            <li><a href="dictionary-legacy.php%3Fletter=A.html">Legacy Dictionary
+            <img src="assets/images/subscribed.png" style="position:relative; left:5px; top: 3px; border:0px;"/>
+            </a>
+                <ul class="subsubnav">
+                    <li><a href="dictionary-legacy.php%3Fletter=A.html">Dragon-English</a></li>
+                    <li><a href="dictionary-legacy.php%3Fletter=A&amp;mode=english.html">English-Dragon</a></li>
+                    <li><a href="translate-legacy.php.html">Legacy Translator</a></li>
+                    <li><a href="search-legacy.php.html">Legacy Search</a></li>
+                </ul>
+            </li>
+            <li><a href="lesson1.php.html">Alphabet</a></li>
+            <li><a href="translate.php.html">Translator</a></li>
+            <li><a href="lesson1.php.html#3">Transcriber</a></li>
+            <li><a href="search.php.html">Search</a></li>
+        </ul>
+    </li>
+    <li>
+        <a href="lessons.php.html">Learn</a>
+        <ul class="subnav">
+            <li><a href="lessons.php.html">Lessons</a></li>
+            <li><a href="library.php.html">Library</a></li>
+            <li><a href="viewthread.php%3Fpage=1&amp;thread=807.html#">Games
+            <img src="assets/images/subscribed.png" style="position:relative; left:40px; top: 3px; border:0px;"/></a>
+            	<ul class="subsubnav">
+                	<li><a href="sikaav/index.html">Sikaav</a></li>
+                	<li><a href="forelnaar/index.html">Forelnaar</a></li>
+                    <li><a href="labyrinth.php.html">The Labyrinth</a></li>
+                </ul>
+            </li>
+            <li><a href="https://www.memrise.com/course/183924/dovahzul-canon/">Memrise Course</a></li>
+    	</ul>
+    </li>
+    <li>
+        <a href="forums.php.html">Community</a>
+        <ul class="subnav">
+            <li><a href="forums.php.html">Forums
+				<img src="assets/images/subscribed.png" style="position:relative; left:50px; top: 3px; border:0px;"/></a>
+                    <ul class="subsubnav">
+                        <li><a href="viewforum.php%3Fforum=2.html">Rules, FAQ & Help</a></li>
+                        <li><a href="viewforum.php%3Fforum=3.html">Site Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=4.html">Dragon Language Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=5.html">The Elder Scrolls General Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=10.html">International Translation Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=14.html">Roleplay Forum</a></li>
+                        <li><a href="viewforum.php%3Fforum=6.html">The Hearth</a></li>
+                    </ul>
+                </li>
+            <li><a href="questions.php.html">Question Board</a></li>
+                            <li><a href="viewthread.php%3Fthread=390.html">Pel Pals</a></li>
+            <li><a href="memberslist.php.html">Members List</a></li>
+        </ul>
+    </li>
+    <li>
+    	<a href="about.php.html">About</a>
+        <ul class="subnav">
+            <li><a href="about.php.html">About Thuum.org</a></li>
+            <li><a href="faq.php.html">FAQ</a></li>
+        </ul>
+    </li>
+    <li>
+    	<a href="sitemap.php.html">Site Map</a>
+    </li>
+       
+              
+    	<li><a href="login.php%3Ferror=0.html">Login</a></li>  
+            </ul>
+    <div id="maincolumn">
+<script type="text/javascript">
+
+$(document).ready(function(){	
+	$("ul.topnav li ").mouseover(function() { //When trigger is clicked...
+		
+		//Following events are applied to the subnav itself (moving subnav up and down)
+		$(this).find("ul.subnav").show(); //Drop down the subnav on click
+
+		$(this).hover(function() {
+		}, function(){	
+			$(this).parent().find("ul.subnav").hide(); //When the mouse hovers out of the subnav, move it back up
+		});
+
+		//Following events are applied to the trigger (Hover events for the trigger)
+		}).hover(function() { 
+			$(this).addClass("subhover"); //On hover over, add class "subhover"
+		}, function(){	//On Hover Out
+			$(this).removeClass("subhover"); //On hover out, remove class "subhover"
+	});
+	
+	$(".subnav li ").mouseover(function() { //When trigger is clicked...
+		
+		//Following events are applied to the subnav itself (moving subnav up and down)
+		$(this).find("ul.subsubnav").show(); //Drop down the subnav on click
+
+		$(this).hover(function() {
+		}, function(){	
+			$(this).parent().find("ul.subsubnav").hide(); //When the mouse hovers out of the subnav, move it back up
+		});
+
+		//Following events are applied to the trigger (Hover events for the trigger)
+		}).hover(function() { 
+			$(this).addClass("subhover"); //On hover over, add class "subhover"
+		}, function(){	//On Hover Out
+			$(this).removeClass("subhover"); //On hover out, remove class "subhover"
+	});
+	
+	$("#nav-dropdown").click(function(){
+		if($("#nav-main").css("display") == "none"){
+			$("#nav-main").slideDown(250);
+		} else{
+			$("#nav-main").slideUp(250);
+		}
+	});
+	
+	$(".nav-item").click(function(){
+		$list = $(this).next();
+		if($list.attr("class") == "nav-list"){
+			if($list.css("display") == "none"){
+				$(this).removeClass("up");
+				$(this).addClass("down");
+				$list.slideDown(250);
+			} else{
+				$(this).removeClass("down");
+				$(this).addClass("up");
+				$list.slideUp(250);
+			}
+		}
+	});
+	
+	$(".notification-link").click(function(e){
+		e.preventDefault();
+		
+		$('<div id="modal"></div>').appendTo('body')
+			.html('<div id="content"><div id="msg-form"><p>Getting notifications...</p></div></div>')
+			.dialog({
+				modal: true, title: '', zIndex: 10000, autoOpen: true,
+				width: '480', resizable: false,
+				close: function (event, ui) {
+					$(this).remove();
+				}
+			});
+		
+		$.ajax({
+		   type: "POST",
+		   url: "ajax/get-notifications.php",
+		   success: function(data)
+		   {
+				$("#modal").dialog("close");
+				$('<div id="modal"></div>').appendTo('body')
+					.html('<div id="content"><div id="msg-form">'+data+'</div></div>')
+					.dialog({
+						modal: true, title: '', zIndex: 10000, autoOpen: true,
+						width: '480', resizable: false,
+						close: function (event, ui) {
+							$(this).remove();
+						}
+					});
+					
+				var notes = $(".ui-front #msg-form .notification").length;
+				
+				$(".total-notifications").each(function(){
+					var count = parseInt($(this).html());
+					count -= notes;
+					$(this).html(count);
+				});
+				
+				document.activeElement.blur();
+		   },
+		   error: function(){
+			   $(".ui-front #msg-form").html("An error occured while getting notifications. Please refresh and try again.");
+		   }
+		});
+		
+	});
+
+});
+</script>
+
+	<h1>Project: Dovahzul Text-to-Speech</h1>
+
+<div class="forumtable">
+    	<div class="forumitem">
+            <a href="forums.php.html">Forums</a> >
+            <a href="viewforum.php%3Fforum=4.html">Dragon Language Discussion</a> ><a href="viewthread.php%3Fthread=807.html" > Project: Dovahzul Text-to-Speech</a>        </div>
+</div>
+<div class="forumtable">
+    <div class="forumitem">
+    	<div style="text-align:right">
+        &nbsp;<span style="font-weight:bold; padding:5px; color:#111; background:#ccc;">1</span>&nbsp;        </div>
+    </div>
+</div>
+		<a name="14167"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="https://i.imgur.com/uy763a5.png" width="100" height="100"  /><br />
+                        <span id="postname14167" style="display: none"><a href="viewuser.php%3Fauthor=2815.html">Frinmulaar</a></span>
+                        <span id="postbody14167" style="display:none"><p>I have been gobbling up any and all information about Dovahzul for a week now, and it seems to me that this language is perfectly suited for the other thing I know how to do. Which is TTS.</p><p>TTS (Text-to-Speech Systems) are software programs that convert written language to audible speech. They&#39;re used as screen readers for the visually impaired, in very small screenless mobile devices, and for announcing the names of stations in some trains. Since I learned how to write Java code, I&#39;ve been fascinated by audio systems, particularly human-mimicking ones. And it just so happens that Dovahzul is regularly pronounced as spelled, and doesn&#39;t require extensive knowledge of word stresses.</p><p>So, what I&#39;m thinking of is a simple text window. The user types Dovahzul phrases, presses a button, and hears the input text spoken in the breathy bass voice of a dragon. This could perhaps be used to learn pronunciation at some point.</p><p>I think this might just be possible given what I know about programming and recording. Should anything decent come out of it, I will share the program. What do you think?</p></span>
+                        <a href="viewuser.php%3Fauthor=2815.html">Frinmulaar</a>
+							<br/><span style="font-size:12px;">February 6, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>I have been gobbling up any and all information about Dovahzul for a week now, and it seems to me that this language is perfectly suited for the other thing I know how to do. Which is TTS.</p><p>TTS (Text-to-Speech Systems) are software programs that convert written language to audible speech. They&#39;re used as screen readers for the visually impaired, in very small screenless mobile devices, and for announcing the names of stations in some trains. Since I learned how to write Java code, I&#39;ve been fascinated by audio systems, particularly human-mimicking ones. And it just so happens that Dovahzul is regularly pronounced as spelled, and doesn&#39;t require extensive knowledge of word stresses.</p><p>So, what I&#39;m thinking of is a simple text window. The user types Dovahzul phrases, presses a button, and hears the input text spoken in the breathy bass voice of a dragon. This could perhaps be used to learn pronunciation at some point.</p><p>I think this might just be possible given what I know about programming and recording. Should anything decent come out of it, I will share the program. What do you think?</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=2815.html">
+                            <img class="thread-preview-img" src="https://i.imgur.com/uy763a5.png" />
+                            <div>by Frinmulaar</div>
+                        </a>
+                        <div>February 6, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>I have been gobbling up any and all information about Dovahzul for a week now, and it seems to me that this language is perfectly suited for the other thing I know how to do. Which is TTS.</p><p>TTS (Text-to-Speech Systems) are software programs that convert written language to audible speech. They&#39;re used as screen readers for the visually impaired, in very small screenless mobile devices, and for announcing the names of stations in some trains. Since I learned how to write Java code, I&#39;ve been fascinated by audio systems, particularly human-mimicking ones. And it just so happens that Dovahzul is regularly pronounced as spelled, and doesn&#39;t require extensive knowledge of word stresses.</p><p>So, what I&#39;m thinking of is a simple text window. The user types Dovahzul phrases, presses a button, and hears the input text spoken in the breathy bass voice of a dragon. This could perhaps be used to learn pronunciation at some point.</p><p>I think this might just be possible given what I know about programming and recording. Should anything decent come out of it, I will share the program. What do you think?</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="14169"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/oAqaFzQ.jpg" width="100" height="100"  /><br />
+                        <span id="postname14169" style="display: none"><a href="viewuser.php%3Fauthor=1.html">paarthurnax</a></span>
+                        <span id="postbody14169" style="display:none"><p>This would be great! If there&#39;s any way to make a web-friendly TTS program (versus one you have to install), that would be even more amazing.</p></span>
+                        <a href="viewuser.php%3Fauthor=1.html">paarthurnax</a>
+							<br/><span style="color:#e8a523; font-size:12px;">Administrator</span><br/><span style="font-size:12px;">February 6, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>This would be great! If there&#39;s any way to make a web-friendly TTS program (versus one you have to install), that would be even more amazing.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/oAqaFzQ.jpg" />
+                            <div>by paarthurnax</div>
+                        </a>
+                        <div>February 6, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>This would be great! If there&#39;s any way to make a web-friendly TTS program (versus one you have to install), that would be even more amazing.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="14197"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="assets/images/default_avatar.jpg" width="100" height="100"  /><br />
+                        <span id="postname14197" style="display: none"><a href="viewuser.php%3Fauthor=2865.html">linkjr87</a></span>
+                        <span id="postbody14197" style="display:none"><p>This would be awesome. I&#39;m new to this, but trying to learn as much as I can, studying some every day. This would be a great tool for beginners like me to learn the proper pronunciation of words in dovahzul.</p></span>
+                        <a href="viewuser.php%3Fauthor=2865.html">linkjr87</a>
+							<br/><span style="font-size:12px;">February 8, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>This would be awesome. I&#39;m new to this, but trying to learn as much as I can, studying some every day. This would be a great tool for beginners like me to learn the proper pronunciation of words in dovahzul.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=2865.html">
+                            <img class="thread-preview-img" src="assets/images/default_avatar.jpg" />
+                            <div>by linkjr87</div>
+                        </a>
+                        <div>February 8, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>This would be awesome. I&#39;m new to this, but trying to learn as much as I can, studying some every day. This would be a great tool for beginners like me to learn the proper pronunciation of words in dovahzul.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="14198"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="https://i.imgur.com/uy763a5.png" width="100" height="100"  /><br />
+                        <span id="postname14198" style="display: none"><a href="viewuser.php%3Fauthor=2815.html">Frinmulaar</a></span>
+                        <span id="postbody14198" style="display:none"><p>Thanks for the kind words! I have now written the &quot;text normalization unit&quot; which turns raw input text into an exact description of what to pronounce and when. Input is accepted in both the &quot;bahlok wah diivon fin lein&quot; format and the&quot;b4lok w4 d3von fin l2n&quot; format. I&#39;m also studying how to make applications into applets for easy use as part of a web page.</p><p>What remains untouched is the detailed nature of the voice and the sound system. I&#39;ll post again when I&#39;ve made more progress.</p></span>
+                        <a href="viewuser.php%3Fauthor=2815.html">Frinmulaar</a>
+							<br/><span style="font-size:12px;">February 9, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Thanks for the kind words! I have now written the &quot;text normalization unit&quot; which turns raw input text into an exact description of what to pronounce and when. Input is accepted in both the &quot;bahlok wah diivon fin lein&quot; format and the&quot;b4lok w4 d3von fin l2n&quot; format. I&#39;m also studying how to make applications into applets for easy use as part of a web page.</p><p>What remains untouched is the detailed nature of the voice and the sound system. I&#39;ll post again when I&#39;ve made more progress.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=2815.html">
+                            <img class="thread-preview-img" src="https://i.imgur.com/uy763a5.png" />
+                            <div>by Frinmulaar</div>
+                        </a>
+                        <div>February 9, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Thanks for the kind words! I have now written the &quot;text normalization unit&quot; which turns raw input text into an exact description of what to pronounce and when. Input is accepted in both the &quot;bahlok wah diivon fin lein&quot; format and the&quot;b4lok w4 d3von fin l2n&quot; format. I&#39;m also studying how to make applications into applets for easy use as part of a web page.</p><p>What remains untouched is the detailed nature of the voice and the sound system. I&#39;ll post again when I&#39;ve made more progress.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="14216"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="assets/images/default_avatar.jpg" width="100" height="100"  /><br />
+                        <span id="postname14216" style="display: none"><a href="viewuser.php%3Fauthor=2865.html">linkjr87</a></span>
+                        <span id="postbody14216" style="display:none"><p>Pruzah! I&#39;ve discovered the memrise learning programs, and started them last night. This TTS combined with that would be great help to anyone new learning dovahzul.</p></span>
+                        <a href="viewuser.php%3Fauthor=2865.html">linkjr87</a>
+							<br/><span style="font-size:12px;">February 9, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Pruzah! I&#39;ve discovered the memrise learning programs, and started them last night. This TTS combined with that would be great help to anyone new learning dovahzul.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=2865.html">
+                            <img class="thread-preview-img" src="assets/images/default_avatar.jpg" />
+                            <div>by linkjr87</div>
+                        </a>
+                        <div>February 9, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Pruzah! I&#39;ve discovered the memrise learning programs, and started them last night. This TTS combined with that would be great help to anyone new learning dovahzul.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="15695"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="assets/images/avatars/avatar-8.jpg" width="100" height="100"  /><br />
+                        <span id="postname15695" style="display: none"><a href="viewuser.php%3Fauthor=3611.html">Maakrindah</a></span>
+                        <span id="postbody15695" style="display:none"><p>That sounds awesome!! Do you think the TTS could be made into a mobile app? Either way I&#39;m impressed and delighted.</p></span>
+                        <a href="viewuser.php%3Fauthor=3611.html">Maakrindah</a>
+							<br/><span style="font-size:12px;">April 24, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>That sounds awesome!! Do you think the TTS could be made into a mobile app? Either way I&#39;m impressed and delighted.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=3611.html">
+                            <img class="thread-preview-img" src="assets/images/avatars/avatar-8.jpg" />
+                            <div>by Maakrindah</div>
+                        </a>
+                        <div>April 24, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>That sounds awesome!! Do you think the TTS could be made into a mobile app? Either way I&#39;m impressed and delighted.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="15921"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="assets/images/items/inventory-render/shield_riften.png" width="100" height="100" /><br />
+                        <span id="postname15921" style="display: none"><a href="viewuser.php%3Fauthor=2606.html">PapercutPegasus</a></span>
+                        <span id="postbody15921" style="display:none"><p>Still eargly waiting&nbsp;</p></span>
+                        <a href="viewuser.php%3Fauthor=2606.html">PapercutPegasus</a>
+							<br/><span style="font-size:12px;">May 4, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Still eargly waiting&nbsp;</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=2606.html">
+                            <img class="thread-preview-img" src="assets/images/items/inventory-render/shield_riften.png" />
+                            <div>by PapercutPegasus</div>
+                        </a>
+                        <div>May 4, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Still eargly waiting&nbsp;</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="15955"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="https://i.imgur.com/uy763a5.png" width="100" height="100"  /><br />
+                        <span id="postname15955" style="display: none"><a href="viewuser.php%3Fauthor=2815.html">Frinmulaar</a></span>
+                        <span id="postbody15955" style="display:none"><p>Okay, <a href="https://drive.google.com/open?id=0B_5SBr5wZ7DjWG95dG9yRXBQSHM&amp;authuser=0">here</a>&#39;s a sample of what I&#39;m struggling with. Krosis for the wait.</p><p>The plan is to record three units per vowel rune; accented, monotonous and falling. That sample is entirely monotone so its emphasis sounds essentially random, but other styles should help somewhat once they come along.</p><p>For those interested, the sound is made with a mixed phone-diphone approach in a CV+C pattern. &quot;Suleykaar&quot; is su+ley+kaa+r.</p><p>I can still change the units pretty freely at this point. Comments on pitch, timbre, rate of speech? The perfect combination is yet to be found, but we&#39;ll get there.</p></span>
+                        <a href="viewuser.php%3Fauthor=2815.html">Frinmulaar</a>
+							<br/><span style="font-size:12px;">May 5, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Okay, <a href="https://drive.google.com/open?id=0B_5SBr5wZ7DjWG95dG9yRXBQSHM&amp;authuser=0">here</a>&#39;s a sample of what I&#39;m struggling with. Krosis for the wait.</p><p>The plan is to record three units per vowel rune; accented, monotonous and falling. That sample is entirely monotone so its emphasis sounds essentially random, but other styles should help somewhat once they come along.</p><p>For those interested, the sound is made with a mixed phone-diphone approach in a CV+C pattern. &quot;Suleykaar&quot; is su+ley+kaa+r.</p><p>I can still change the units pretty freely at this point. Comments on pitch, timbre, rate of speech? The perfect combination is yet to be found, but we&#39;ll get there.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=2815.html">
+                            <img class="thread-preview-img" src="https://i.imgur.com/uy763a5.png" />
+                            <div>by Frinmulaar</div>
+                        </a>
+                        <div>May 5, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Okay, <a href="https://drive.google.com/open?id=0B_5SBr5wZ7DjWG95dG9yRXBQSHM&amp;authuser=0">here</a>&#39;s a sample of what I&#39;m struggling with. Krosis for the wait.</p><p>The plan is to record three units per vowel rune; accented, monotonous and falling. That sample is entirely monotone so its emphasis sounds essentially random, but other styles should help somewhat once they come along.</p><p>For those interested, the sound is made with a mixed phone-diphone approach in a CV+C pattern. &quot;Suleykaar&quot; is su+ley+kaa+r.</p><p>I can still change the units pretty freely at this point. Comments on pitch, timbre, rate of speech? The perfect combination is yet to be found, but we&#39;ll get there.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="15956"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/profiles/hiith_140302_1818_59.jpg" width="100" height="100"  /><br />
+                        <span id="postname15956" style="display: none"><a href="viewuser.php%3Fauthor=1123.html">hiith</a></span>
+                        <span id="postbody15956" style="display:none"><p>Neat! I hope that eventually we could use this with Speach-to-Text to have Draconic conversation with computers and robots. It&#39;s a very nice vision I have, but it&#39;s not like&nbsp;<em>I&#39;m</em> going to do it.</p><p>It speaks too quickly, I believe. It&#39;s also very difficult to understand (but I&#39;ve always had a problem with understanding speech, so I might be exaggerating). I&#39;m hoping that the additional styles will make it seem clearer. It may also be a&nbsp;<em>bit</em> too deep of a tone.</p><p>Keep up the nice work!</p></span>
+                        <a href="viewuser.php%3Fauthor=1123.html">hiith</a>
+							<br/><span style="font-size:12px;">May 5, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Neat! I hope that eventually we could use this with Speach-to-Text to have Draconic conversation with computers and robots. It&#39;s a very nice vision I have, but it&#39;s not like&nbsp;<em>I&#39;m</em> going to do it.</p><p>It speaks too quickly, I believe. It&#39;s also very difficult to understand (but I&#39;ve always had a problem with understanding speech, so I might be exaggerating). I&#39;m hoping that the additional styles will make it seem clearer. It may also be a&nbsp;<em>bit</em> too deep of a tone.</p><p>Keep up the nice work!</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1123.html">
+                            <img class="thread-preview-img" src="http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/profiles/hiith_140302_1818_59.jpg" />
+                            <div>by hiith</div>
+                        </a>
+                        <div>May 5, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Neat! I hope that eventually we could use this with Speach-to-Text to have Draconic conversation with computers and robots. It&#39;s a very nice vision I have, but it&#39;s not like&nbsp;<em>I&#39;m</em> going to do it.</p><p>It speaks too quickly, I believe. It&#39;s also very difficult to understand (but I&#39;ve always had a problem with understanding speech, so I might be exaggerating). I&#39;m hoping that the additional styles will make it seem clearer. It may also be a&nbsp;<em>bit</em> too deep of a tone.</p><p>Keep up the nice work!</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="15985"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="https://i.imgur.com/uy763a5.png" width="100" height="100"  /><br />
+                        <span id="postname15985" style="display: none"><a href="viewuser.php%3Fauthor=2815.html">Frinmulaar</a></span>
+                        <span id="postbody15985" style="display:none"><p>Thank you for the very well worded critique, hiith! It'll be a pleasure to solve these issues.</p><p>I'm not quite satisfied with the intelligibility either. CV+C can only go so far, so I think I'll go full diphone with vowel cores. That would make "suleykaar" s(u)+u+l(e)+ey+k(a)+aa+(a)r. More recording, but consistently better results.</p><p>Too quick, you say? If that's still a problem with the new units, I'll look into it. Paarthurnax speaks about 150 syllables per minute and the current system about 110, and I wouldn't like to slow it down more unless absolutely necessary.</p><p>As for the pitch, you're right. Turns out it's too deep by a major sixt.</p></span>
+                        <a href="viewuser.php%3Fauthor=2815.html">Frinmulaar</a>
+							<br/><span style="font-size:12px;">May 7, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Thank you for the very well worded critique, hiith! It'll be a pleasure to solve these issues.</p><p>I'm not quite satisfied with the intelligibility either. CV+C can only go so far, so I think I'll go full diphone with vowel cores. That would make "suleykaar" s(u)+u+l(e)+ey+k(a)+aa+(a)r. More recording, but consistently better results.</p><p>Too quick, you say? If that's still a problem with the new units, I'll look into it. Paarthurnax speaks about 150 syllables per minute and the current system about 110, and I wouldn't like to slow it down more unless absolutely necessary.</p><p>As for the pitch, you're right. Turns out it's too deep by a major sixt.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=2815.html">
+                            <img class="thread-preview-img" src="https://i.imgur.com/uy763a5.png" />
+                            <div>by Frinmulaar</div>
+                        </a>
+                        <div>May 7, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Thank you for the very well worded critique, hiith! It'll be a pleasure to solve these issues.</p><p>I'm not quite satisfied with the intelligibility either. CV+C can only go so far, so I think I'll go full diphone with vowel cores. That would make "suleykaar" s(u)+u+l(e)+ey+k(a)+aa+(a)r. More recording, but consistently better results.</p><p>Too quick, you say? If that's still a problem with the new units, I'll look into it. Paarthurnax speaks about 150 syllables per minute and the current system about 110, and I wouldn't like to slow it down more unless absolutely necessary.</p><p>As for the pitch, you're right. Turns out it's too deep by a major sixt.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="15986"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="assets/images/avatars/avatar-8.jpg" width="100" height="100"  /><br />
+                        <span id="postname15986" style="display: none"><a href="viewuser.php%3Fauthor=3120.html">Dezonikso</a></span>
+                        <span id="postbody15986" style="display:none"><p>I am sooooo excited for this to finally be finished! I feel like the syllables per minute measurement you gave for Paarthurnax should be taken as an average for more of the speaking dragons in the game. Perhaps Alduin, Odahviing, Durnehviir, and Sahrotaar&#39;s syllables per minute? I&#39;d also be interested to know if they speak faster in English or Dovahzul (unless that&#39;s what you measured when you mentioned it before?).</p></span>
+                        <a href="viewuser.php%3Fauthor=3120.html">Dezonikso</a>
+							<br/><span style="font-size:12px;">May 7, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>I am sooooo excited for this to finally be finished! I feel like the syllables per minute measurement you gave for Paarthurnax should be taken as an average for more of the speaking dragons in the game. Perhaps Alduin, Odahviing, Durnehviir, and Sahrotaar&#39;s syllables per minute? I&#39;d also be interested to know if they speak faster in English or Dovahzul (unless that&#39;s what you measured when you mentioned it before?).</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=3120.html">
+                            <img class="thread-preview-img" src="assets/images/avatars/avatar-8.jpg" />
+                            <div>by Dezonikso</div>
+                        </a>
+                        <div>May 7, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>I am sooooo excited for this to finally be finished! I feel like the syllables per minute measurement you gave for Paarthurnax should be taken as an average for more of the speaking dragons in the game. Perhaps Alduin, Odahviing, Durnehviir, and Sahrotaar&#39;s syllables per minute? I&#39;d also be interested to know if they speak faster in English or Dovahzul (unless that&#39;s what you measured when you mentioned it before?).</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="16002"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/APPxmwe.png" width="100" height="100"  /><br />
+                        <span id="postname16002" style="display: none"><a href="viewuser.php%3Fauthor=3762.html">HugoC4</a></span>
+                        <span id="postbody16002" style="display:none"><p>Hey Ferymulaar, I honestly think this is such a cool idea. And seeing as that sound sample already sound pretty great, I can&#39;t wait to see/hear the finished thing.<br />I was wondering. Are you just gonna keep it with one voice?<br />I don&#39;t know how difficult the recording process for a voice is, but if it&#39;s doable by listening to existing examples I could maybe record one too.<br />Just wondering. ^^<br />Is this thing going to be open source btw? I&#39;m studying to become a programmer and I&#39;d love to see something like this. c:</p></span>
+                        <a href="viewuser.php%3Fauthor=3762.html">HugoC4</a>
+							<br/><span style="font-size:12px;">May 7, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Hey Ferymulaar, I honestly think this is such a cool idea. And seeing as that sound sample already sound pretty great, I can&#39;t wait to see/hear the finished thing.<br />I was wondering. Are you just gonna keep it with one voice?<br />I don&#39;t know how difficult the recording process for a voice is, but if it&#39;s doable by listening to existing examples I could maybe record one too.<br />Just wondering. ^^<br />Is this thing going to be open source btw? I&#39;m studying to become a programmer and I&#39;d love to see something like this. c:</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=3762.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/APPxmwe.png" />
+                            <div>by HugoC4</div>
+                        </a>
+                        <div>May 7, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Hey Ferymulaar, I honestly think this is such a cool idea. And seeing as that sound sample already sound pretty great, I can&#39;t wait to see/hear the finished thing.<br />I was wondering. Are you just gonna keep it with one voice?<br />I don&#39;t know how difficult the recording process for a voice is, but if it&#39;s doable by listening to existing examples I could maybe record one too.<br />Just wondering. ^^<br />Is this thing going to be open source btw? I&#39;m studying to become a programmer and I&#39;d love to see something like this. c:</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="16006"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="https://i.imgur.com/uy763a5.png" width="100" height="100"  /><br />
+                        <span id="postname16006" style="display: none"><a href="viewuser.php%3Fauthor=2815.html">Frinmulaar</a></span>
+                        <span id="postbody16006" style="display:none"><p>Hi, Hugo. You flatter me! The question of multiple voices is interesting, and the answer is by no means set in stone. Right now I think it&#39;s better to have one generic voice, rather than having &quot;Dragon 1&quot;, &quot;Dragon 2&quot;, and so on. Dragons don&#39;t even have genders, so there&#39;s little variation to be captured.</p><p>Co-producing a voicebank would be quite the feat indeed. Thing is, I have previously recorded exactly one diphone bank, and that one was far less complex. Before we even consider such an attempt, I&#39;d like to find out exactly what works and what doesn&#39;t, so we don&#39;t end up wasting time and effort.</p><p>Also, code licensing is a big unknown to me atm. If and when the project becomes more than a bug-filled skeleton, it might be worthwhile to release it as a &quot;modify and distribute freely as long as you credit me and include this text&quot; type thing.</p></span>
+                        <a href="viewuser.php%3Fauthor=2815.html">Frinmulaar</a>
+							<br/><span style="font-size:12px;">May 7, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Hi, Hugo. You flatter me! The question of multiple voices is interesting, and the answer is by no means set in stone. Right now I think it&#39;s better to have one generic voice, rather than having &quot;Dragon 1&quot;, &quot;Dragon 2&quot;, and so on. Dragons don&#39;t even have genders, so there&#39;s little variation to be captured.</p><p>Co-producing a voicebank would be quite the feat indeed. Thing is, I have previously recorded exactly one diphone bank, and that one was far less complex. Before we even consider such an attempt, I&#39;d like to find out exactly what works and what doesn&#39;t, so we don&#39;t end up wasting time and effort.</p><p>Also, code licensing is a big unknown to me atm. If and when the project becomes more than a bug-filled skeleton, it might be worthwhile to release it as a &quot;modify and distribute freely as long as you credit me and include this text&quot; type thing.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=2815.html">
+                            <img class="thread-preview-img" src="https://i.imgur.com/uy763a5.png" />
+                            <div>by Frinmulaar</div>
+                        </a>
+                        <div>May 7, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Hi, Hugo. You flatter me! The question of multiple voices is interesting, and the answer is by no means set in stone. Right now I think it&#39;s better to have one generic voice, rather than having &quot;Dragon 1&quot;, &quot;Dragon 2&quot;, and so on. Dragons don&#39;t even have genders, so there&#39;s little variation to be captured.</p><p>Co-producing a voicebank would be quite the feat indeed. Thing is, I have previously recorded exactly one diphone bank, and that one was far less complex. Before we even consider such an attempt, I&#39;d like to find out exactly what works and what doesn&#39;t, so we don&#39;t end up wasting time and effort.</p><p>Also, code licensing is a big unknown to me atm. If and when the project becomes more than a bug-filled skeleton, it might be worthwhile to release it as a &quot;modify and distribute freely as long as you credit me and include this text&quot; type thing.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="16030"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/APPxmwe.png" width="100" height="100"  /><br />
+                        <span id="postname16030" style="display: none"><a href="viewuser.php%3Fauthor=3762.html">HugoC4</a></span>
+                        <span id="postbody16030" style="display:none"><p>^^ You&#39;re welcome.<br />Of course, that would be the best idea for now. Although, maybe you could have a dragon voice and a Greybeard, or human, voice. Maybe that&#39;d help with people who are just starting out on Dovahzul, like me. XD<br /><br />It would be quite the experience for the both of us I think. :P Ah, okay.&nbsp;<br /><br />Ah, it kinda is to me too, but I presume there must be some sort of license for that. :P</p></span>
+                        <a href="viewuser.php%3Fauthor=3762.html">HugoC4</a>
+							<br/><span style="font-size:12px;">May 8, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>^^ You&#39;re welcome.<br />Of course, that would be the best idea for now. Although, maybe you could have a dragon voice and a Greybeard, or human, voice. Maybe that&#39;d help with people who are just starting out on Dovahzul, like me. XD<br /><br />It would be quite the experience for the both of us I think. :P Ah, okay.&nbsp;<br /><br />Ah, it kinda is to me too, but I presume there must be some sort of license for that. :P</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=3762.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/APPxmwe.png" />
+                            <div>by HugoC4</div>
+                        </a>
+                        <div>May 8, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>^^ You&#39;re welcome.<br />Of course, that would be the best idea for now. Although, maybe you could have a dragon voice and a Greybeard, or human, voice. Maybe that&#39;d help with people who are just starting out on Dovahzul, like me. XD<br /><br />It would be quite the experience for the both of us I think. :P Ah, okay.&nbsp;<br /><br />Ah, it kinda is to me too, but I presume there must be some sort of license for that. :P</p>                    </div>
+                </div>
+                                </div>
+        </div>
+	<p>This thread is more than 6 months old and is no longer open to new posts. If you have a topic you want to discuss, consider starting a new thread. Contact the administrator for assistance if you are the author of this thread.</p><script type="text/javascript">
+function replyToPost(nameelement, postelement){
+	var namehtml = document.getElementById(nameelement).innerHTML;
+	
+	$("#"+postelement + " blockquote").remove();
+	
+	var $post = $(".forumtable #"+postelement).clone();
+	$post.remove("blockquote");
+	
+	var posthtml = $post.html();
+	location.hash = "";
+	location.hash = "reply";
+
+if($(window).width() > 800){
+	document.getElementById('postspan').innerHTML = '<textarea name="body" id="postreply"><blockquote>' + namehtml + '<br />' + posthtml + '</blockquote><br /></textarea>';
+	CKEDITOR.replace( 'body', {
+		  uiColor : '#0B0B0B'});
+	CKEDITOR.on('instanceReady', function(e) {
+		// First time
+		e.editor.document.getBody().setStyle('background-color', '#0b0b0b');
+		e.editor.document.getBody().setStyle('color', '#a3a3a3');
+		e.editor.document.getBody().setStyle('font', '100%/1.4 "Palatino Linotype", "Book Antiqua", Palatino, serif');
+		// in case the user switches to source and back
+		e.editor.on('contentDom', function() {
+			e.editor.document.getBody().setStyle('background-color', '#0b0b0b');
+			e.editor.document.getBody().setStyle('color', '#a3a3a3');
+			e.editor.document.getBody().setStyle('font', '100%/1.4 "Palatino Linotype", "Book Antiqua", Palatino, serif');
+		});
+	});
+	} else{
+		document.getElementById('postreply').innerHTML = '@' + $(namehtml).html() + ' ';
+	}
+}
+
+function makesureDelete() {
+  if (confirm('Are you sure you want to delete this thread?  This will entirely remove the thread and all associated posts from the database.')) {
+    document.getElementById('editthreadform').action = "transact-thread.php?action=Delete%20Thread"
+    document.getElementById('editthreadform').submit();
+  }
+}
+function validatePost(){
+	var valid = true;
+	var error = "";
+	
+	if(CKEDITOR.instances.postreply){
+		if(CKEDITOR.instances.postreply.getData() == ""){
+			error = "Please enter text for your post";
+			valid = false;
+		}
+	} else{
+		if(document.getElementById("postreply").value == ""){
+			error = "Please enter text for your post";
+			valid = false;
+		}
+	}
+
+	if(! valid){
+		document.getElementById('errorText').innerHTML = '<div class="forumtable"><div class="forumitem">' + error + '</div></div>';
+	}
+	
+	if(valid){
+		window.onbeforeunload = null;
+		document.getElementById('newpost').target = "";
+		document.getElementById('newpost').action = "transact-thread.php?action=Post"
+		document.getElementById('newpost').submit();
+	}
+}
+
+function previewPost(){
+	document.getElementById('newpost').action = "previewpost.php"
+	document.getElementById('newpost').target = "_blank";
+	document.getElementById('newpost').submit();
+}
+
+/* Safety net for posts in progress */
+
+var confirmOnPageExit = function (e) 
+{
+	e = e || window.event;
+	
+	var postInProgress = false;
+	
+	if(CKEDITOR.instances.postreply){
+		if(CKEDITOR.instances.postreply.getData() != ""){
+			postInProgress = true;
+		}
+	} else{
+		if(document.getElementById("postreply").value != ""){
+			postInProgress = true;
+		}
+	}
+	
+	if(postInProgress){
+		var message = "If you leave this page, your post in progress will be lost.";
+		if (e) 
+		{
+			e.returnValue = message;
+		}
+		return message;
+	}
+};
+
+window.onbeforeunload = confirmOnPageExit;
+
+$(document).ready(function(){
+	
+	//Dragonscript conversion
+	$(".post-content").each(function(){
+		var content = $(this).html();
+		
+		content = content.replace(/\[/gi, '<span class="dragonspan" style="font-family:dragonscript">');
+		content = content.replace(/\]/gi, '</span>');
+		
+		$(this).html(content);
+		
+		$(this).find(".dragonspan").each(function(){
+			var text = $(this).html();
+			var dragonText = text.replace("", ""); //set by value
+			
+			dragonText = dragonText.replace(/aa/gi, "1");
+			dragonText = dragonText.replace(/ei/gi, "2");
+			dragonText = dragonText.replace(/ii/gi, "3");
+			dragonText = dragonText.replace(/ah/gi, "4");
+			dragonText = dragonText.replace(/uu/gi, "5");
+			dragonText = dragonText.replace(/u'u/gi, "5");
+			dragonText = dragonText.replace(/ur/gi, "6");
+			dragonText = dragonText.replace(/ir/gi, "7");
+			dragonText = dragonText.replace(/oo/gi, "8");
+			dragonText = dragonText.replace(/ey/gi, "9");
+			
+			$(this).html(dragonText);
+			$(this).attr("title", text);			
+		});
+		
+	});
+	
+});
+</script>
+    <br style="clear:both" />
+
+</div>
+</div>
+<div class="footer-new">
+	<div class="footer-tile">
+    	<h3>Language</h3>
+        <ul>
+        	<li><a href="dictionary.php%3Fletter=A.html">Dictionary</a></li>
+            <li><a href="lesson1.php.html">Alphabet</a></li>
+            <li><a href="library.php.html">Library</a></li>
+            <li><a href="lessons.php.html">Learn</a></li>
+        </ul>
+    </div>
+	<div class="footer-tile tile-middle">
+    	<h3>Community</h3>
+        <ul>
+        	<li><a href="forums.php.html">Forums</a></li>
+            <li><a href="questions.php.html">Question Board</a></li>
+            <li><a href="memberslist.php.html">Members List</a></li>
+			<li><a href="privacy-policy.php.html">Privacy Policy</a></li>
+            <li><a href="useraccount.php%3Ferror=0.html">Sign up</a></li>
+        </ul>
+    </div>
+	<div class="footer-tile">
+		<h3>Social</h3>
+		<div class="footer-social"><a href="https://www.facebook.com/Thuumorg"><img src="assets/images/facebook.png" height="32" width="32" /></a>
+        </div>
+		<div class="footer-social"><a href="https://diaryofadragonborn.tumblr.com"><img src="assets/images/tumblr.png" height="32" width="32" /></a>
+        </div>
+		<div class="footer-social"><a href="https://twitter.com/thuumorg"><img src="assets/images/twitter.png" height="32" width="32" /></a>
+        </div>
+    </div>
+    <p>This is an independent site and is not affiliated with Bethesda Softworks, LLC<br/>Background art by <a href="https://www.videogamesartwork.com/games/elder-scrolls-v-skyrim/barrow-entrance" target="_blank">Adam Adamowicz</a></p>
+    </div>
+</div>
+</body>
+
+</html>

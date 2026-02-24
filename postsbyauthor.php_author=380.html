@@ -1,0 +1,803 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+    				<title>Thuum.org - The Dragon Language Dictionary</title>
+                <link rel="stylesheet" href="assets/style5.min.css%3Fv=4.css"  />
+        <link rel="stylesheet" href="assets/jquery-ui.css"  />
+        <meta http-equiv="Content-Type" content="text/html" charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="mobile-web-app-capable" content="yes">
+                	<meta name="description" content="Browse and learn the dragon language of Skyrim, with translator and search tool, and detailed dictionary entries.">
+                <meta property="og:image" content="https://www.thuum.org/assets/images/og.jpg" />
+        			<meta property="og:description" content="Browse and learn the dragon language of Skyrim, with translator and search tool, and detailed dictionary entries." />
+        		<link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:700' rel='stylesheet' type='text/css'>
+
+	</head>
+    
+        
+    <body>
+   <script type="text/javascript" 
+   src="assets/jquery-1.10.2.min.js"></script>
+	<script src="assets/jquery-ui.js"></script>
+<script type="text/javascript">
+$(function() {
+    $( document ).tooltip();
+});
+
+	<!-- Google Analytics -->
+	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+	
+	ga('create', 'UA-37351553-1', 'auto');
+	
+		
+	ga('send', 'pageview');
+	<!-- End Google Analytics -->
+
+
+</script>
+
+
+
+ <div class="container">
+ <div class="mobilenav">
+        	<div class="dropdown">
+            	<img id="nav-dropdown" src="assets/images/mobile-nav-icon.png" />
+            </div>
+            <div id="nav-main" class="nav-list">
+            	<a href="index.php.html">
+                    <div class="nav-item"><p>Home</p></div>
+                </a>
+                
+				                
+                <div class="nav-item up"><p>Language</p></div>
+                <div class="nav-list">
+                    <div class="nav-item up"><p>Dictionary</p></div>
+                    <div class="nav-list">
+                        <a href="dictionary.php%3Fletter=A.html">
+                            <div class="nav-item"><p>Dragon-English</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=english.html">
+                            <div class="nav-item"><p>English-Dragon</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;lang=deutsch.html">
+                            <div class="nav-item"><p>Drachen-Deutsch</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=deutsch.html">
+                            <div class="nav-item"><p>Drachen-Deutsch</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;lang=francais.html">
+                            <div class="nav-item"><p>Dragon-Français</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=francais.html">
+                            <div class="nav-item"><p>Français-Dragon</p></div>
+                        </a>
+                    </div>
+                    <div class="nav-item up"><p>Legacy Dictionary</p></div>
+                    <div class="nav-list">
+                        <a href="dictionary-legacy.php%3Fletter=A.html">
+                            <div class="nav-item"><p>Dragon-English</p></div>
+                        </a>
+                  		<a href="dictionary-legacy.php%3Fletter=A&amp;mode=english.html">
+                            <div class="nav-item"><p>English-Dragon</p></div>
+                        </a>
+                  		<a href="translate-legacy.php.html">
+                            <div class="nav-item"><p>Legacy Translator</p></div>
+                        </a>
+                  		<a href="search-legacy.php.html">
+                            <div class="nav-item"><p>Legacy Search</p></div>
+                        </a>
+                    </div>
+                    <a href="lesson1.php.html">
+                        <div class="nav-item"><p>Alphabet</p></div>
+                    </a>
+                    <a href="translate.php.html">
+                        <div class="nav-item"><p>Translator</p></div>
+                    </a>
+                    <a href="lesson1.php.html#3">
+                        <div class="nav-item"><p>Transcriber</p></div>
+                    </a>
+                    <a href="search.php.html">
+                        <div class="nav-item"><p>Search</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>Learn</p></div>
+                <div class="nav-list">
+                    <a href="lessons.php.html">
+                        <div class="nav-item"><p>Lessons</p></div>
+                    </a>
+                    <a href="library.php.html">
+                        <div class="nav-item"><p>Library</p></div>
+                    </a>
+                    <a href="https://www.memrise.com/course/183924/dovahzul-canon/">
+                        <div class="nav-item"><p>Memrise Course</p></div>
+                    </a>
+                    <a href="sikaav/index.html">
+                        <div class="nav-item"><p>Sikaav</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>Community</p></div>
+                <div class="nav-list">
+                    <a href="forums.php.html">
+                        <div class="nav-item"><p>Forums</p></div>
+                    </a>
+                    <a href="questions.php.html">
+                        <div class="nav-item"><p>Question Board</p></div>
+                    </a>
+					                    <a href="viewthread.php%3Fthread=390.html">
+                        <div class="nav-item"><p>Pel Pals</p></div>
+                    </a>
+                    <a href="memberslist.php.html">
+                        <div class="nav-item"><p>Members List</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>About</p></div>
+                <div class="nav-list">
+                    <a href="about.php.html">
+                        <div class="nav-item"><p>About Thuum.org</p></div>
+                    </a>
+                    <a href="faq.php.html">
+                        <div class="nav-item"><p>FAQ</p></div>
+                    </a>
+                </div>
+                <a href="library.php.html">
+                    <div class="nav-item"><p>Library</p></div>
+                </a>
+                <a href="sitemap.php.html">
+                    <div class="nav-item"><p>Site Map</p></div>
+                </a>
+                                <a href="login.php.html">
+                    <div class="nav-item"><p>Login</p></div>
+                </a>
+                            </div>
+        </div>
+        
+        <div class="headingbar">
+        	<a href="message.php%3Fto=1.html" class="heading-content">
+            	<div class="square square-large square-t"></div>
+        		<h1>Thuum.org</h1>
+                <p>A community for the dragon language of <em>The Elder Scrolls V: Skyrim</em></p>
+            </a>
+        </div>
+        
+        <div class="mobile-header">
+        	<h1>Thuum.org</h1>
+            <p>A community for the dragon language of <em>The Elder Scrolls V: Skyrim</em></p>
+        </div>
+  <div class="content">
+<ul class="topnav">
+    <li><a href="index.php.html">Home</a></li>
+    <li>
+        <a href="dictionary.php%3Fletter=A.html">Language</a>
+        <ul class="subnav">
+            <li><a href="dictionary.php%3Fletter=A.html">Dictionary
+            <img src="assets/images/subscribed.png" style="position:relative; left:52px; top: 3px; border:0px;"/>
+            </a>
+                <ul class="subsubnav">
+                    <li><a href="dictionary.php%3Fletter=A.html">Dragon-English</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=english.html">English-Dragon</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;lang=deutsch.html">Drachen-Deutsch</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=deutsch.html">Deutsch-Drachen</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;lang=francais.html">Dragon-Français</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=francais.html">Français-Dragon</a></li>
+                </ul>
+            </li>
+            <li><a href="dictionary-legacy.php%3Fletter=A.html">Legacy Dictionary
+            <img src="assets/images/subscribed.png" style="position:relative; left:5px; top: 3px; border:0px;"/>
+            </a>
+                <ul class="subsubnav">
+                    <li><a href="dictionary-legacy.php%3Fletter=A.html">Dragon-English</a></li>
+                    <li><a href="dictionary-legacy.php%3Fletter=A&amp;mode=english.html">English-Dragon</a></li>
+                    <li><a href="translate-legacy.php.html">Legacy Translator</a></li>
+                    <li><a href="search-legacy.php.html">Legacy Search</a></li>
+                </ul>
+            </li>
+            <li><a href="lesson1.php.html">Alphabet</a></li>
+            <li><a href="translate.php.html">Translator</a></li>
+            <li><a href="lesson1.php.html#3">Transcriber</a></li>
+            <li><a href="search.php.html">Search</a></li>
+        </ul>
+    </li>
+    <li>
+        <a href="lessons.php.html">Learn</a>
+        <ul class="subnav">
+            <li><a href="lessons.php.html">Lessons</a></li>
+            <li><a href="library.php.html">Library</a></li>
+            <li><a href="postsbyauthor.php%3Fauthor=380.html#">Games
+            <img src="assets/images/subscribed.png" style="position:relative; left:40px; top: 3px; border:0px;"/></a>
+            	<ul class="subsubnav">
+                	<li><a href="sikaav/index.html">Sikaav</a></li>
+                	<li><a href="forelnaar/index.html">Forelnaar</a></li>
+                    <li><a href="labyrinth.php.html">The Labyrinth</a></li>
+                </ul>
+            </li>
+            <li><a href="https://www.memrise.com/course/183924/dovahzul-canon/">Memrise Course</a></li>
+    	</ul>
+    </li>
+    <li>
+        <a href="forums.php.html">Community</a>
+        <ul class="subnav">
+            <li><a href="forums.php.html">Forums
+				<img src="assets/images/subscribed.png" style="position:relative; left:50px; top: 3px; border:0px;"/></a>
+                    <ul class="subsubnav">
+                        <li><a href="viewforum.php%3Fforum=2.html">Rules, FAQ & Help</a></li>
+                        <li><a href="viewforum.php%3Fforum=3.html">Site Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=4.html">Dragon Language Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=5.html">The Elder Scrolls General Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=10.html">International Translation Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=14.html">Roleplay Forum</a></li>
+                        <li><a href="viewforum.php%3Fforum=6.html">The Hearth</a></li>
+                    </ul>
+                </li>
+            <li><a href="questions.php.html">Question Board</a></li>
+                            <li><a href="viewthread.php%3Fthread=390.html">Pel Pals</a></li>
+            <li><a href="memberslist.php.html">Members List</a></li>
+        </ul>
+    </li>
+    <li>
+    	<a href="about.php.html">About</a>
+        <ul class="subnav">
+            <li><a href="about.php.html">About Thuum.org</a></li>
+            <li><a href="faq.php.html">FAQ</a></li>
+        </ul>
+    </li>
+    <li>
+    	<a href="sitemap.php.html">Site Map</a>
+    </li>
+       
+              
+    	<li><a href="login.php%3Ferror=0.html">Login</a></li>  
+            </ul>
+    <div id="maincolumn">
+<script type="text/javascript">
+
+$(document).ready(function(){	
+	$("ul.topnav li ").mouseover(function() { //When trigger is clicked...
+		
+		//Following events are applied to the subnav itself (moving subnav up and down)
+		$(this).find("ul.subnav").show(); //Drop down the subnav on click
+
+		$(this).hover(function() {
+		}, function(){	
+			$(this).parent().find("ul.subnav").hide(); //When the mouse hovers out of the subnav, move it back up
+		});
+
+		//Following events are applied to the trigger (Hover events for the trigger)
+		}).hover(function() { 
+			$(this).addClass("subhover"); //On hover over, add class "subhover"
+		}, function(){	//On Hover Out
+			$(this).removeClass("subhover"); //On hover out, remove class "subhover"
+	});
+	
+	$(".subnav li ").mouseover(function() { //When trigger is clicked...
+		
+		//Following events are applied to the subnav itself (moving subnav up and down)
+		$(this).find("ul.subsubnav").show(); //Drop down the subnav on click
+
+		$(this).hover(function() {
+		}, function(){	
+			$(this).parent().find("ul.subsubnav").hide(); //When the mouse hovers out of the subnav, move it back up
+		});
+
+		//Following events are applied to the trigger (Hover events for the trigger)
+		}).hover(function() { 
+			$(this).addClass("subhover"); //On hover over, add class "subhover"
+		}, function(){	//On Hover Out
+			$(this).removeClass("subhover"); //On hover out, remove class "subhover"
+	});
+	
+	$("#nav-dropdown").click(function(){
+		if($("#nav-main").css("display") == "none"){
+			$("#nav-main").slideDown(250);
+		} else{
+			$("#nav-main").slideUp(250);
+		}
+	});
+	
+	$(".nav-item").click(function(){
+		$list = $(this).next();
+		if($list.attr("class") == "nav-list"){
+			if($list.css("display") == "none"){
+				$(this).removeClass("up");
+				$(this).addClass("down");
+				$list.slideDown(250);
+			} else{
+				$(this).removeClass("down");
+				$(this).addClass("up");
+				$list.slideUp(250);
+			}
+		}
+	});
+	
+	$(".notification-link").click(function(e){
+		e.preventDefault();
+		
+		$('<div id="modal"></div>').appendTo('body')
+			.html('<div id="content"><div id="msg-form"><p>Getting notifications...</p></div></div>')
+			.dialog({
+				modal: true, title: '', zIndex: 10000, autoOpen: true,
+				width: '480', resizable: false,
+				close: function (event, ui) {
+					$(this).remove();
+				}
+			});
+		
+		$.ajax({
+		   type: "POST",
+		   url: "ajax/get-notifications.php",
+		   success: function(data)
+		   {
+				$("#modal").dialog("close");
+				$('<div id="modal"></div>').appendTo('body')
+					.html('<div id="content"><div id="msg-form">'+data+'</div></div>')
+					.dialog({
+						modal: true, title: '', zIndex: 10000, autoOpen: true,
+						width: '480', resizable: false,
+						close: function (event, ui) {
+							$(this).remove();
+						}
+					});
+					
+				var notes = $(".ui-front #msg-form .notification").length;
+				
+				$(".total-notifications").each(function(){
+					var count = parseInt($(this).html());
+					count -= notes;
+					$(this).html(count);
+				});
+				
+				document.activeElement.blur();
+		   },
+		   error: function(){
+			   $(".ui-front #msg-form").html("An error occured while getting notifications. Please refresh and try again.");
+		   }
+		});
+		
+	});
+
+});
+</script>
+
+    <h3>All posts by <a href="viewuser.php%3Fauthor=380.html">Aloktaas Krein</a></h3>
+    <div>
+    <table class="forumtable" cellpadding="6">
+    	<tr class="forumitem" style="background-color:#151515;">
+        	<td>Date Posted</td>
+            <td>Post</td>
+            <td>Thread</td>
+        </tr>
+                        <tr class="forumitem">
+                    <td style="width:150px">August 17, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=294.html#7217">KarcseszAloktaas KreinReport any bugs or recommendations for the IF I am makingWay of the Voicehere ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=294.html"><b>Way of the Voice Pre-alpha</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 19, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=265.html#5885">SahkrahfaasAloktaas KreinSahkrahfaas&quot;Paarthurnax&quot;, &quot;Uthgerd the Unbroken&quot;, &quot...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=265.html"><b>Chuck Norris was a fork</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 15, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=265.html#5793">Sahkrahfaas&quot;Paarthurnax&quot;, &quot;Uthgerd the Unbroken&quot;, &quot;Nazeem&quot;, &quot;Heim...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=265.html"><b>Chuck Norris was a fork</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 1, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=24&amp;thread=361.html#5380">UmGot this e-mail awhile back from a native Icelander:
+"the word Um in icelandic doesn't mean "arou...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=361.html"><b>Word Revision Thread</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 29, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=8&amp;thread=320.html#2485">Aloktaas said &quot;We must travel north. We could find Whiterun Stable up there to get horses to ma...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 29, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=325.html#2484">&quot;Gold, Armor, and weapons are all that I know are there. Are we all ready to travel?&quot;...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=325.html"><b>the dovahs wrath</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 27, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=325.html#2451">&quot;I am less interested in the armor, and more on the Deathbrand treasury! Gold, Gold everywhere!...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=325.html"><b>the dovahs wrath</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 27, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=7&amp;thread=320.html#2436">Aloktaas smiled a weak old smile, and said &quot;Gratitude! Our first dragon would be west&nbsp;of D...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 26, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=7&amp;thread=320.html#2428">Elsewhere, our old werewolf strides with amazing speed. He could see Riverwood from here. When he go...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 26, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=7&amp;thread=320.html#2423">&quot;Thank you, but alas, I must go finish bussiness elsewhere. I hope you understand! I wish we co...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 26, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=325.html#2422">&quot;We are looking for a treasure hidden by a pirate. What was his name? Anyway, we need to search...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=325.html"><b>the dovahs wrath</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 24, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=265.html#2408">A hippo made friends with The Queen of England besides Enrico Totelini.Nova destoryed The Joker into...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=265.html"><b>Chuck Norris was a fork</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 24, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=7&amp;thread=320.html#2404">&quot;You look as though you need some new armor.&quot; Aloktaas reaches into his adventuring bag, a...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 24, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=325.html#2403">&quot;This it is settled!&quot; Aloktaas said with a happy grin, &quot;Let us go for Salty time, fin...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=325.html"><b>the dovahs wrath</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 23, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=325.html#2397">&quot;A chance for adventure. I&#39;ve been looking for one. I&#39;m out of septims; don&#39;t have ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=325.html"><b>the dovahs wrath</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 23, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=325.html#2390">I, Aloktaas Krien, am a Nordic&nbsp;farmer. Though I have expertise in sword and shield which was pa...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=325.html"><b>the dovahs wrath</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 23, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=6&amp;thread=320.html#2377">&quot;Also, I forgot to mention: I am part Snow Elf. The reason why I look so old is due to my&nbsp;...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 23, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=6&amp;thread=320.html#2376">&quot;Yes. And you are most welcome Sierra.&quot;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 23, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=6&amp;thread=320.html#2372">&quot;I believe you should all know about who I am.&quot; Aloktaas started the story. &quot;Long ago...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 23, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=6&amp;thread=320.html#2367">Aloktaas&#39;s blood-lust wore off. He calmed down. &quot;THEANK Yoouuuu HEricine, I much appreciate...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 23, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=5&amp;thread=320.html#2364">Aloktaas was no longer able to speak, the only thing you could get out of him were blood-curtling ro...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 23, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=5&amp;thread=320.html#2361">Soon, Aloktaas almost lost all humanity when he tried to say something else &quot;BHAAAARAAAA WAAAA ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 23, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=5&amp;thread=320.html#2358">With a look of hellfire in Aloktaas eyes, he said &quot;KAAAAHHHL AAHHHH BEEEEAAAHHH KAAAAAHHHLLLLLD...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 23, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=5&amp;thread=320.html#2356">Then Aloktaas said the most incoherent thing of them all &quot;HIRCINE! G&euml;V MEH PAUWARR TAH KIE...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 23, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=5&amp;thread=320.html#2354">&quot;RETREET! ZAhNE, WEH CANT DEYE HER!&quot;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 23, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=4&amp;thread=320.html#2350">&quot;Alright these creACHUERS WEL BEHE DESTROAHD!&quot; Aloktaas turned back into a werewolf and ru...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 23, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=4&amp;thread=320.html#2346">&quot;DEY WEN To Whiterun, we could catch up with them if we hurry.&quot; Said Aloktaas, while retur...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 23, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=4&amp;thread=320.html#2339">Aloktaas said &quot;Wahrrie abaut yerseff! Ey em fiieyn!&quot; Still ripping apart at the Centurion....</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 23, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=4&amp;thread=320.html#2337">Aloktaas said in a barely coherent animal voice &quot;Ef u&nbsp;wehssh! Dont deye!&quot; Aloktaas th...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 23, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=320.html#2333">Aloktaas dropped his weapon. Aloktaas then started to take a new shape. His hands&nbsp;became claws,...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 23, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=320.html#2331">Aloktaas took the dagger quickly, and threw it out the door. &quot;Go! Complete the quest!&quot; Alo...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 23, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=320.html#2328">&quot;Sierra! The dagger is here!&quot; Aloktaas exclaimed quietly, for he was still worried about t...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 23, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=320.html#2326">Aloktaas walked to the iron door. He only opened it a little to be able to pear in there to see if a...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 22, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=320.html#2319">Aloktaas quietly headed to the right. He un-shealthed his sword, and struck the creature with his sw...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 21, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=320.html#2312">&quot;So Sierra, would you like to attack, or possibly follow them. They could lead us to riches wit...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 21, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=320.html#2309">Aloktaas then followed her into the cave, gripping his sword and keeping vigilant in case of any ene...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 20, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=320.html#2294">&quot;It is your desicion. Maybe I could help you incase of dragons or such.&quot; Aloktaas said to ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 19, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=320.html#2289">A nordic male, with a full beard and cladded in mail with a blue tunic over the chains, has come fro...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=320.html"><b>(T)(ND) Oblivion Walkers</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">February 19, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=294.html#2093">paarthurnaxIn the first combat area, the ice wraith attacks when I enter. The text is &quot;The ice ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=294.html"><b>Way of the Voice Pre-alpha</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">February 19, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=294.html#2091">Report any bugs or recommendations for the IF I am makingWay of the Voicehere is what I have so far:...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=294.html"><b>Way of the Voice Pre-alpha</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">February 13, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=247.html#2059">This game was great! I seen&nbsp;a lot of things that this game has that other Interactive Fictions ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=247.html"><b>The Labyrinth</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">February 1, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=265.html#1884">StyorngolkiirI got a new idea. How about Kim Jon Un?Alright! IF you have a bunch of ideas, write the...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=265.html"><b>Chuck Norris was a fork</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 31, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=265.html#1881">StyorngolkiirSorry, I just really want to see a phrase where it says &quot; (Insert name) is twerkin...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=265.html"><b>Chuck Norris was a fork</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 31, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=265.html#1876">NEW VERSIONhttp://www.filedropper.com/randomphrasev2More random than ever!&nbsp;...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=265.html"><b>Chuck Norris was a fork</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 30, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=265.html#1866">NEW RANDOM SENTENCE TYPEgThe new type of sentence is &quot;I used to be...&quot;EXAMPLE:I could have...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=265.html"><b>Chuck Norris was a fork</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 30, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=265.html#1860">UPDATENew entries added to the Random Phrase GeneratorNew version coming out soon...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=265.html"><b>Chuck Norris was a fork</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 29, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=265.html#1857">NOTE: EVERYTHING WILL MAKE NO SENSE AT ALL, HENCE &quot;RANDOM&quot;I am making a random name genera...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=265.html"><b>Chuck Norris was a fork</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 27, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=260.html#1838">Alokvon Krein here, and I&#39;ve been playing Interactive fictions for&nbsp;long enough to give my t...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=260.html"><b>Universal Interactive Fiction Tips From Alokvon</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 20, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=6&amp;thread=78.html#1298">Tey?!&nbsp;Multuz&#39;s favorite word. He could go on for the rest of his immortal life telling abou...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=78.html"><b>[T][SD] A Long Way from the Mead</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 20, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=6&amp;thread=78.html#1294">Multuz looked eager to leave the cave aswell. Fos mu pekvon fah?&nbsp;Il mii lif! Ahrk Endelle, grin...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=78.html"><b>[T][SD] A Long Way from the Mead</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 15, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=5&amp;thread=78.html#1221">Multuz&#39;s old bones finally made it to the enterance of the cave. He then stared at the stranger,...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=78.html"><b>[T][SD] A Long Way from the Mead</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 11, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=173.html#1170">Herma- Mora, give us the knowledge we need to defeat the priests and the Dragon of the Black Flame!...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=173.html"><b>[T][SD] The Priests of the Pale</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 11, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=173.html#1165">Vonun mindah nok ko ved deykel pelaan naal deyra mora peyl mok voth thuum vul hah dezUnseen&nbsp;pas...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=173.html"><b>[T][SD] The Priests of the Pale</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 11, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=173.html#1163">here lie bury the dragon flame to be secret from evil forever.het nok deyto faal dovah yolos wah kos...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=173.html"><b>[T][SD] The Priests of the Pale</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 11, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=173.html#1162">here lie Bahlok great priest of the pale whose fury never dying.het nok bahlok lot sonaak do faal ru...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=173.html"><b>[T][SD] The Priests of the Pale</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 11, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=173.html#1159">He is&nbsp;Onikaan, with knowledge infinite and eye open to eternity.rok los onikaan voth mindah voz...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=173.html"><b>[T][SD] The Priests of the Pale</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 11, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=173.html#1157">I found one of the kruziik golz. Here is the romanized Dovahzul:Rok los bahlok rahgol ahrk suleyk wo...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=173.html"><b>[T][SD] The Priests of the Pale</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 9, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=5&amp;thread=78.html#1125">As Multuz was trying to wake up the woman, he heard someone talking to the Traveller outside. Multuz...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=78.html"><b>[T][SD] A Long Way from the Mead</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 2, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=5&amp;thread=78.html#1061">Multuz shrugged and pocketed the stone. He then went back inside the cave. He went over to the woman...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=78.html"><b>[T][SD] A Long Way from the Mead</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">October 10, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=5&amp;thread=78.html#1022">Multuz took a pumice stone he spotted in the courner of the cave. He unshealted his blade and starte...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=78.html"><b>[T][SD] A Long Way from the Mead</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 23, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=5&amp;thread=78.html#986">Poor old languid Multuz rose from his resting place. He then looked around to remind himself where h...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=78.html"><b>[T][SD] A Long Way from the Mead</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 17, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=5&amp;thread=78.html#773">Zu&#39;u saagaan ronaanNE. &nbsp;Ysgramor unstiid mosaan&nbsp;lostvon zuk tol gein jor&nbsp; do osos...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=78.html"><b>[T][SD] A Long Way from the Mead</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 17, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=4&amp;thread=78.html#771">Multuz, who was very puzzled, saidVahr drehni hi shur ket hinmaar ko qah ko weyt veyn&nbsp;grund nuf...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=78.html"><b>[T][SD] A Long Way from the Mead</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 16, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=4&amp;thread=78.html#762">Multuz introduced himself to the women we know as Endelle.Drem yol lok braan krifiik. &nbsp;Zu&#39;u...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=78.html"><b>[T][SD] A Long Way from the Mead</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 16, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=4&amp;thread=78.html#759">Multuz came into the room to find the adventurer and tell him something exciting until the map caugh...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=78.html"><b>[T][SD] A Long Way from the Mead</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 16, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=4&amp;thread=78.html#755">The old Nord, knew he should never leave a fellow Companion for that&#39;s what Ysgramor told him lo...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=78.html"><b>[T][SD] A Long Way from the Mead</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 14, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=4&amp;thread=78.html#749">The old man&#39;s seemingly lifeless body started to move. The old man found his second wind.&nbsp;T...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=78.html"><b>[T][SD] A Long Way from the Mead</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 14, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=78.html#746">He tries to reach for his sword, but his limbs gave up, and remained immobile. &nbsp;The old man doe...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=78.html"><b>[T][SD] A Long Way from the Mead</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 14, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=78.html#744">The old man was suprised that this bandit knew the way of the voice, or maybe he was a Dragonborn. &...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=78.html"><b>[T][SD] A Long Way from the Mead</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 14, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=78.html#742">The Old Nord rushed towards the bandit wielding the battleaxe.&nbsp; &nbsp;They both assumed their p...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=78.html"><b>[T][SD] A Long Way from the Mead</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 11, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=78.html#722">The old man drank whatever left he had of Invisibility potion, and soon became nothing more that&nbs...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=78.html"><b>[T][SD] A Long Way from the Mead</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 10, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=78.html#712">The old man, who draws no weapon, simply waits for the order of attack...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=78.html"><b>[T][SD] A Long Way from the Mead</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 9, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=78.html#706">The old man, shocked at this adventurer&#39;s attitude towards him, replyed in this manner...&nbsp;&...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=78.html"><b>[T][SD] A Long Way from the Mead</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 9, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=78.html#704">As our cloaked adventurer was ready to enter the dungeon, the adventurer&nbsp;tripped over what the ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=78.html"><b>[T][SD] A Long Way from the Mead</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 7, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=90.html#696">Paarthurnax, is there anyway you could put up the online bar atleast? I feel blind!</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=90.html"><b>Community Chat</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 6, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=90.html#688">Jeez, look at that graph! &nbsp;Chevvy&#39;s Bachelor Thesis was too&nbsp;good!</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=90.html"><b>Community Chat</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 6, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=90.html#686">What was the cause of the heavy traffic, Paarthurnax?</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=90.html"><b>Community Chat</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 1, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=82.html#665">Elder Scrolls: Arena has to be my favorite for a good number of reasons.&nbsp; The story is amazing....</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=82.html"><b>Elder scrolls games</b></a></td>
+                </tr>
+                    </table>
+        </div>
+<br style="clear:both" />
+
+</div>
+</div>
+<div class="footer-new">
+	<div class="footer-tile">
+    	<h3>Language</h3>
+        <ul>
+        	<li><a href="dictionary.php%3Fletter=A.html">Dictionary</a></li>
+            <li><a href="lesson1.php.html">Alphabet</a></li>
+            <li><a href="library.php.html">Library</a></li>
+            <li><a href="lessons.php.html">Learn</a></li>
+        </ul>
+    </div>
+	<div class="footer-tile tile-middle">
+    	<h3>Community</h3>
+        <ul>
+        	<li><a href="forums.php.html">Forums</a></li>
+            <li><a href="questions.php.html">Question Board</a></li>
+            <li><a href="memberslist.php.html">Members List</a></li>
+			<li><a href="privacy-policy.php.html">Privacy Policy</a></li>
+            <li><a href="useraccount.php%3Ferror=0.html">Sign up</a></li>
+        </ul>
+    </div>
+	<div class="footer-tile">
+		<h3>Social</h3>
+		<div class="footer-social"><a href="https://www.facebook.com/Thuumorg"><img src="assets/images/facebook.png" height="32" width="32" /></a>
+        </div>
+		<div class="footer-social"><a href="https://diaryofadragonborn.tumblr.com"><img src="assets/images/tumblr.png" height="32" width="32" /></a>
+        </div>
+		<div class="footer-social"><a href="https://twitter.com/thuumorg"><img src="assets/images/twitter.png" height="32" width="32" /></a>
+        </div>
+    </div>
+    <p>This is an independent site and is not affiliated with Bethesda Softworks, LLC<br/>Background art by <a href="https://www.videogamesartwork.com/games/elder-scrolls-v-skyrim/barrow-entrance" target="_blank">Adam Adamowicz</a></p>
+    </div>
+</div>
+</body>
+
+</html>

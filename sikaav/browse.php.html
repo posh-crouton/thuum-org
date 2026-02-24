@@ -1,0 +1,690 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+	<title>Browse Games | Thuum.org Sikaav</title>
+
+<meta name="description" content="Play Sikaav, a crossword game based on Scrabble® for Dovahzul, the dragon language of Skyrim! Play for free in competitive or cooperative matches with 1-4 players.">
+
+<meta property="og:description" content="Play Sikaav, a crossword game for Dovahzul, the dragon language of Skyrim! Play for free in competitive or cooperative matches with 1-4 players." />
+
+<meta property="og:image" content="https://www.thuum.org/sikaav/img/og_2.jpg" />
+
+<link rel="icon" type="image/png" href="favicon.png" />
+
+<link rel="stylesheet" type="text/css" href="css/style.min.css%3Fv=5.css" />
+<link rel="stylesheet" type="text/css" href="css/jquery-ui.css" />
+<link rel="stylesheet" type="text/css" href="css/magnific-popup.css" />
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+<script src="js/libs/magnific-popup.min.js"></script>
+<script src="js/script.js"></script>
+</head>
+
+
+
+
+<body>
+
+<script type="text/javascript">
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-37351553-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+	ga.src = 'https://stats.g.doubleclick.net/dc.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+
+
+<div class="content">
+	<header>
+    	<a class="sikaav" href="index.html">Sikaav</a>
+        <a class="browse desktop" href="browse.php.html">Browse</a>
+        <a class="leaderboard desktop" href="leaderboard.php.html">Leaderboard</a>
+        <a class="rules desktop" href="rules.php.html">Rules</a>
+    	<a class="thuum" href="../message.php%3Fto=1.html">Thuum.org</a>
+        <div id="panel" class="desktop">
+        	        		<a href="browse.php.html#login" class="login-btn">Log In</a>
+                    </div>
+        <div id="panel" class="mobile">
+        	<a href="browse.php.html#" class="hamburger"></a>
+        </div>
+    </header>
+    
+    <div class="mobile-nav">
+    	<a class="browse" href="browse.php.html">Browse</a>
+    	<a class="leaderboard" href="leaderboard.php.html">Leaderboard</a>
+        <a class="rules" href="rules.php.html">Rules</a>
+        
+                	<a href="browse.php.html#login" class="login-btn">Log In</a>
+            </div>
+    
+    <div class="frame center"><a href="../viewnews.php%3Fthread=217.html" style="color:#fff;">Sikaav Tournament 2018</a></div>
+    
+	<div class="mfp-hide" id="login">
+    <h2>Member Login</h2>
+    <p>Use your Thuum.org account to sign in. Don't have one yet? <a href="http://thuum.org/useraccount.php" target="_blank">Sign up!</a></p>
+    <form name="login" id="login-form" action="../message.php%3Fto=1.html" method="post">
+        <input id="email" type="text" class="input" name="email" maxlength="255" value="" placeholder="Email" />
+        <input id="password" type="password" class="input" name="password" maxlength="50" placeholder="Password" />
+        <div class="checkbox"><input type="checkbox" name="remember" >Remember Me</div>
+    <input id="submit" type="submit" class="submit button" name="action" value="Log In" />
+    <div class="feedback">Please enter your email and password.</div>
+    </form>        
+</div>
+    
+<script type="text/javascript">
+
+	$(document).ready(function(){
+		$('.login-btn').magnificPopup({
+		  type:'inline',
+		  midClick: true
+		});
+		
+		$('.login-btn').click(function(e){
+			$(".mfp-content #login-form").submit(function(e) {
+				e.preventDefault();
+				
+				$(".mfp-content .feedback").hide();
+				
+				if(($("#login #email").val() == "") || ($("#login #password").val() == "")){
+					$(".mfp-content .feedback").html("Please enter your email and password.");
+					$(".mfp-content .feedback").show();
+				
+					return false;
+				}
+				
+				$.ajax({
+					   type: "POST",
+					   url: "ajax/login.php",
+					   data: $(".mfp-content #login-form").serialize(),
+					   beforeSend: function(){
+						   $(".mfp-content #submit").attr("value", "Logging in...");
+						   $(".mfp-content #submit").attr("enabled", "false");
+					   },
+					   success: function(data)
+					   {
+						   console.log(data);	   
+							var result = parseInt(data);
+							
+							switch(result){
+								case 0:
+								window.location.reload(true); 
+								break;
+								
+								case 1:
+								$(".mfp-content .feedback").html("Your email or password are incorrect. Forgot your password? Contact admin@thuum.org.");
+								break;
+								
+								case 2:
+								$(".mfp-content .feedback").html("This account hasn't been activated yet.  Please check your email for instructions on how to activate your account.");
+								break;
+								
+								case 3:
+								$(".mfp-content .feedback").html("This account has been temporarily banned.  An email will be sent to you regarding further notice when the ban expires.");
+								break;
+								
+								case 4:
+								$(".mfp-content .feedback").html("An error occurred. Check your email and password and try again.");
+								break;
+								
+								case 5:
+								$(".mfp-content .feedback").html("This account has been locked due to too many failed logins. Please conact admin@thuum.org for further assistance.");
+								break;
+							}
+							
+							if(isNaN(result)){
+								$(".mfp-content .feedback").html("An error occurred. Please try again or contact admin@thuum.org if you continue to experience this error.");
+							}
+							
+							if(result != 0){
+								$("#login #password").val("");
+								$(".mfp-content .feedback").show();
+								$(".mfp-content #submit").attr("value", "Log In");
+								$(".mfp-content #submit").attr("enabled", "true");
+							}
+							
+					   },
+					   error: function(){
+						   $(".feedback").html("An error occured while logging in. Check your connection and try again.");
+						   $(".feedback").show();
+						   $(".mfp-content #submit").attr("value", "Log In");
+						   $(".mfp-content #submit").attr("enabled", "true");
+					   }
+				});
+			});		
+		});
+		
+		
+	});
+
+</script>
+
+    <div class="container">
+        
+        <h1 class="center">Browse Games</h1>
+        
+        <div class="tile-icon center"></div>
+        
+		<p class="center">437 games are being played.</p>
+        
+        <h2>Active Games <span class="small">(Most Recent 25)</span></h2>
+        
+                        <a href="game.php%3Fg=3526&amp;k=emb44.html" id="game-3526" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000010000000000000010000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="KingReptar" src="../assets/images/avatars/avatar-1.jpg"  /><img title="Malystryx" src="../assets/images/avatars/avatar-7.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	September 22, 2023                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3520&amp;k=Egiq.html" id="game-3520" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">with&nbsp;</span><img title="Paazkreinaaz" src="https://i.postimg.cc/66DZVxFk/download-x-Cs-OP.jpg"  /><img title="KulDoPaarth4" src="../assets/images/items/inventory-render/sweet_roll.png"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	July 3, 2023                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3515&amp;k=unn6a.html" id="game-3515" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000010000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="Nahziigro" src="../assets/images/default_avatar.jpg"  /><img title="Paazkreinaaz" src="https://i.postimg.cc/66DZVxFk/download-x-Cs-OP.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	July 3, 2023                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3514&amp;k=DIbrg.html" id="game-3514" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="Mulmidsil" src="../assets/images/default_avatar.jpg"  /><img title="maggielanez" src="../assets/images/default_avatar.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	June 20, 2023                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3496&amp;k=RRwom.html" id="game-3496" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="NeedycoolcjsBF" src="../assets/images/default_avatar.jpg"  /><img title="Blaze LeBeau" src="../assets/images/avatars/avatar-4.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	April 21, 2023                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3497&amp;k=QrqX8.html" id="game-3497" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="NeedycoolcjsBF" src="../assets/images/default_avatar.jpg"  /><img title="brynjolfswife" src="../assets/images/default_avatar.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	April 17, 2023                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3264&amp;k=emuKj.html" id="game-3264" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000001100000000000011100000000000110000000000000100000000000001100000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="Skyrimlord123" src="../assets/images/default_avatar.jpg"  /><img title="Glade" src="../assets/images/avatars/avatar-hold-dawnstar.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	April 12, 2023                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3490&amp;k=uAcWW.html" id="game-3490" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="KainFate" src="../assets/images/default_avatar.jpg"  /><img title="jdail042" src="../assets/images/default_avatar.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	March 30, 2023                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3305&amp;k=ePiyf.html" id="game-3305" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000010000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="Dylan Caracappa" src="../assets/images/avatars/avatar-d.jpg"  /><img title="Killer wolf" src="../assets/images/avatars/avatar-8.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	March 8, 2023                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3483&amp;k=xBwOt.html" id="game-3483" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011000000000000111000000000001100000000000011000000000000001100000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="Frogwaffle" src="../assets/images/default_avatar.jpg"  /><img title="Snoipah" src="../assets/images/default_avatar.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	March 8, 2023                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3466&amp;k=iqDMm.html" id="game-3466" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011100000000000010000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="Kulseokaaz" src="../assets/images/avatars/avatar-6.jpg"  /><img title="Thurdunzul" src="../assets/images/default_avatar.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	February 6, 2023                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3464&amp;k=zFTiD.html" id="game-3464" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111000000000000001000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="Saviiksemuz" src="../assets/images/default_avatar.jpg"  /><img title="Kulseokaaz" src="../assets/images/avatars/avatar-6.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	January 19, 2023                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3325&amp;k=MzpXX.html" id="game-3325" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="Kulseokaaz" src="../assets/images/avatars/avatar-6.jpg"  /><img title="Kahvozein" src="https://i.imgur.com/Ba2Q89u.png"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	January 19, 2023                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3461&amp;k=ZLp3P.html" id="game-3461" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011000000000000010000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="ZuuAhDov" src="../assets/images/default_avatar.jpg"  /><img title="Wendy Marvell" src="../assets/images/default_avatar.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	January 9, 2023                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3294&amp;k=GEnb7.html" id="game-3294" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000011100000000000010000000000000011100000000000001000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="Glade" src="../assets/images/avatars/avatar-hold-dawnstar.jpg"  /><img title="Malystryx" src="../assets/images/avatars/avatar-7.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	January 5, 2023                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3267&amp;k=Dv7zI.html" id="game-3267" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001100111100000000111101000000000011110000000000111000000000001100000000000001000000000000111000000000000100000000000000100000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="Glade" src="../assets/images/avatars/avatar-hold-dawnstar.jpg"  /><img title="KuroiRyu" src="../assets/images/avatars/avatar-3.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	December 3, 2022                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3446&amp;k=LonAD.html" id="game-3446" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="NeedycoolcjsBF" src="../assets/images/default_avatar.jpg"  /><img title="Fatih" src="../assets/images/default_avatar.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	October 31, 2022                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3443&amp;k=eoh2.html" id="game-3443" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="randomname123" src="../assets/images/default_avatar.jpg"  /><img title="Lompe" src="../assets/images/avatars/avatar-l.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	October 23, 2022                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3253&amp;k=HdUtd.html" id="game-3253" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000011110000000000000100000000000000100000000000011100000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="Glade" src="../assets/images/avatars/avatar-hold-dawnstar.jpg"  /><img title="Mirkrahven" src="https://a.deviantart.net/avatars-big/m/i/mirkrahven.jpg?2"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	October 8, 2022                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3438&amp;k=Ve9yr.html" id="game-3438" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="Eello " src="../assets/images/default_avatar.jpg"  /><img title="Derroy" src="../assets/images/avatars/avatar-2.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	October 7, 2022                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3423&amp;k=FHGJT.html" id="game-3423" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="Mirkrahven" src="https://a.deviantart.net/avatars-big/m/i/mirkrahven.jpg?2"  /><img title="Siverra" src="../assets/images/default_avatar.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	August 26, 2022                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3413&amp;k=opKoY.html" id="game-3413" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">with&nbsp;</span><img title="bansheeofthesea" src="../assets/images/default_avatar.jpg"  /><img title="Malystryx" src="../assets/images/avatars/avatar-7.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	August 12, 2022                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3411&amp;k=JIYao.html" id="game-3411" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="LiKTOi" src="../assets/images/avatars/avatar-d.jpg"  /><img title="Knowledge power" src="../assets/images/default_avatar.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	August 6, 2022                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3402&amp;k=sWIrZ.html" id="game-3402" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">with&nbsp;</span><img title="Narik" src="../assets/images/default_avatar.jpg"  /><img title="Slyfoxien1" src="https://cdn.discordapp.com/attachments/425403472427483137/985697523228356648/Spell.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	July 28, 2022                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3401&amp;k=lj1Rx.html" id="game-3401" class="button game-btn game-active">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="DovahEverly" src="../assets/images/default_avatar.jpg"  /><img title="Protogen1020" src="../assets/images/default_avatar.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	Last play                     	July 14, 2022                    </div>
+                </a>
+                           
+	
+	        
+        <h2>Recent Games <span class="small">(Most Recent 25)</span></h2>
+        
+                        <a href="game.php%3Fg=3524&amp;k=MXS8c.html" id="game-3524" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000100110010000001100100110000001011100100000001110110100000000010110100000001110011100001001000001000001011110000000011110111000000110010011100000011011100110000000000100111000000111100011100000100000000100001100000000110"></canvas>
+                    <div class="info">
+                                                <span class="players"></span><img title="AlmightyChicken" src="../assets/images/default_avatar.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	July 11, 2023                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3522&amp;k=1SKoP.html" id="game-3522" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000100000000000001100000000000011000000000000001000000000000011110000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players"></span><img title="AlmightyChicken" src="../assets/images/default_avatar.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	July 11, 2023                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3521&amp;k=B72ot.html" id="game-3521" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000011110000000000011100000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players"></span><img title="AlmightyChicken" src="../assets/images/default_avatar.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	July 11, 2023                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3516&amp;k=958U6.html" id="game-3516" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000100000000000011101100000000110011100000000011111000000000000001110000000000111010000000001100011000000000111001000000000001000000000000111110000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players"></span><img title="AlmightyChicken" src="../assets/images/default_avatar.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	June 17, 2023                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3500&amp;k=2FOdJ.html" id="game-3500" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000001000000000000011100000000000000100000000000000111000000000000001000000000000011100000000000001000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players"></span><img title="Mumble" src="../assets/images/default_avatar.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	April 19, 2023                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3498&amp;k=laWbi.html" id="game-3498" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000111000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players"></span><img title="Mumble" src="../assets/images/default_avatar.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	April 19, 2023                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3499&amp;k=yKAEB.html" id="game-3499" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000001110000001011001000000011111001100000000011101000000000000101000000000000111000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players"></span><img title="Mumble" src="../assets/images/default_avatar.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	April 19, 2023                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3478&amp;k=wdZn4.html" id="game-3478" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011100000000000010000000000000011100000000000000100000000000000100000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players"></span><img title="NotZach27" src="../assets/images/default_avatar.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	February 27, 2023                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3470&amp;k=kCEO8.html" id="game-3470" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011100000000000110100000000000011000000000000001011001000000011110011000000011011110000000011001011000000110000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="nemhe" src="../assets/images/default_avatar.jpg"  /><img title="Thurdunzul" src="../assets/images/default_avatar.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	February 4, 2023                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3214&amp;k=CwxKv.html" id="game-3214" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000001000001000000011100101000000101001101000001111011111000011100111001000111001100111000100000111100111100011100010001000010000110011101111110010000101011011110100111100000100100010111100000111110001111000110000111100000"></canvas>
+                    <div class="info">
+                                                <span class="players">with&nbsp;</span><img title="Sonaak Kroinlah" src="https://i.imgur.com/zv2gyKV.jpg"  /><img title="cody117war" src="../assets/images/avatars/avatar-4.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	December 12, 2022                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3211&amp;k=iewQ3.html" id="game-3211" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000001000000000000001000000000000011110000000000110000000000000010110000000000011100000000001110110000000011001100000000111001000000000000001110000000000000010000000000001110000000000011110000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="cody117war" src="../assets/images/avatars/avatar-4.jpg"  /><img title="Sonaak Kroinlah" src="https://i.imgur.com/zv2gyKV.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	December 8, 2022                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3445&amp;k=xDpiS.html" id="game-3445" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000001000001000000001110001000000000010001000000001111111000000011100010100000111000111100111100001110100100000011001110100000111100011"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="LiKTOi" src="../assets/images/avatars/avatar-d.jpg"  /><img title="Sonaak Kroinlah" src="https://i.imgur.com/zv2gyKV.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	November 14, 2022                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3439&amp;k=3ujVw.html" id="game-3439" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000000000011100000000000001000000000000011111000001000111001000011100000001110111100000000111100101000000011101111000000001000001000101011100111001111110011100000001010001101001111010111011011000000011110111100000000011"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="LiKTOi" src="../assets/images/avatars/avatar-d.jpg"  /><img title="Sonaak Kroinlah" src="https://i.imgur.com/zv2gyKV.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	November 14, 2022                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3437&amp;k=WjJZf.html" id="game-3437" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000011101000000000001111000000000000111000000000001010000000000001110000000000111101000000001110101000000011110111000000110100110000001011011110000011110110000010110101001000111100111011110010001101010010110011001110000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="LiKTOi" src="../assets/images/avatars/avatar-d.jpg"  /><img title="Sonaak Kroinlah" src="https://i.imgur.com/zv2gyKV.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	October 30, 2022                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3427&amp;k=75ja.html" id="game-3427" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000010000000000000111000000000101110010000000101000111000000111010010000001100111011001011001101101011110011001111011011110000100010101000011100101111000110001101100001101111111101111001010110000001111010100000111000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="Sonaak Kroinlah" src="https://i.imgur.com/zv2gyKV.jpg"  /><img title="LiKTOi" src="../assets/images/avatars/avatar-d.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	October 13, 2022                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3428&amp;k=O2hsW.html" id="game-3428" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000000000111100000000010101000000000111101000100001110001101110011110000101100001100000111001011000000001111110000010011010110000011110110100000000010010000000011110111000001111001101100011010011101100110111010000111110"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="LiKTOi" src="../assets/images/avatars/avatar-d.jpg"  /><img title="Sonaak Kroinlah" src="https://i.imgur.com/zv2gyKV.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	October 7, 2022                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3418&amp;k=zp7D9.html" id="game-3418" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players"></span><img title="Skyrim Nvach" src="../assets/images/default_avatar.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	August 24, 2022                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3386&amp;k=Woc3J.html" id="game-3386" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000011100000000000010100000000001110110000000001000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="Drundaanviing" src="https://i.imgur.com/8ngt8fs.png"  /><img title="Beynvoruth" src="../assets/images/avatars/avatar-2.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	June 13, 2022                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3382&amp;k=BRGrd.html" id="game-3382" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000011100000000000001110000000000000011100000000000011000000000000001000000000000001100000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="Thur Do Rahgron" src="../assets/images/items/inventory-render/cheese.png"  /><img title="spriggan man" src="../assets/images/avatars/avatar-hold-falkreath.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	June 2, 2022                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3375&amp;k=1rib0.html" id="game-3375" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001001000000000011111111000000010100101000001110111001000011000011000000110000000000001100000000000011000000000000111000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="Thur Do Rahgron" src="../assets/images/items/inventory-render/cheese.png"  /><img title="Mahlaan Kendov" src="../assets/images/items/inventory-render/dawnguard_helmet.png"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	May 25, 2022                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3369&amp;k=qbpcB.html" id="game-3369" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001110000000000001011000000000011011100000000010001100000000011100000000000001100000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="spriggan man" src="../assets/images/avatars/avatar-hold-falkreath.jpg"  /><img title="Thur Do Rahgron" src="../assets/images/items/inventory-render/cheese.png"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	May 24, 2022                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3365&amp;k=ixnKz.html" id="game-3365" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011100000000000010100000000000010100000000000010100000000000000100000000000000100000000000000100000000000000100000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="Mahlaan Kendov" src="../assets/images/items/inventory-render/dawnguard_helmet.png"  /><img title="Thur Do Rahgron" src="../assets/images/items/inventory-render/cheese.png"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	May 23, 2022                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3363&amp;k=q7xMT.html" id="game-3363" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000111000000000000011100000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="Thur Do Rahgron" src="../assets/images/items/inventory-render/cheese.png"  /><img title="Mahlaan Kendov" src="../assets/images/items/inventory-render/dawnguard_helmet.png"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	May 23, 2022                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3355&amp;k=EimQV.html" id="game-3355" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000001100000000000011011000000000001010000000000001110000000000011000000000000001000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players"></span><img title="ninjaphant" src="../assets/images/default_avatar.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	May 18, 2022                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=3354&amp;k=oPoo2.html" id="game-3354" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000111000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="info">
+                                                <span class="players"></span><img title="ninjaphant" src="../assets/images/default_avatar.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	May 18, 2022                    </div>
+                </a>
+                           
+	
+	    </div>
+</div>
+
+
+</div>
+</body>
+</html>
+

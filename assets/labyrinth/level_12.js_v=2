@@ -1,0 +1,193 @@
+// JavaScript Document
+function Level12(){
+	this.enemyNum = 6;
+	this.name = "Vokungolt";
+	this.goal = 27;
+	this.objectiveValue = 0;
+	
+	this.buildLevel = function(){
+		rooms[1] = new Room(false, true, false, false);
+		rooms[11] = new Room(true, true, true, false);
+		rooms[12] = new Room(false, true, true, true);
+		rooms[13] = new Room(false, false, true, true);
+		rooms[14] = new Room(false, false, true, true);
+		rooms[15] = new Room(false, true, false, true);
+		rooms[21] = new Room(true, true, true, false);
+		rooms[22] = new Room(true, true, false, true);
+		rooms[25] = new Room(true, true, false, false);
+		rooms[27] = new Room(false, false, true, false);
+		rooms[28] = new Room(false, true, true, true);
+		rooms[29] = new Room(false, true, false, true);
+		rooms[31] = new Room(true, true, true, false);
+		rooms[32] = new Room(true, true, true, true);
+		rooms[33] = new Room(false, false, true, true);
+		rooms[34] = new Room(false, false, true, true);
+		rooms[35] = new Room(true, true, false, true);
+		rooms[38] = new Room(true, true, true, false);
+		rooms[39] = new Room(true, true, false, true);
+		rooms[40] = new Room(false, false, true, false);
+		rooms[41] = new Room(true, true, true, true);
+		rooms[41].locks = new Array(0, 0, 0, 10);
+		rooms[42] = new Room(true, true, false, true);
+		rooms[45] = new Room(true, true, true, false);
+		rooms[46] = new Room(false, true, true, true);
+		rooms[47] = new Room(false, false, true, true);
+		rooms[48] = new Room(true, true, true, true);
+		rooms[49] = new Room(true, true, false, true);
+		rooms[51] = new Room(true, true, true, false);
+		rooms[52] = new Room(true, true, true, true);
+		rooms[53] = new Room(false, false, true, true);
+		rooms[54] = new Room(false, false, true, true);
+		rooms[55] = new Room(true, true, true, true);
+		rooms[56] = new Room(true, true, false, true);
+		rooms[58] = new Room(true, true, true, false);
+		rooms[59] = new Room(true, false, false, true);
+		rooms[61] = new Room(true, false, true, false);
+		rooms[62] = new Room(true, true, false, true);
+		rooms[65] = new Room(true, true, true, false);
+		rooms[66] = new Room(true, true, false, true);
+		rooms[68] = new Room(true, true, false, false);
+		rooms[72] = new Room(true, true, false, false);
+		rooms[72].locks = new Array(0, 10, 0, 0);
+		rooms[74] = new Room(false, false, true, false);
+		rooms[75] = new Room(true, false, true, true);
+		rooms[75].locks = new Array(0, 0, 0, 10);
+		rooms[76] = new Room(true, false, true, true);
+		rooms[77] = new Room(false, false, true, true);
+		rooms[78] = new Room(true, false, true, true);
+		rooms[79] = new Room(false, false, false, true);
+		rooms[82] = new Room(true, false, false, false);
+
+		player.location = 1;
+		rooms[1].visited = true;
+		player.goal = 27;
+		
+		rooms[27].enemies.push(this.generateEnemyById(5));
+		rooms[27].enemies.push(this.generateEnemyById(5));
+		
+		rooms[15].enemies.push(this.generateEnemyById(5));
+		rooms[59].enemies.push(this.generateEnemyById(5));
+		rooms[74].enemies.push(this.generateEnemyById(5));
+		
+		rooms[1].features.push(generateFeatureByType("VITH"));
+		rooms[15].features.push(generateFeatureByType("VITH"));
+		rooms[54].features.push(generateFeatureByType("VITH"));
+		rooms[59].features.push(generateFeatureByType("VITH"));
+		rooms[74].features.push(generateFeatureByType("VITH"));
+		rooms[79].features.push(generateFeatureByType("VITH"));
+		
+		var feature = new Feature();
+		feature.description = "A weathered pillar coils upward in the center of the room like a snake. An inscription along its length reads: WUNDUNIIK WO BO VONUN FENT OFAAL KOGAANI"
+		feature.active = false;
+		rooms[1].features.push(feature);
+		
+		var feature = generateFeatureByType("MIIRAAD");
+		rooms[27].features.push(feature);
+		
+		var feature = generateFeatureByType("QAHD");
+		feature.value = 20;
+		rooms[40].features.push(feature);
+		
+		var feature = generateFeatureByType("QAHD");
+		feature.value = 15;
+		rooms[74].features.push(feature);
+		
+		var feature = generateFeatureByType("QAHD");
+		feature.value = 15;
+		rooms[79].features.push(feature);
+		
+		var feature = generateFeatureByType("QAHD");
+		feature.value = 20;
+		rooms[82].features.push(feature);
+
+		populateLevel();
+	}
+	
+	this.generateEnemyById = function(id){
+		var enemy = new Enemy(id);
+		
+		switch(id){
+			
+			case 0:
+				enemy.name = "Wraith";
+				enemy.baseStats = new Array(50, 20, 80);
+				enemy.skills = new Array(15,15,25, 15,25,15, 40,40,15);
+				enemy.equipped[0] = generateWeaponById(18);
+				enemy.equipped[3] = generateSpellById(9);
+				enemy.resist[4] = 1;
+				enemy.resist[5] = 1;
+				enemy.level = 5;
+			break;
+				
+			case 1:
+				enemy.name = "Ancient Ghost";
+				enemy.baseStats = new Array(40, 20, 60);
+				enemy.skills = new Array(15,15,15, 15,25,15, 30,15,15);
+				enemy.equipped[0] = generateWeaponById(17);
+				enemy.equipped[3] = generateSpellById(4);
+				enemy.resist[1] = .5;
+				enemy.resist[4] = 1;
+				enemy.resist[5] = 1;
+				enemy.level = 5;
+			break;
+			
+			case 2:
+				enemy.name = "Skeleton";
+				enemy.baseStats = new Array(20, 80, 0);
+				enemy.skills = new Array(15,20,20, 15,15,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(1);
+				enemy.equipped[1] = generateShieldById(1);
+				enemy.equipped[2] = generateArmorById(1);
+				enemy.resist[0] = -.25;
+				enemy.resist[1] = .25;
+				enemy.resist[4] = 1;
+				enemy.level = 1;
+			break;
+				
+			case 3:
+				enemy.name = "Ice Wraith";
+				enemy.baseStats = new Array(100, 100, 130);
+				enemy.skills = new Array(15,15,50, 15,40,15, 50,50,15);
+				enemy.equipped[0] = generateWeaponById(24);
+				enemy.resist[0] = -.5;
+				enemy.resist[1] = 1;
+				enemy.resist[4] = 1;
+				enemy.resist[5] = 1;
+				enemy.level = 15;
+			break;
+				
+			case 4:
+				enemy.name = "Draugr Wight";
+				enemy.baseStats = new Array(60, 60, 40);
+				enemy.skills = new Array(15,30,30, 15,15,15, 30,15,15);
+				enemy.equipped[0] = generateWeaponById(7);
+				enemy.equipped[2] = generateArmorById(3);
+				enemy.equipped[3] = generateSpellById(1);
+				enemy.resist[0] = -.5;
+				enemy.resist[1] = .5;
+				enemy.resist[4] = 1;
+				enemy.level = 5;
+			break;
+				
+			case 5:
+				enemy.name = "Draugr Wight Watcher";
+				enemy.baseStats = new Array(120, 60, 120);
+				enemy.skills = new Array(15,50,50, 15,30,15, 50,15,15);
+				enemy.equipped[0] = generateWeaponById(7);
+				enemy.equipped[2] = generateArmorById(3);
+				enemy.equipped[3] = generateSpellById(4);
+				enemy.shouts.push(generateShoutById(4));
+				enemy.resist[0] = -.5;
+				enemy.resist[1] = .5;
+				enemy.resist[4] = 1;
+				enemy.level = 15;
+			break;
+			
+		}
+		
+		enemy.setStats();
+		
+		return enemy;
+
+	}
+}

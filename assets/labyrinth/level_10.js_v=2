@@ -1,0 +1,174 @@
+// JavaScript Document
+function Level10(){
+	this.enemyNum = 7;
+	this.name = "Vonun Hofkah";
+	this.goal = 15;
+	this.objectiveValue = 0;
+	
+	this.buildLevel = function(){
+		rooms[15] = new Room(false, false, true, false);
+		rooms[16] = new Room(false, false, true, true);
+		rooms[16].locks = new Array(0, 0, 12, 0);
+		rooms[17] = new Room(false, true, false, true);
+		rooms[21] = new Room(false, false, true, false);
+		rooms[22] = new Room(false, true, true, true);
+		rooms[23] = new Room(false, true, false, true);
+		rooms[26] = new Room(true, true, true, false);
+		rooms[27] = new Room(true, true, false, true);
+		rooms[32] = new Room(true, true, true, false);
+		rooms[33] = new Room(true, true, false, true);
+		rooms[36] = new Room(true, true, false, false);
+		rooms[37] = new Room(true, true, false, false);
+		rooms[42] = new Room(true, true, false, false);
+		rooms[43] = new Room(true, true, false, false);
+		rooms[46] = new Room(true, false, false, false);
+		rooms[47] = new Room(true, true, false, false);
+		rooms[52] = new Room(true, false, false, false);
+		rooms[53] = new Room(true, true, false, false);
+		rooms[57] = new Room(true, true, false, false);
+		rooms[63] = new Room(true, true, false, false);
+		rooms[67] = new Room(true, true, false, false);
+		rooms[73] = new Room(true, true, false, false);
+		rooms[75] = new Room(false, true, true, false);
+		rooms[76] = new Room(false, false, true, true);
+		rooms[77] = new Room(true, true, true, true);
+		rooms[78] = new Room(false, false, false, true);
+		rooms[81] = new Room(false, false, true, false);
+		rooms[82] = new Room(false, false, true, true);
+		rooms[82].locks = new Array(0, 0, 0, 10);
+		rooms[83] = new Room(true, false, true, true);
+		rooms[84] = new Room(false, false, true, true);
+		rooms[85] = new Room(true, false, true, true);
+		rooms[86] = new Room(false, false, true, true);
+		rooms[87] = new Room(true, false, true, true);
+		rooms[88] = new Room(false, false, false, true);
+
+		player.location = 21;
+		rooms[21].visited = true;
+		player.goal = 15;
+		rooms[15].enemies.push(this.generateEnemyById(6));
+		rooms[15].enemies.push(this.generateEnemyById(4));
+		rooms[15].enemies.push(this.generateEnemyById(4));
+		
+		var feature = new Feature();
+		feature.description = "An effigy of an hawk-headed priestess carries a tablet that reads: REK WO KRIIN NI SIVAASI LOS ZOK KRIN. REK FENT OFAAL KOGAANI."
+		feature.active = false;
+		rooms[21].features.push(feature);
+		
+		var feature = generateFeatureByType("MIIRAAD");
+		rooms[15].features.push(feature);
+		
+		var feature = generateFeatureByType("QETHSEGOL");
+		feature.value = 7;
+		rooms[46].features.push(feature);
+		
+		var feature = generateFeatureByType("QETHSEGOL");
+		feature.value = 7;
+		rooms[52].features.push(feature);
+		
+		var feature = generateFeatureByType("QETHSEGOL");
+		feature.value = 7;
+		rooms[88].features.push(feature);
+		
+		var feature = generateFeatureByType("QAHD");
+		feature.value = 15;
+		rooms[81].features.push(feature);
+		
+		var feature = generateFeatureByType("QAHD");
+		feature.value = 10;
+		rooms[76].features.push(feature);
+
+		populateLevel();
+		
+		rooms[46].enemies = rooms[52].enemies = rooms[88].enemies = [];
+	}
+	
+	this.generateEnemyById = function(id){
+		var enemy = new Enemy(id);
+		
+		switch(id){
+			
+			case 0:
+				enemy.name = "Goat";
+				enemy.baseStats = new Array(20, 50, 0);
+				enemy.skills = new Array(15,15,25, 15,10,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(10);
+				enemy.equipped[2] = generateArmorById(0);
+				enemy.level = 1;
+				enemy.isAnimal = true;
+			break;
+				
+			case 1:
+				enemy.name = "Skeever";
+				enemy.baseStats = new Array(15, 15, 0);
+				enemy.skills = new Array(15,15,20, 15,20,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(12);
+				enemy.level = 1;
+				enemy.isAnimal = true;
+			break;
+				
+			case 2:
+				enemy.name = "Wolf";
+				enemy.baseStats = new Array(25, 100, 0);
+				enemy.skills = new Array(15,15,25, 15,20,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(23);
+				enemy.level = 1;
+				enemy.isAnimal = true;
+			break;
+			
+			case 3:
+				enemy.name = "Ice Wolf";
+				enemy.baseStats = new Array(75, 100, 0);
+				enemy.skills = new Array(15,15,25, 15,20,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(23);
+				enemy.resist[0] = -.5;
+				enemy.resist[1] = .5;
+				enemy.level = 5;
+				enemy.isAnimal = true;
+			break;
+
+			case 4:
+				enemy.name = "Sacred Cow";
+				enemy.baseStats = new Array(50, 100, 0);
+				enemy.skills = new Array(15,15,15, 15,10,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(10);
+				enemy.equipped[1] = generateShieldById(0);
+				enemy.equipped[2] = generateArmorById(0);
+				enemy.statuses.push(generateStatusByName("WARD"));
+				enemy.statuses[0].value = 10;
+				enemy.level = 10;
+				enemy.isAnimal = true;
+			break;
+				
+			case 5:
+				enemy.name = "Fox";
+				enemy.baseStats = new Array(20, 100, 0);
+				enemy.skills = new Array(15,15,20, 15,35,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(10);
+				enemy.equipped[1] = generateShieldById(0);
+				enemy.equipped[2] = generateArmorById(0);
+				enemy.level = 10;
+				enemy.isAnimal = true;
+			break;
+				
+			case 6:
+				enemy.name = "Elder Goat";
+				enemy.baseStats = new Array(150, 100, 0);
+				enemy.skills = new Array(15,15,40, 15,10,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(10);
+				enemy.equipped[2] = generateArmorById(0);
+				enemy.shouts.push(generateShoutById(0));
+				enemy.statuses.push(generateStatusByName("WARD"));
+				enemy.statuses[0].value = 20;
+				enemy.level = 15;
+				enemy.isAnimal = true;
+			break;
+			
+		}
+		
+		enemy.setStats();
+		
+		return enemy;
+
+	}
+}

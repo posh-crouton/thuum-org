@@ -1,0 +1,178 @@
+// JavaScript Document
+function Level11(){
+	this.enemyNum = 4;
+	this.name = "Kahsetsun";
+	this.goal = 87;
+	this.objectiveValue = 0;
+	
+	this.buildLevel = function(){
+		rooms[11] = new Room(false, true, true, false);
+		rooms[12] = new Room(false, false, true, true);
+		rooms[13] = new Room(false, false, true, true);
+		rooms[14] = new Room(false, false, true, true);
+		rooms[15] = new Room(false, false, true, true);
+		rooms[16] = new Room(false, true, true, true);
+		rooms[17] = new Room(false, false, false, true);
+		rooms[18] = new Room(false, true, false, false);
+		rooms[21] = new Room(true, true, false, false);
+		rooms[26] = new Room(true, true, false, false);
+		rooms[26] = new Room(true, true, false, false);
+		rooms[28] = new Room(true, true, false, false);
+		rooms[28].locks = new Array(12, 0, 0, 0);
+		rooms[31] = new Room(true, true, false, false);
+		rooms[36] = new Room(true, true, true, false);
+		rooms[37] = new Room(false, false, true, true);
+		rooms[38] = new Room(true, true, false, true);
+		rooms[41] = new Room(true, false, true, false);
+		rooms[42] = new Room(false, false, true, true);
+		rooms[43] = new Room(false, true, false, true);
+		rooms[46] = new Room(true, false, false, false);
+		rooms[48] = new Room(true, true, false, false);
+		rooms[53] = new Room(true, true, false, false);
+		rooms[54] = new Room(false, true, false, false);
+		rooms[56] = new Room(false, false, true, false);
+		rooms[57] = new Room(false, true, true, true);
+		rooms[57].locks = new Array(0, 0, 0, 14);
+		rooms[58] = new Room(true, true, false, true);
+		rooms[63] = new Room(true, true, false, false);
+		rooms[64] = new Room(true, true, false, false);
+		rooms[64].locks = new Array(14, 0, 0, 0);
+		rooms[67] = new Room(true, true, true, false);
+		rooms[68] = new Room(true, false, false, true);
+		rooms[72] = new Room(false, true, true, false);
+		rooms[73] = new Room(true, true, true, true);
+		rooms[74] = new Room(true, false, false, true);
+		rooms[77] = new Room(true, true, false, false);
+		rooms[81] = new Room(false, false, true, false);
+		rooms[82] = new Room(true, false, true, true);
+		rooms[83] = new Room(true, false, false, true);
+		rooms[87] = new Room(true, false, false, false);
+
+		player.location = 81;
+		rooms[81].visited = true;
+		player.goal = 87;
+		
+		rooms[87].enemies.push(this.generateEnemyById(4));
+		rooms[87].enemies.push(this.generateEnemyById(3));
+		rooms[87].enemies.push(this.generateEnemyById(2));
+		
+		rooms[54].enemies.push(this.generateEnemyById(4));
+		
+		rooms[56].enemies.push(this.generateEnemyById(4));
+		rooms[56].enemies.push(this.generateEnemyById(3));
+		
+		rooms[18].enemies.push(this.generateEnemyById(4));
+		rooms[18].enemies.push(this.generateEnemyById(2));
+		
+		var feature = new Feature();
+		feature.active = false;
+		feature.description = "A stone relief depicting a whale encircles the room. Words are carved in the creature's baleen maw: ROK WO VIIK DII KAALLE VOTH ZUN DO OKAAZ FENT OFAAL KOGAANI."
+		rooms[81].features.push(feature);
+		
+		var feature = generateFeatureByType("MIIRAAD");
+		rooms[87].features.push(feature);
+		
+		var feature = generateFeatureByType("QAHD");
+		feature.value = 15;
+		rooms[54].features.push(feature);
+		
+		var feature = generateFeatureByType("QAHD");
+		feature.value = 15;
+		rooms[18].features.push(feature);
+		
+		var feature = generateFeatureByType("QAHD");
+		feature.value = 20;
+		rooms[87].features.push(feature);
+		
+		rooms[11].features.push(generateFeatureByType("ICE"));
+		rooms[16].features.push(generateFeatureByType("ICE"));
+		rooms[17].features.push(generateFeatureByType("ICE"));
+		rooms[18].features.push(generateFeatureByType("ICE"));
+		rooms[21].features.push(generateFeatureByType("ICE"));
+		rooms[36].features.push(generateFeatureByType("ICE"));
+		rooms[48].features.push(generateFeatureByType("ICE"));
+		rooms[53].features.push(generateFeatureByType("ICE"));
+		rooms[54].features.push(generateFeatureByType("ICE"));
+		rooms[56].features.push(generateFeatureByType("ICE"));
+		rooms[63].features.push(generateFeatureByType("ICE"));
+		rooms[67].features.push(generateFeatureByType("ICE"));
+		rooms[77].features.push(generateFeatureByType("ICE"));
+		rooms[82].features.push(generateFeatureByType("ICE"));
+		rooms[87].features.push(generateFeatureByType("ICE"));
+
+		populateLevel();
+	}
+	
+	this.generateEnemyById = function(id){
+		var enemy = new Enemy(id);
+		
+		switch(id){
+			
+			case 0:
+				enemy.name = "Draugr";
+				enemy.baseStats = new Array(40, 80, 0);
+				enemy.skills = new Array(15,25,25, 15,15,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(7);
+				enemy.equipped[2] = generateArmorById(3);
+				enemy.resist[0] = -.5;
+				enemy.resist[1] = .5;
+				enemy.resist[4] = 1;
+				enemy.level = 1;
+			break;
+				
+			case 1:
+				enemy.name = "Frost Atronach";
+				enemy.baseStats = new Array(120, 200, 40);
+				enemy.skills = new Array(15,15,15, 15,15,15, 30,15,15);
+				enemy.equipped[0] = generateWeaponById(24);
+				enemy.resist[0] = -.5;
+				enemy.resist[1] = 1;
+				enemy.level = 10;
+			break;
+				
+			case 2:
+				enemy.name = "Warrior of Tsun";
+				enemy.baseStats = new Array(60, 100, 40);
+				enemy.skills = new Array(15,30,30, 15,15,15, 30,15,15);
+				enemy.equipped[0] = generateWeaponById(51);
+				enemy.equipped[2] = generateArmorById(3);
+				enemy.equipped[3] = generateSpellById(1);
+				enemy.resist[1] = .5;
+				enemy.level = 5;
+			break;
+				
+			case 3:
+				enemy.name = "Archer of Tsun";
+				enemy.baseStats = new Array(60, 100, 60);
+				enemy.skills = new Array(30,15,30, 15,30,15, 30,15,15);
+				enemy.equipped[0] = generateWeaponById(52);
+				enemy.equipped[2] = generateArmorById(3);
+				enemy.equipped[3] = generateSpellById(9);
+				enemy.resist[1] = .5;
+				enemy.level = 5;
+			break;
+				
+			case 4:
+				enemy.name = "Champion of Tsun";
+				enemy.baseStats = new Array(100, 120, 70);
+				enemy.skills = new Array(15,50,50, 15,20,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(51);
+				enemy.equipped[1] = generateShieldById(9);
+				enemy.equipped[2] = generateArmorById(3);
+				enemy.equipped[3] = generateSpellById(4);
+				enemy.shouts.push(generateShoutById(2));
+				enemy.shouts[0].level = 2;
+				enemy.resist[1] = .5;
+				enemy.statuses.push(generateStatusByName("WARD"));
+				enemy.statuses[0].value = 20;
+				enemy.level = 15;
+			break;
+			
+		}
+		
+		enemy.setStats();
+		
+		return enemy;
+
+	}
+}

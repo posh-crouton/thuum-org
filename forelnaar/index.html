@@ -1,0 +1,58 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="icon" type="image/ico" href="favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Forelnaar | Dovahzul Point-And-Click Adventure</title>
+<meta name="description" content="Decipher clues written in the dragon language of Skyrim to navigate an ancient Nordic ruin.">
+<meta property="og:image"
+content="http://thuum.org/forelnaar/img/forelnaar-preview.jpg" />
+	<link type="text/css" rel="stylesheet" href="css/style.css?v=2" />
+    <script src="js/libs/jquery-1.10.2.min.js"></script>
+    <script src="js/game.min.js?v=3"></script>
+</head>
+
+<body>
+	<script type="text/javascript">
+      var _gaq = _gaq || [];
+      _gaq.push(['_setAccount', 'UA-37351553-1']);
+      _gaq.push(['_trackPageview']);
+    
+      (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://' : 'http://') + 'stats.g.doubleclick.net/dc.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+      })();
+    
+	var confirmOnPageExit = function (e) 
+	{
+		e = e || window.event;
+		var message = "Your progress in Forelnaar will be lost!";
+		if (e) 
+		{
+			e.returnValue = message;
+		}
+		return message;
+	};
+	
+	window.onbeforeunload = confirmOnPageExit;
+    </script>
+	<div id="container">
+    	<div id="modal-container">
+        	<div id="modal">
+            	<div id="content">
+                </div>
+                <div id="option-1" class="close">OK</div>
+                <div id="option-2" class="close">OK</div>
+                <div id="option-3" class="close">OK</div>
+            </div>
+        </div>
+        <div id="inventory-icon"></div>
+        <div id="inventory"></div>
+        <div id="alert"></div>
+        <div id="props"></div>
+		<img id="img" src="img/room-0.jpg" usemap="#image-map" />
+		<canvas id="canvas" width="1280" height="720"></canvas>
+	</div>
+</body>
+</html>

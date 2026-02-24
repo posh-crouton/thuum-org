@@ -1,0 +1,128 @@
+
+function generateFeatureByType(type){
+	var feature = new Feature();
+	feature.type = type;
+	
+	switch(type){
+		
+		case "QETHSEGOL":
+			feature.value = 0;
+			feature.description = "A QETHSEGOL looms over the room, a Word of Power glowing from the inscription.";
+			feature.command = "read word wall";
+		break;
+		
+		case "PORTCULLIS":
+			feature.active = false;
+			feature.value = 0;
+			feature.description = "A portcullis is lowered BROM.";
+		break;
+		
+		case "DOVAHSKULD":
+			feature.value = 1;
+			feature.description = "A DOVAHSKULD blocks the passage SEDIN. At its center is a circle of stone with a claw-shaped mold.";
+			feature.command = "investigate dragon door";
+		break;
+		
+		case "LOTAH":
+			feature.description = "A LOTAH stands in the darkened corner.";
+			feature.command = "pull lever";
+		break;
+		
+		case "MIIRAAD":
+			feature.description = "A great MIIRAAD leads deeper into the Labyrinth.";
+			feature.command = "go to next level";
+		break;
+		
+		case "POISON":
+			feature.active = false;
+			feature.description = "Toxic fumes vent into the air.";
+		break;
+		
+		case "OIL":
+			feature.active = false;
+			feature.description = "A pool of oil shimmers on the floor.";
+		break;
+			
+		case "ICE":
+			feature.active = false;
+			feature.description = "Slippery ice coats the ground.";
+		break;
+		
+		case "GRUND":
+			feature.description = "A skeleton leans against the wall. A faded and torn GRUND is clutched in its bony hands.";
+			feature.command = "read map";
+		break;
+		
+		case "GOLZ":
+			feature.value = 0;
+			feature.description = "A GOLZ stands near the portcullis. Its face shows an eagle.";
+			feature.command = "turn totem stone";
+		break;
+		
+		case "DESCRIPTOR":
+			feature.active = false;
+		break;
+			
+		case "VITH":
+			feature.description = "A VITH totem in the corner glows with mysterious power.";
+			feature.command = "activate totem";
+		break;
+			
+		case "YOLOS":
+			feature.description = "A sacred YOLOS crackles in a brazz brazier.";
+			feature.command = "use fire";
+		break;
+		
+		case "QAHD":
+			feature.value = 10;
+			feature.description = "A locked QAHD lies in the center of the room.";
+			feature.command = "open chest";
+			
+			var numRand = Math.random();
+			var itemNum = 0;
+			
+			if(numRand < .1){
+				itemNum = 1;
+			} else if((numRand >= .1) && (numRand < .3)){
+				itemNum = 2;
+			} else if((numRand >= .3) && (numRand < .7)){
+				itemNum = 3;
+			} else if((numRand >= .7) && (numRand < .9)){
+				itemNum = 4;
+			} else if(numRand >= .9){
+				itemNum = 5;
+			}
+			
+			for(var i = 0; i < itemNum; i++){
+				var itemList = new Array();
+				var levelNum = 1;
+				var levelRand = Math.random();
+				if(numRand < .5){
+					levelNum = player.level;
+				} else if((numRand >= .5) && (numRand < .9)){
+					levelNum = player.level + 5;
+				} else if(numRand >= .9){
+					levelNum = player.level + 10;
+				}
+				if(levelNum < 1){ levelNum = 1; }
+				
+				var typeNum = Math.random();
+				
+				if(typeNum < .3){
+					feature.inventory.push(getRandomWeapon(levelNum));
+				} else if((typeNum >= .3) && (typeNum < .55)){
+					feature.inventory.push(getRandomArmor(levelNum));
+				} else if((typeNum >= .55) && (typeNum < .65)){
+					feature.inventory.push(getRandomShield(levelNum));
+				} else if((typeNum >= .65) && (typeNum < .85)){
+					feature.inventory.push(getRandomPotion(levelNum));
+				} else if(typeNum >= .85){
+					feature.inventory.push(getRandomTome(levelNum));
+				}
+			}
+		break;
+		
+	}
+	
+	return feature;
+}

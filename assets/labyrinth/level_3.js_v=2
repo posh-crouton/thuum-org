@@ -1,0 +1,255 @@
+// JavaScript Document
+function Level3(){
+	this.enemyNum = 9;
+	this.name = "Bromjunaar Depths";
+	this.goal = 81;
+	this.objectiveValue = 0;
+	
+	this.buildLevel = function(){
+		rooms[0] = new Room(false, true, false, false);
+		rooms[2] = new Room(false, true, false, false);
+		rooms[4] = new Room(false, true, false, false);
+		rooms[6] = new Room(false, true, false, false);
+		rooms[8] = new Room(false, true, false, false);
+		rooms[10] = new Room(true, true, true, false);
+		rooms[11] = new Room(false, false, true, true);
+		rooms[11].locks = new Array(0, 0, 15, 0);
+		rooms[12] = new Room(true, true, true, true);
+		rooms[13] = new Room(false, false, true, true);
+		rooms[14] = new Room(true, true, true, true);
+		rooms[15] = new Room(false, false, true, true);
+		rooms[16] = new Room(true, false, true, true);
+		rooms[17] = new Room(false, true, true, true);
+		rooms[18] = new Room(true, true, false, true);
+		rooms[20] = new Room(true, false, false, false);
+		rooms[22] = new Room(true, true, false, false);
+		rooms[24] = new Room(true, true, false, false);
+		rooms[27] = new Room(true, true, true, false);
+		rooms[28] = new Room(true, true, true, true);
+		rooms[29] = new Room(false, false, false, true);
+		rooms[31] = new Room(false, false, true, false);
+		rooms[32] = new Room(true, true, true, true);
+		rooms[32].locks = new Array(0, 0, 0, 18);
+		rooms[33] = new Room(false, false, true, true);
+		rooms[34] = new Room(true, true, true, true);
+		rooms[34].locks = new Array(0, 15, 0, 0);
+		rooms[35] = new Room(false, false, true, true);
+		rooms[36] = new Room(false, true, true, true);
+		rooms[36].locks = new Array(0, 15, 0, 0);
+		rooms[37] = new Room(true, false, true, true);
+		rooms[38] = new Room(true, true, false, true);
+		rooms[42] = new Room(true, false, false, false);
+		rooms[44] = new Room(true, false, false, false);
+		rooms[46] = new Room(true, true, false, false);
+		rooms[48] = new Room(true, false, false, false);
+		rooms[52] = new Room(false, true, false, false);
+		rooms[56] = new Room(true, true, false, false);
+		rooms[61] = new Room(false, false, true, false);
+		rooms[62] = new Room(true, false, true, true);
+		rooms[63] = new Room(false, false, true, true);
+		rooms[64] = new Room(false, true, true, true);
+		rooms[65] = new Room(false, false, true, true);
+		rooms[66] = new Room(true, true, true, true);
+		rooms[67] = new Room(false, false, true, true);
+		rooms[68] = new Room(false, false, false, true);
+		rooms[74] = new Room(true, true, false, false);
+		rooms[74].locks = new Array(0, 15, 0, 0);
+		rooms[76] = new Room(true, false, false, false);
+		rooms[81] = new Room(false, false, true, false);
+		rooms[82] = new Room(false, true, true, true);
+		rooms[83] = new Room(false, false, true, true);
+		rooms[84] = new Room(true, true, true, true);
+		rooms[11].locks = new Array(0, 0, 15, 0);
+		rooms[85] = new Room(false, false, false, true);
+		rooms[92] = new Room(true, false, false, false);
+		rooms[94] = new Room(true, false, false, false);
+		
+		player.location = 0;
+		rooms[0].visited = true;
+		player.goal = 81;
+		
+		rooms[81].enemies.push(this.generateEnemyById(8));
+		rooms[81].enemies.push(this.generateEnemyById(1));
+		rooms[81].enemies.push(this.generateEnemyById(0));
+		rooms[81].enemies.push(this.generateEnemyById(0));
+		rooms[81].enemies.push(this.generateEnemyById(0));
+		rooms[81].enemies.push(this.generateEnemyById(0));
+		
+		var feature = generateFeatureByType("MIIRAAD");
+		rooms[81].features.push(feature);
+		
+		var feature = generateFeatureByType("GRUND");
+		rooms[44].features.push(feature);
+		
+		var feature = generateFeatureByType("QETHSEGOL");
+		feature.value = 3;
+		rooms[4].features.push(feature);
+		
+		var feature = generateFeatureByType("QETHSEGOL");
+		feature.value = 3;
+		rooms[48].features.push(feature);
+		
+		var feature = generateFeatureByType("QETHSEGOL");
+		feature.value = 3;
+		rooms[52].features.push(feature);
+		
+		var feature = generateFeatureByType("QETHSEGOL");
+		feature.value = 1;
+		rooms[68].features.push(feature);
+		
+		var feature = generateFeatureByType("QETHSEGOL");
+		feature.value = 4;
+		feature.description = "A QETHSEGOL looms over the room. Three Words of Power glow from the inscription.";
+		rooms[31].features.push(feature);
+		
+		var feature = generateFeatureByType("QETHSEGOL");
+		feature.value = 4;
+		feature.description = "";
+		rooms[31].features.push(feature);
+		
+		var feature = generateFeatureByType("QETHSEGOL");
+		feature.value = 4;
+		feature.description = "";
+		rooms[31].features.push(feature);
+		
+		var feature = generateFeatureByType("QAHD");
+		feature.value = 20;
+		rooms[6].features.push(feature);
+		
+		var feature = generateFeatureByType("QAHD");
+		feature.value = 20;
+		rooms[29].features.push(feature);
+		
+		var feature = generateFeatureByType("QAHD");
+		feature.value = 20;
+		rooms[61].features.push(feature);
+		
+		var feature = generateFeatureByType("QAHD");
+		feature.value = 20;
+		rooms[85].features.push(feature);
+		
+		var feature = generateFeatureByType("QAHD");
+		feature.value = 20;
+		rooms[81].features.push(feature);
+		
+		populateLevel();
+	}
+	
+	this.generateEnemyById = function(id){
+		var enemy = new Enemy(id);
+		
+		switch(id){
+			
+			case 0:
+				enemy.name = "Frostbite Spider";
+				enemy.baseStats = new Array(60, 40, 20);
+				enemy.skills = new Array(15,15,40, 15,25,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(34);
+				enemy.equipped[2] = generateArmorById(15);
+				enemy.resist[0] = -.5;
+				enemy.resist[1] = .5;
+				enemy.level = 5;
+				enemy.isAnimal = true;
+			break;
+			
+			case 1:
+				enemy.name = "Giant Frostbite Spider";
+				enemy.baseStats = new Array(140, 100, 20);
+				enemy.skills = new Array(15,15,50, 15,20,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(34);
+				enemy.equipped[2] = generateArmorById(15);
+				enemy.resist[0] = -.5;
+				enemy.resist[1] = .5;
+				enemy.level = 15;
+				enemy.isAnimal = true;
+			break;
+			
+			case 2:
+				enemy.name = "Wraith";
+				enemy.baseStats = new Array(50, 20, 80);
+				enemy.skills = new Array(15,15,25, 15,25,15, 40,40,15);
+				enemy.equipped[0] = generateWeaponById(18);
+				enemy.equipped[3] = generateSpellById(9);
+				enemy.resist[4] = 1;
+				enemy.resist[5] = 1;
+				enemy.level = 5;
+			break;
+			
+			case 3:
+				enemy.name = "Dread Wraith";
+				enemy.baseStats = new Array(100, 20, 130);
+				enemy.skills = new Array(15,15,25, 15,30,15, 50,50,15);
+				enemy.equipped[0] = generateWeaponById(18);
+				enemy.equipped[3] = generateSpellById(15);
+				enemy.resist[4] = 1;
+				enemy.resist[5] = 1;
+				enemy.level = 15;
+			break;
+			
+			case 4:
+				enemy.name = "Skeleton";
+				enemy.baseStats = new Array(20, 80, 0);
+				enemy.skills = new Array(15,20,20, 15,15,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(1);
+				enemy.equipped[1] = generateShieldById(1);
+				enemy.equipped[2] = generateArmorById(1);
+				enemy.resist[0] = -.25;
+				enemy.resist[1] = .25;
+				enemy.resist[4] = 1;
+				enemy.level = 1;
+			break;
+			
+			case 5:
+				enemy.name = "Troll";
+				enemy.baseStats = new Array(80, 100, 20);
+				enemy.skills = new Array(15,15,50, 15,15,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(13);
+				enemy.regen[0] = 5;
+				enemy.level = 10;
+				enemy.isAnimal = true;
+			break;
+			
+			case 6:
+				enemy.name = "Frost Troll";
+				enemy.baseStats = new Array(120, 100, 20);
+				enemy.skills = new Array(15,15,60, 15,15,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(13);
+				enemy.regen[0] = 5;
+				enemy.resist[0] = -.5;
+				enemy.resist[1] = .5;
+				enemy.level = 15;
+				enemy.isAnimal = true;
+			break;
+			
+			case 7:
+				enemy.name = "Will-o-the-Wisp";
+				enemy.baseStats = new Array(50, 50, 200);
+				enemy.skills = new Array(15,15,15, 15,30,15, 30,15,15);
+				enemy.equipped[0] = generateWeaponById(16);
+				enemy.equipped[3] = generateSpellById(22);
+				enemy.resist[4] = 1;
+				enemy.resist[5] = 1;
+				enemy.regen[2] = 30;
+				enemy.level = 10;
+			break;
+			
+			case 8:
+				enemy.name = "Colossal Frostbite Spider";
+				enemy.baseStats = new Array(200, 200, 40);
+				enemy.skills = new Array(15,15,75, 15,20,15, 15,15,15);
+				enemy.shoutRecharge = 4;
+				enemy.equipped[0] = generateWeaponById(34);
+				enemy.equipped[2] = generateArmorById(15);
+				enemy.resist[0] = -.75;
+				enemy.resist[1] = .75;
+				enemy.level = 30;
+				enemy.isAnimal = true;
+			break;
+		}
+		
+		enemy.setStats();
+		
+		return enemy;
+
+	}
+}

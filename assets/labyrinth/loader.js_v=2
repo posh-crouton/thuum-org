@@ -1,0 +1,474 @@
+// JavaScript Document
+
+function initSave(){
+	gameState = "SAVE GAME";
+	
+	$("#text").append('<p>Are you sure you want to save your game? This may overwrite existing save data.</p><p><dl>');
+	$("#text").append('<dd>GEH : yes</dd>');
+	$("#text").append('<dd>NID : no</dd>');
+}
+
+function processQuerySave(string)
+{
+	var command = getCommand(string);
+	
+	if(command.type == "GEH"){
+		saveGame();
+	}
+	if(command.type == "NID"){
+		gameState = "MAIN";
+		generateRoomDescription();
+		generateCommandList();
+	}
+}
+
+function saveGame(){
+	gameState = "STANDBY";
+	
+	$("#text").append('<p>Building save data...</p>');
+	
+	var gameData = {xml: buildGameData()};
+	
+	$("#text").append('<p>Saving...</p>');
+	
+	$('#text-container').animate({ scrollTop: $('#text-container')[0].scrollHeight+'px' });
+	
+	$.ajax({
+		url : "save-game.php",
+		type: "POST",
+		data : gameData,
+		timeout:5000,
+		success: function(data, textStatus, jqXHR)
+		{
+			$("#text").append('<p>'+data+'</p>');
+			
+			$('#text-container').animate({ scrollTop: $('#text-container')[0].scrollHeight+'px' });
+			
+			gameState = "MAIN";
+		},
+		error: function (jqXHR, textStatus, errorThrown)
+		{
+			$("#text").append('<p>Could not save. You may be disconnected or the site may be experiencing difficulties. Please try again later.</p>');
+			
+			$('#text-container').animate({ scrollTop: $('#text-container')[0].scrollHeight+'px' });
+			
+			gameState = "MAIN";
+		}
+	});
+	
+}
+
+function buildGameData(){
+	var xml = '<?xml version="1.0" encoding="utf-8"?>';
+	xml += '<game>';
+		xml += '<stage>'+stage+'</stage>';
+		xml += '<objective>'+level.objectiveValue+'</objective>';
+		xml += '<player name="'+player.name+'" race="'+player.race+'" level="'+player.level+'" location="'+player.location+'" shoutRecharge="'+player.shoutRecharge+'">';
+			xml += '<stats>';
+				for(var i = 0; i < player.stats.length; i++){
+					xml += '<stat>'+player.stats[i]+'</stat>';
+				}
+			xml += '</stats>';
+			xml += '<baseStats>';
+				for(var i = 0; i < player.baseStats.length; i++){
+					xml += '<stat>'+player.baseStats[i]+'</stat>';
+				}
+			xml += '</baseStats>';
+			xml += '<regens>';
+				for(var i = 0; i < player.regen.length; i++){
+					xml += '<regen>'+player.regen[i]+'</regen>';
+				}
+			xml += '</regens>';
+			xml += '<resists>';
+				for(var i = 0; i < player.resist.length; i++){
+					xml += '<resist>'+player.resist[i]+'</resist>';
+				}
+			xml += '</resists>';
+			xml += '<skills>';
+				for(var i = 0; i < player.skills.length; i++){
+					xml += '<skill>'+player.skills[i]+'</skill>';
+				}
+			xml += '</skills>';
+			xml += '<skillExperiences>';
+				for(var i = 0; i < player.skillExperience.length; i++){
+					xml += '<skill>'+player.skillExperience[i]+'</skill>';
+				}
+			xml += '</skillExperiences>';
+			xml += '<equipped>';
+				for(var i = 0; i < 3; i++){
+					xml += itemToXML(player.equipped[i]);
+				}
+				xml += '<spell>'+player.equipped[3].id+'</spell>';
+			xml += '</equipped>';
+			xml += '<inventory>';
+				for(var i = 0; i < player.inventory.length; i++){
+					xml += itemToXML(player.inventory[i]);
+				}
+			xml += '</inventory>';
+			xml += '<spells>';
+				for(var i = 0; i < player.spells.length; i++){
+					xml += '<spell>'+player.spells[i].id+'</spell>';
+				}
+			xml += '</spells>';
+			xml += '<shouts>';
+				for(var i = 0; i < player.shouts.length; i++){
+					xml += '<shout level="'+player.shouts[i].level+'">'+player.shouts[i].id+'</shout>';
+				}
+			xml += '</shouts>';
+			xml += '<statuses>';
+				for(var i = 0; i < player.statuses.length; i++){
+					xml += '<status value="'+player.statuses[i].value+'" duration="'+player.statuses[i].duration+'">'+player.statuses[i].name+'</status>';
+				}
+			xml += '</statuses>';
+		xml += '</player>';
+		xml += '<rooms>';
+			for(var i = 0; i < rooms.length; i++){
+				xml += '<room visited="'+rooms[i].visited+'">';
+					xml += '<paths north="'+rooms[i].paths[0]+'" south="'+rooms[i].paths[1]+'" east="'+rooms[i].paths[2]+'" west="'+rooms[i].paths[3]+'" >';
+					xml += '</paths>';
+					xml += '<locks north="'+rooms[i].locks[0]+'" south="'+rooms[i].locks[1]+'" east="'+rooms[i].locks[2]+'" west="'+rooms[i].locks[3]+'" >';
+					xml += '</locks>';
+					for(var n = 0; n < rooms[i].inventory.length; n++){
+						xml += itemToXML(rooms[i].inventory[n]);
+					}
+					for(var n = 0; n < rooms[i].enemies.length; n++){
+						xml += enemyToXML(rooms[i].enemies[n]);
+					}
+					for(var n = 0; n < rooms[i].features.length; n++){
+						xml += featureToXML(rooms[i].features[n]);
+					}
+				xml += '</room>';
+			}
+		xml += '</rooms>';
+	xml += '</game>';
+	
+	return xml;	
+}
+
+function itemToXML(it){
+	var n = false;
+	if(it == null){ n = true; }
+	var xml = '<item null="'+n+'">'
+		if(! n){
+			xml += '<id>'+it.id+'</id>';
+			xml += '<type>'+it.type+'</type>';
+			xml += '<role>'+it.role+'</role>';
+		}
+	xml += '</item>';
+	
+	return xml;
+}
+
+function enemyToXML(enemy){
+	var xml = '<enemy>'
+		xml += '<id>'+enemy.id+'</id>';
+		xml += '<stats>';
+			for(var i = 0; i < enemy.stats.length; i++){
+				xml += '<stat>'+enemy.stats[i]+'</stat>';
+			}
+		xml += '</stats>';
+	xml += '</enemy>';
+	
+	return xml;
+}
+
+function featureToXML(feature){
+	var xml = '<feature active="'+feature.active+'">'
+		xml += '<type>'+feature.type+'</type>';
+		xml += '<value>'+feature.value+'</value>';
+		xml += '<effect>'+feature.effect+'</effect>';
+		xml += '<description>'+feature.description+'</description>';
+	xml += '</feature>';
+	
+	return xml;
+}
+
+function initLoad(){
+	gameState = "LOAD GAME";
+	
+	$("#text").append('<p>Are you sure you want to load your game? You will lose all current progress.</p><p><dl>');
+	$("#text").append('<dd>GEH : yes</dd>');
+	$("#text").append('<dd>NID : no</dd>');
+}
+
+function processQueryLoad(string)
+{
+	var command = getCommand(string);
+	
+	if(command.type == "GEH"){
+		loadGame();
+	}
+	if(command.type == "NID"){
+		gameState = "MAIN";
+		generateRoomDescription();
+		generateCommandList();
+	}
+}
+
+function processQueryEnd(string)
+{
+	var command = getCommand(string);
+	
+	if(command.type == "VAHRUKT"){
+		prevState = "END GAME";
+		loadGame();
+	}
+}
+
+
+function loadGame(){
+	gameState = "STANDBY";
+	
+	$("#text").append('<p>Retrieving save data...</p>');
+	
+	$('#text-container').animate({ scrollTop: $('#text-container')[0].scrollHeight+'px' });
+	
+	$.ajax({
+		url : "load-game.php",
+		type: "POST",
+		timeout:5000,
+		success: function(data, textStatus, jqXHR)
+		{
+			if(data == ""){
+				$("#text").append('<p>No save data found. If you are logged out, log in and try again.</p>');		
+				gameState = prevState;
+				if(prevState == "NAME"){ $("#text").append('<p>Drem yol lok, wunduniik. Greetings, traveler. Tell me your name.</p>'); }
+			} else{
+				$("#text").append('<p>Save data loaded!</p>');
+				$("#text").append('<p>Processing save data...</p>');
+				loadGameData(data);
+			}
+			
+			$('#text-container').animate({ scrollTop: $('#text-container')[0].scrollHeight+'px' });
+		},
+		error: function (jqXHR, textStatus, errorThrown)
+		{
+			$("#text").append('<p>Could not load. You may be disconnected or the site may be experiencing difficulties. Please try again later.</p>');
+			
+			$('#text-container').animate({ scrollTop: $('#text-container')[0].scrollHeight+'px' });
+			
+			gameState = prevState;
+			if(prevState == "NAME"){ $("#text").append('<p>Drem yol lok, wunduniik. Greetings, traveler. Tell me your name.</p>'); }
+		}
+	});
+	
+}
+
+function loadGameData(xml){
+	var  xmlDoc = $.parseXML( xml ),
+	$xml = $( xmlDoc );
+	
+	stage = parseInt($xml.find("stage").first().text());
+	if(stage == 1){ level = new Level1(); }
+	if(stage == 2){ level = new Level2(); }
+	if(stage == 3){ level = new Level3(); }
+	if(stage == 4){ level = new Level4(); }
+	if(stage == 5){ level = new Level5(); }
+	if(stage == 6){ level = new Level6(); }
+	if(stage == 10){ level = new Level10(); }
+	if(stage == 11){ level = new Level11(); }
+	if(stage == 12){ level = new Level12(); }
+	if(stage == 13){ level = new Level13(); }
+	
+	level.objectiveValue = 0;
+	
+	if(parseInt($xml.find("objective").first().text())){
+		level.objectiveValue = parseInt($xml.find("objective").first().text());
+	}
+	
+	$player = $xml.find("player").first();
+	player = new Player();
+	player.name = $player.attr("name");
+	player.race = $player.attr("race");
+	player.location = parseInt($player.attr("location"));
+	player.level =parseInt($player.attr("level"));
+	player.shoutRecharge = parseInt($player.attr("shoutRecharge"));
+	player.goal = level.goal;
+	
+	var i = 0;
+	$player.find("stats stat").each(function(){
+		player.stats[i] = parseInt($(this).text());
+		i++;
+	});
+	
+	i = 0;
+	$player.find("baseStats stat").each(function(){
+		player.baseStats[i] = parseInt($(this).text());
+		i++;
+	});
+	
+	i = 0;
+	$player.find("regens regen").each(function(){
+		player.regen[i] = parseInt($(this).text());
+		i++;
+	});
+	
+	i = 0;
+	$player.find("resists resist").each(function(){
+		player.resist[i] = parseFloat($(this).text());
+		i++;
+	});
+	
+	
+	i = 0;
+	$player.find("skills skill").each(function(){
+		player.skills[i] = parseInt($(this).text());
+		i++;
+	});
+	
+	i = 0;
+	$player.find("skillExperiences skill").each(function(){
+		player.skillExperience[i] = parseInt($(this).text());
+		i++;
+	});
+	
+	i = 0;
+	$player.find("equipped item").each(function(){
+		if($(this).attr("null") != "true"){
+			var it = null;
+			if($(this).find("role").first().text() == "WEAPON"){
+				it = generateWeaponById(parseInt($(this).find("id").first().text()));
+			}
+			if($(this).find("role").first().text() == "SHIELD"){
+				it = generateShieldById(parseInt($(this).find("id").first().text()));
+			}
+			if($(this).find("role").first().text() == "ARMOR"){
+				it = generateArmorById(parseInt($(this).find("id").first().text()));
+			}
+			it.type = parseInt($(this).find("type").first().text());
+			player.equipped[i] = it;
+		}
+		i++;
+	});
+	player.equipped[3] = generateSpellById(parseInt($player.find("equipped spell").first().text()));
+	
+	i = 0;
+	$player.find("inventory item").each(function(){
+		var it = null;
+		if($(this).find("role").first().text() == "WEAPON"){
+			it = generateWeaponById(parseInt($(this).find("id").first().text()));
+		}
+		if($(this).find("role").first().text() == "SHIELD"){
+			it = generateShieldById(parseInt($(this).find("id").first().text()));
+		}
+		if($(this).find("role").first().text() == "ARMOR"){
+			it = generateArmorById(parseInt($(this).find("id").first().text()));
+		}
+		if($(this).find("role").first().text() == "POTION"){
+			it = generatePotionById(parseInt($(this).find("id").first().text()));
+		}
+		if($(this).find("role").first().text() == "TOME"){
+			it = generateTomeById(parseInt($(this).find("id").first().text()));
+		}
+		if($(this).find("role").first().text() == "QUEST"){
+			it = generateQuestItemById(parseInt($(this).find("id").first().text()));
+		}
+		it.type = parseInt($(this).find("type").first().text());
+		player.inventory.push(it);
+		i++;
+	});
+	
+	$player.find("spells spell").each(function(){
+		var spell = generateSpellById(parseInt($(this).text()));
+		player.spells.push(spell);
+	});
+	
+	$player.find("shouts shout").each(function(){
+		var shout = generateShoutById(parseInt($(this).text()));
+		shout.level = parseInt($(this).attr("level"));
+		player.shouts.push(shout);
+	});
+	
+	$player.find("statuses status").each(function(){
+		var status = generateStatusByName($(this).text());
+		status.value = parseInt($(this).attr("value"));
+		status.duration = parseInt($(this).attr("duration"));
+		player.statuses.push(status);
+	});
+	
+	for(var i=0; i < 100; i++){
+		var room = new Room(false, false, false, false);
+		rooms[i] = room;
+	}
+	
+	i = 0;
+	$xml.find("rooms room").each(function(){
+		rooms[i].visited = ($(this).attr("visited") === 'true');
+		rooms[i].paths[0] = ($(this).find("paths").first().attr("north") === 'true');
+		rooms[i].paths[1] = ($(this).find("paths").first().attr("south") === 'true');
+		rooms[i].paths[2] = ($(this).find("paths").first().attr("east") === 'true');
+		rooms[i].paths[3] = ($(this).find("paths").first().attr("west") === 'true');
+		rooms[i].locks[0] = parseInt($(this).find("locks").first().attr("north"));
+		rooms[i].locks[1] = parseInt($(this).find("locks").first().attr("south"));
+		rooms[i].locks[2] = parseInt($(this).find("locks").first().attr("east"));
+		rooms[i].locks[3] = parseInt($(this).find("locks").first().attr("west"));
+		
+		
+		$(this).find("item").each(function(){
+			var it = null;
+			if($(this).find("role").first().text() == "WEAPON"){
+				it = generateWeaponById(parseInt($(this).find("id").first().text()));
+			}
+			if($(this).find("role").first().text() == "SHIELD"){
+				it = generateShieldById(parseInt($(this).find("id").first().text()));
+			}
+			if($(this).find("role").first().text() == "ARMOR"){
+				it = generateArmorById(parseInt($(this).find("id").first().text()));
+			}
+			if($(this).find("role").first().text() == "POTION"){
+				it = generatePotionById(parseInt($(this).find("id").first().text()));
+			}
+			if($(this).find("role").first().text() == "TOME"){
+				it = generateTomeById(parseInt($(this).find("id").first().text()));
+			}
+			if($(this).find("role").first().text() == "QUEST"){
+				it = generateQuestItemById(parseInt($(this).find("id").first().text()));
+			}
+			it.type = parseInt($(this).find("type").first().text());
+			rooms[i].inventory.push(it);
+			
+		});
+		
+		$(this).find("enemy").each(function(){
+			var enemy = level.generateEnemyById(parseInt($(this).find("id").first().text()));
+			var n = 0;
+			$(this).find("stats stat").each(function(){
+				enemy.stats[n] = parseInt($(this).text());
+				n++;
+			});
+			rooms[i].enemies.push(enemy);
+		});
+		
+		$(this).find("feature").each(function(){
+			var feature = generateFeatureByType($(this).find("type").first().text());
+			feature.active = ($(this).attr("active") === 'true');
+			feature.value = parseInt($(this).find("value").first().text());
+			feature.effect = parseInt($(this).find("effect").first().text());
+			feature.description = $(this).find("description").first().text();
+			rooms[i].features.push(feature);
+		});
+		
+		i++;
+	});
+	
+	if(stage == 4){
+		if(rooms[47].features[1].active){
+			rooms[47].features[1].inventory.push(generateQuestItemById(0));
+		}
+	}
+
+	saveEnabled = true;
+	player.calculateWeight();
+	rooms[player.location].visited = true;
+	updateUI();
+	updateMap();
+	
+	$("#text").append('<p>Load complete. Your adventure continues.</p>');
+	generateRoomDescription();
+	generateCommandList();
+				
+	gameState = "MAIN";
+	$("#ui-div").show();
+	
+	$('#text-container').animate({ scrollTop: $('#text-container')[0].scrollHeight+'px' });
+}

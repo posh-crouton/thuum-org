@@ -1,0 +1,994 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+    	        	<title>Make-A-Shout! | Thuum.org - The Dragon Language Dictionary</title>
+                <link rel="stylesheet" href="assets/style5.min.css%3Fv=4.css"  />
+        <link rel="stylesheet" href="assets/jquery-ui.css"  />
+        <meta http-equiv="Content-Type" content="text/html" charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="mobile-web-app-capable" content="yes">
+                	<meta name="description" content="Make your own shouts">
+                <meta property="og:image" content="https://www.thuum.org/assets/images/og.jpg" />
+        			<meta property="og:description" content="Make your own shouts" />
+        		<link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:700' rel='stylesheet' type='text/css'>
+
+	</head>
+    
+        
+    <body>
+   <script type="text/javascript" 
+   src="assets/jquery-1.10.2.min.js"></script>
+	<script src="assets/jquery-ui.js"></script>
+<script type="text/javascript">
+$(function() {
+    $( document ).tooltip();
+});
+
+	<!-- Google Analytics -->
+	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+	
+	ga('create', 'UA-37351553-1', 'auto');
+	
+		
+	ga('send', 'pageview');
+	<!-- End Google Analytics -->
+
+
+</script>
+
+
+
+ <div class="container">
+ <div class="mobilenav">
+        	<div class="dropdown">
+            	<img id="nav-dropdown" src="assets/images/mobile-nav-icon.png" />
+            </div>
+            <div id="nav-main" class="nav-list">
+            	<a href="index.php.html">
+                    <div class="nav-item"><p>Home</p></div>
+                </a>
+                
+				                
+                <div class="nav-item up"><p>Language</p></div>
+                <div class="nav-list">
+                    <div class="nav-item up"><p>Dictionary</p></div>
+                    <div class="nav-list">
+                        <a href="dictionary.php%3Fletter=A.html">
+                            <div class="nav-item"><p>Dragon-English</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=english.html">
+                            <div class="nav-item"><p>English-Dragon</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;lang=deutsch.html">
+                            <div class="nav-item"><p>Drachen-Deutsch</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=deutsch.html">
+                            <div class="nav-item"><p>Drachen-Deutsch</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;lang=francais.html">
+                            <div class="nav-item"><p>Dragon-Français</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=francais.html">
+                            <div class="nav-item"><p>Français-Dragon</p></div>
+                        </a>
+                    </div>
+                    <div class="nav-item up"><p>Legacy Dictionary</p></div>
+                    <div class="nav-list">
+                        <a href="dictionary-legacy.php%3Fletter=A.html">
+                            <div class="nav-item"><p>Dragon-English</p></div>
+                        </a>
+                  		<a href="dictionary-legacy.php%3Fletter=A&amp;mode=english.html">
+                            <div class="nav-item"><p>English-Dragon</p></div>
+                        </a>
+                  		<a href="translate-legacy.php.html">
+                            <div class="nav-item"><p>Legacy Translator</p></div>
+                        </a>
+                  		<a href="search-legacy.php.html">
+                            <div class="nav-item"><p>Legacy Search</p></div>
+                        </a>
+                    </div>
+                    <a href="lesson1.php.html">
+                        <div class="nav-item"><p>Alphabet</p></div>
+                    </a>
+                    <a href="translate.php.html">
+                        <div class="nav-item"><p>Translator</p></div>
+                    </a>
+                    <a href="lesson1.php.html#3">
+                        <div class="nav-item"><p>Transcriber</p></div>
+                    </a>
+                    <a href="search.php.html">
+                        <div class="nav-item"><p>Search</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>Learn</p></div>
+                <div class="nav-list">
+                    <a href="lessons.php.html">
+                        <div class="nav-item"><p>Lessons</p></div>
+                    </a>
+                    <a href="library.php.html">
+                        <div class="nav-item"><p>Library</p></div>
+                    </a>
+                    <a href="https://www.memrise.com/course/183924/dovahzul-canon/">
+                        <div class="nav-item"><p>Memrise Course</p></div>
+                    </a>
+                    <a href="sikaav/index.html">
+                        <div class="nav-item"><p>Sikaav</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>Community</p></div>
+                <div class="nav-list">
+                    <a href="forums.php.html">
+                        <div class="nav-item"><p>Forums</p></div>
+                    </a>
+                    <a href="questions.php.html">
+                        <div class="nav-item"><p>Question Board</p></div>
+                    </a>
+					                    <a href="viewthread.php%3Fthread=390.html">
+                        <div class="nav-item"><p>Pel Pals</p></div>
+                    </a>
+                    <a href="memberslist.php.html">
+                        <div class="nav-item"><p>Members List</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>About</p></div>
+                <div class="nav-list">
+                    <a href="about.php.html">
+                        <div class="nav-item"><p>About Thuum.org</p></div>
+                    </a>
+                    <a href="faq.php.html">
+                        <div class="nav-item"><p>FAQ</p></div>
+                    </a>
+                </div>
+                <a href="library.php.html">
+                    <div class="nav-item"><p>Library</p></div>
+                </a>
+                <a href="sitemap.php.html">
+                    <div class="nav-item"><p>Site Map</p></div>
+                </a>
+                                <a href="login.php.html">
+                    <div class="nav-item"><p>Login</p></div>
+                </a>
+                            </div>
+        </div>
+        
+        <div class="headingbar">
+        	<a href="message.php%3Fto=1.html" class="heading-content">
+            	<div class="square square-large square-t"></div>
+        		<h1>Thuum.org</h1>
+                <p>A community for the dragon language of <em>The Elder Scrolls V: Skyrim</em></p>
+            </a>
+        </div>
+        
+        <div class="mobile-header">
+        	<h1>Thuum.org</h1>
+            <p>A community for the dragon language of <em>The Elder Scrolls V: Skyrim</em></p>
+        </div>
+  <div class="content">
+<ul class="topnav">
+    <li><a href="index.php.html">Home</a></li>
+    <li>
+        <a href="dictionary.php%3Fletter=A.html">Language</a>
+        <ul class="subnav">
+            <li><a href="dictionary.php%3Fletter=A.html">Dictionary
+            <img src="assets/images/subscribed.png" style="position:relative; left:52px; top: 3px; border:0px;"/>
+            </a>
+                <ul class="subsubnav">
+                    <li><a href="dictionary.php%3Fletter=A.html">Dragon-English</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=english.html">English-Dragon</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;lang=deutsch.html">Drachen-Deutsch</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=deutsch.html">Deutsch-Drachen</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;lang=francais.html">Dragon-Français</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=francais.html">Français-Dragon</a></li>
+                </ul>
+            </li>
+            <li><a href="dictionary-legacy.php%3Fletter=A.html">Legacy Dictionary
+            <img src="assets/images/subscribed.png" style="position:relative; left:5px; top: 3px; border:0px;"/>
+            </a>
+                <ul class="subsubnav">
+                    <li><a href="dictionary-legacy.php%3Fletter=A.html">Dragon-English</a></li>
+                    <li><a href="dictionary-legacy.php%3Fletter=A&amp;mode=english.html">English-Dragon</a></li>
+                    <li><a href="translate-legacy.php.html">Legacy Translator</a></li>
+                    <li><a href="search-legacy.php.html">Legacy Search</a></li>
+                </ul>
+            </li>
+            <li><a href="lesson1.php.html">Alphabet</a></li>
+            <li><a href="translate.php.html">Translator</a></li>
+            <li><a href="lesson1.php.html#3">Transcriber</a></li>
+            <li><a href="search.php.html">Search</a></li>
+        </ul>
+    </li>
+    <li>
+        <a href="lessons.php.html">Learn</a>
+        <ul class="subnav">
+            <li><a href="lessons.php.html">Lessons</a></li>
+            <li><a href="library.php.html">Library</a></li>
+            <li><a href="viewthread.php%3Fpage=5&amp;thread=131.html#">Games
+            <img src="assets/images/subscribed.png" style="position:relative; left:40px; top: 3px; border:0px;"/></a>
+            	<ul class="subsubnav">
+                	<li><a href="sikaav/index.html">Sikaav</a></li>
+                	<li><a href="forelnaar/index.html">Forelnaar</a></li>
+                    <li><a href="labyrinth.php.html">The Labyrinth</a></li>
+                </ul>
+            </li>
+            <li><a href="https://www.memrise.com/course/183924/dovahzul-canon/">Memrise Course</a></li>
+    	</ul>
+    </li>
+    <li>
+        <a href="forums.php.html">Community</a>
+        <ul class="subnav">
+            <li><a href="forums.php.html">Forums
+				<img src="assets/images/subscribed.png" style="position:relative; left:50px; top: 3px; border:0px;"/></a>
+                    <ul class="subsubnav">
+                        <li><a href="viewforum.php%3Fforum=2.html">Rules, FAQ & Help</a></li>
+                        <li><a href="viewforum.php%3Fforum=3.html">Site Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=4.html">Dragon Language Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=5.html">The Elder Scrolls General Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=10.html">International Translation Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=14.html">Roleplay Forum</a></li>
+                        <li><a href="viewforum.php%3Fforum=6.html">The Hearth</a></li>
+                    </ul>
+                </li>
+            <li><a href="questions.php.html">Question Board</a></li>
+                            <li><a href="viewthread.php%3Fthread=390.html">Pel Pals</a></li>
+            <li><a href="memberslist.php.html">Members List</a></li>
+        </ul>
+    </li>
+    <li>
+    	<a href="about.php.html">About</a>
+        <ul class="subnav">
+            <li><a href="about.php.html">About Thuum.org</a></li>
+            <li><a href="faq.php.html">FAQ</a></li>
+        </ul>
+    </li>
+    <li>
+    	<a href="sitemap.php.html">Site Map</a>
+    </li>
+       
+              
+    	<li><a href="login.php%3Ferror=0.html">Login</a></li>  
+            </ul>
+    <div id="maincolumn">
+<script type="text/javascript">
+
+$(document).ready(function(){	
+	$("ul.topnav li ").mouseover(function() { //When trigger is clicked...
+		
+		//Following events are applied to the subnav itself (moving subnav up and down)
+		$(this).find("ul.subnav").show(); //Drop down the subnav on click
+
+		$(this).hover(function() {
+		}, function(){	
+			$(this).parent().find("ul.subnav").hide(); //When the mouse hovers out of the subnav, move it back up
+		});
+
+		//Following events are applied to the trigger (Hover events for the trigger)
+		}).hover(function() { 
+			$(this).addClass("subhover"); //On hover over, add class "subhover"
+		}, function(){	//On Hover Out
+			$(this).removeClass("subhover"); //On hover out, remove class "subhover"
+	});
+	
+	$(".subnav li ").mouseover(function() { //When trigger is clicked...
+		
+		//Following events are applied to the subnav itself (moving subnav up and down)
+		$(this).find("ul.subsubnav").show(); //Drop down the subnav on click
+
+		$(this).hover(function() {
+		}, function(){	
+			$(this).parent().find("ul.subsubnav").hide(); //When the mouse hovers out of the subnav, move it back up
+		});
+
+		//Following events are applied to the trigger (Hover events for the trigger)
+		}).hover(function() { 
+			$(this).addClass("subhover"); //On hover over, add class "subhover"
+		}, function(){	//On Hover Out
+			$(this).removeClass("subhover"); //On hover out, remove class "subhover"
+	});
+	
+	$("#nav-dropdown").click(function(){
+		if($("#nav-main").css("display") == "none"){
+			$("#nav-main").slideDown(250);
+		} else{
+			$("#nav-main").slideUp(250);
+		}
+	});
+	
+	$(".nav-item").click(function(){
+		$list = $(this).next();
+		if($list.attr("class") == "nav-list"){
+			if($list.css("display") == "none"){
+				$(this).removeClass("up");
+				$(this).addClass("down");
+				$list.slideDown(250);
+			} else{
+				$(this).removeClass("down");
+				$(this).addClass("up");
+				$list.slideUp(250);
+			}
+		}
+	});
+	
+	$(".notification-link").click(function(e){
+		e.preventDefault();
+		
+		$('<div id="modal"></div>').appendTo('body')
+			.html('<div id="content"><div id="msg-form"><p>Getting notifications...</p></div></div>')
+			.dialog({
+				modal: true, title: '', zIndex: 10000, autoOpen: true,
+				width: '480', resizable: false,
+				close: function (event, ui) {
+					$(this).remove();
+				}
+			});
+		
+		$.ajax({
+		   type: "POST",
+		   url: "ajax/get-notifications.php",
+		   success: function(data)
+		   {
+				$("#modal").dialog("close");
+				$('<div id="modal"></div>').appendTo('body')
+					.html('<div id="content"><div id="msg-form">'+data+'</div></div>')
+					.dialog({
+						modal: true, title: '', zIndex: 10000, autoOpen: true,
+						width: '480', resizable: false,
+						close: function (event, ui) {
+							$(this).remove();
+						}
+					});
+					
+				var notes = $(".ui-front #msg-form .notification").length;
+				
+				$(".total-notifications").each(function(){
+					var count = parseInt($(this).html());
+					count -= notes;
+					$(this).html(count);
+				});
+				
+				document.activeElement.blur();
+		   },
+		   error: function(){
+			   $(".ui-front #msg-form").html("An error occured while getting notifications. Please refresh and try again.");
+		   }
+		});
+		
+	});
+
+});
+</script>
+
+	<h1>Make-A-Shout!</h1>
+
+<div class="forumtable">
+    	<div class="forumitem">
+            <a href="forums.php.html">Forums</a> >
+            <a href="viewforum.php%3Fforum=4.html">Dragon Language Discussion</a> ><a href="viewthread.php%3Fthread=131.html" > Make-A-Shout!</a>        </div>
+</div>
+<div class="forumtable">
+    <div class="forumitem">
+    	<div style="text-align:right">
+        <a href="viewthread.php%3Fpage=1&amp;thread=131.html" ><< </a>&nbsp;<a href="viewthread.php%3Fpage=4&amp;thread=131.html" >< </a>&nbsp;<a href="viewthread.php%3Fpage=1&amp;thread=131.html" >1</a>&nbsp;&nbsp;<a href="viewthread.php%3Fpage=2&amp;thread=131.html" >2</a>&nbsp;&nbsp;<a href="viewthread.php%3Fpage=3&amp;thread=131.html" >3</a>&nbsp;&nbsp;<a href="viewthread.php%3Fpage=4&amp;thread=131.html" >4</a>&nbsp;&nbsp;<span style="font-weight:bold; padding:5px; color:#111; background:#ccc;">5</span>&nbsp;&nbsp;<a href="viewthread.php%3Fpage=6&amp;thread=131.html" >6</a>&nbsp;&nbsp;<a href="viewthread.php%3Fpage=7&amp;thread=131.html" >7</a>&nbsp;&nbsp;<a href="viewthread.php%3Fpage=8&amp;thread=131.html" >8</a>&nbsp;<a href="viewthread.php%3Fpage=6&amp;thread=131.html" >> </a><a href="viewthread.php%3Fpage=8&amp;thread=131.html" >>> </a>&nbsp;        </div>
+    </div>
+</div>
+		<a name="16724"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="https://41.media.tumblr.com/tumblr_m7xyihaOum1rbu6xmo3_100.png" width="100" height="100" /><br />
+                        <span id="postname16724" style="display: none"><a href="viewuser.php%3Fauthor=3850.html">Grolahmul</a></span>
+                        <span id="postbody16724" style="display:none"><p>@paarthurnax</p><p>Sorry, I&#39;m just confused on how dead this thread became.</p></span>
+                        <a href="viewuser.php%3Fauthor=3850.html">Grolahmul</a>
+							<br/><span style="font-size:12px;">May 30, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>@paarthurnax</p><p>Sorry, I&#39;m just confused on how dead this thread became.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=3850.html">
+                            <img class="thread-preview-img" src="https://41.media.tumblr.com/tumblr_m7xyihaOum1rbu6xmo3_100.png" />
+                            <div>by Grolahmul</div>
+                        </a>
+                        <div>May 30, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>@paarthurnax</p><p>Sorry, I&#39;m just confused on how dead this thread became.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="17073"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="assets/images/default_avatar.jpg" width="100" height="100"  /><br />
+                        <span id="postname17073" style="display: none"><a href="viewuser.php%3Fauthor=2188.html">Ace Warbringer</a></span>
+                        <span id="postbody17073" style="display:none"><p>Here&#39;s a shout for Paarthurnax&#39;s request.</p><p>Unyielding Shield</p><p>Wadren Vuth Spaan.</p><p>Block Halt Shield.</p><p>Wadren is not proper Rotmulaag, but I can&#39;t think of a good replacement right now.</p><p>&nbsp;</p><p>Edit 6/15/15</p><p>Dien Vuth Spaan</p><p>Guard Halt Shield</p><p>Dien sugested by Loniizrath</p></span>
+                        <a href="viewuser.php%3Fauthor=2188.html">Ace Warbringer</a>
+							<br/><span style="font-size:12px;">June 11, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Here&#39;s a shout for Paarthurnax&#39;s request.</p><p>Unyielding Shield</p><p>Wadren Vuth Spaan.</p><p>Block Halt Shield.</p><p>Wadren is not proper Rotmulaag, but I can&#39;t think of a good replacement right now.</p><p>&nbsp;</p><p>Edit 6/15/15</p><p>Dien Vuth Spaan</p><p>Guard Halt Shield</p><p>Dien sugested by Loniizrath</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=2188.html">
+                            <img class="thread-preview-img" src="assets/images/default_avatar.jpg" />
+                            <div>by Ace Warbringer</div>
+                        </a>
+                        <div>June 11, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Here&#39;s a shout for Paarthurnax&#39;s request.</p><p>Unyielding Shield</p><p>Wadren Vuth Spaan.</p><p>Block Halt Shield.</p><p>Wadren is not proper Rotmulaag, but I can&#39;t think of a good replacement right now.</p><p>&nbsp;</p><p>Edit 6/15/15</p><p>Dien Vuth Spaan</p><p>Guard Halt Shield</p><p>Dien sugested by Loniizrath</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="17085"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/5qXHJcO.jpg" width="100" height="100"  /><br />
+                        <span id="postname17085" style="display: none"><a href="viewuser.php%3Fauthor=727.html">Loniizrath</a></span>
+                        <span id="postbody17085" style="display:none"><p>@Ace Warbringer, use &quot;Dein,&quot; meaning guard</p></span>
+                        <a href="viewuser.php%3Fauthor=727.html">Loniizrath</a>
+							<br/><span style="font-size:12px;">June 12, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>@Ace Warbringer, use &quot;Dein,&quot; meaning guard</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=727.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/5qXHJcO.jpg" />
+                            <div>by Loniizrath</div>
+                        </a>
+                        <div>June 12, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>@Ace Warbringer, use &quot;Dein,&quot; meaning guard</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="17095"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="assets/images/default_avatar.jpg" width="100" height="100"  /><br />
+                        <span id="postname17095" style="display: none"><a href="viewuser.php%3Fauthor=2188.html">Ace Warbringer</a></span>
+                        <span id="postbody17095" style="display:none"><p>@Loniizrath&nbsp;that would work! Thank you!</p></span>
+                        <a href="viewuser.php%3Fauthor=2188.html">Ace Warbringer</a>
+							<br/><span style="font-size:12px;">June 12, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>@Loniizrath&nbsp;that would work! Thank you!</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=2188.html">
+                            <img class="thread-preview-img" src="assets/images/default_avatar.jpg" />
+                            <div>by Ace Warbringer</div>
+                        </a>
+                        <div>June 12, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>@Loniizrath&nbsp;that would work! Thank you!</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="17199"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="assets/images/default_avatar.jpg" width="100" height="100"  /><br />
+                        <span id="postname17199" style="display: none"><a href="viewuser.php%3Fauthor=2188.html">Ace Warbringer</a></span>
+                        <span id="postbody17199" style="display:none"><p>rip destroy break</p><p>Vaaz Al Kren</p><p>Pure Destruction</p><p>&quot;ko ruv sahvot, Lok rund <em><strong>vaaz </strong></em>ko tiid, Gro wah <em><strong>al </strong></em>pah, <em><strong>kren </strong></em>himdah nimaar&quot;</p></span>
+                        <a href="viewuser.php%3Fauthor=2188.html">Ace Warbringer</a>
+							<br/><span style="font-size:12px;">June 19, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>rip destroy break</p><p>Vaaz Al Kren</p><p>Pure Destruction</p><p>&quot;ko ruv sahvot, Lok rund <em><strong>vaaz </strong></em>ko tiid, Gro wah <em><strong>al </strong></em>pah, <em><strong>kren </strong></em>himdah nimaar&quot;</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=2188.html">
+                            <img class="thread-preview-img" src="assets/images/default_avatar.jpg" />
+                            <div>by Ace Warbringer</div>
+                        </a>
+                        <div>June 19, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>rip destroy break</p><p>Vaaz Al Kren</p><p>Pure Destruction</p><p>&quot;ko ruv sahvot, Lok rund <em><strong>vaaz </strong></em>ko tiid, Gro wah <em><strong>al </strong></em>pah, <em><strong>kren </strong></em>himdah nimaar&quot;</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="20015"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://www.animateit.net/data/media/august2009/spin_spiral.gif" width="100" height="100"  /><br />
+                        <span id="postname20015" style="display: none"><a href="viewuser.php%3Fauthor=3808.html">Sharsosah</a></span>
+                        <span id="postbody20015" style="display:none"><p><div style="font-family:dragonscript;" title="korv hon slon">KORV HON SLON</div></p><p><span style="font-size: 100%; line-height: 1.4;">KOR</span><span style="font-size: 100%; line-height: 1.4;">V HON S</span><span style="font-size: 100%; line-height: 1.4;">LON</span></p><p>see hear smell</p><p>The shout gives you the ability to have the senses of a dragon, great for hunters! (It uses short forms of words) I&#39;m talking about an actual shout, not in the game, I&#39;m saying if we had thu&#39;um in real life, I&#39;d use this one.</p></span>
+                        <a href="viewuser.php%3Fauthor=3808.html">Sharsosah</a>
+							<br/><span style="font-size:12px;">August 1, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p><div style="font-family:dragonscript;" title="korv hon slon">KORV HON SLON</div></p><p><span style="font-size: 100%; line-height: 1.4;">KOR</span><span style="font-size: 100%; line-height: 1.4;">V HON S</span><span style="font-size: 100%; line-height: 1.4;">LON</span></p><p>see hear smell</p><p>The shout gives you the ability to have the senses of a dragon, great for hunters! (It uses short forms of words) I&#39;m talking about an actual shout, not in the game, I&#39;m saying if we had thu&#39;um in real life, I&#39;d use this one.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=3808.html">
+                            <img class="thread-preview-img" src="http://www.animateit.net/data/media/august2009/spin_spiral.gif" />
+                            <div>by Sharsosah</div>
+                        </a>
+                        <div>August 1, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p><div style="font-family:dragonscript;" title="korv hon slon">KORV HON SLON</div></p><p><span style="font-size: 100%; line-height: 1.4;">KOR</span><span style="font-size: 100%; line-height: 1.4;">V HON S</span><span style="font-size: 100%; line-height: 1.4;">LON</span></p><p>see hear smell</p><p>The shout gives you the ability to have the senses of a dragon, great for hunters! (It uses short forms of words) I&#39;m talking about an actual shout, not in the game, I&#39;m saying if we had thu&#39;um in real life, I&#39;d use this one.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="20049"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="https://41.media.tumblr.com/tumblr_m7xyihaOum1rbu6xmo3_100.png" width="100" height="100" /><br />
+                        <span id="postname20049" style="display: none"><a href="viewuser.php%3Fauthor=3850.html">Grolahmul</a></span>
+                        <span id="postbody20049" style="display:none"><p>@Sharsosah</p><p>how would smell work?</p><p>also, koraav and sahlon aren&#39;t proper thu&#39;um words. they need to be one syllable in dragon.</p><p>fus ro dah (Proper shout)</p><p>(Your shout) ko-raav hon sah-lon</p><p>Sorry, but it&#39;s true :P</p></span>
+                        <a href="viewuser.php%3Fauthor=3850.html">Grolahmul</a>
+							<br/><span style="font-size:12px;">August 2, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>@Sharsosah</p><p>how would smell work?</p><p>also, koraav and sahlon aren&#39;t proper thu&#39;um words. they need to be one syllable in dragon.</p><p>fus ro dah (Proper shout)</p><p>(Your shout) ko-raav hon sah-lon</p><p>Sorry, but it&#39;s true :P</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=3850.html">
+                            <img class="thread-preview-img" src="https://41.media.tumblr.com/tumblr_m7xyihaOum1rbu6xmo3_100.png" />
+                            <div>by Grolahmul</div>
+                        </a>
+                        <div>August 2, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>@Sharsosah</p><p>how would smell work?</p><p>also, koraav and sahlon aren&#39;t proper thu&#39;um words. they need to be one syllable in dragon.</p><p>fus ro dah (Proper shout)</p><p>(Your shout) ko-raav hon sah-lon</p><p>Sorry, but it&#39;s true :P</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="20173"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://www.animateit.net/data/media/august2009/spin_spiral.gif" width="100" height="100"  /><br />
+                        <span id="postname20173" style="display: none"><a href="viewuser.php%3Fauthor=3808.html">Sharsosah</a></span>
+                        <span id="postbody20173" style="display:none"><blockquote><a href="viewuser.php%3Fauthor=3850.html">GoldGonian</a><p>@Sharsosah</p><p>how would smell work?</p><p>also, koraav and sahlon aren&#39;t proper thu&#39;um words. they need to be one syllable in dragon.</p><p>fus ro dah (Proper shout)</p><p>(Your shout) ko-raav hon sah-lon</p><p>Sorry, but it&#39;s true :P</p></blockquote><p>Your smell ability is encreased.</p><p>They are one sylable, see the apostrophe&#39;s? Kor&#39;v hon s&#39;lon</p><p>Now you are gonna say: &quot;But Sharsosah, It says that your post was edited!&quot; Yeah, I know, I was trying to fix the fact that the roman letters of dovahzul had numbers in them.</p></span>
+                        <a href="viewuser.php%3Fauthor=3808.html">Sharsosah</a>
+							<br/><span style="font-size:12px;">August 2, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <blockquote><a href="viewuser.php%3Fauthor=3850.html">GoldGonian</a><p>@Sharsosah</p><p>how would smell work?</p><p>also, koraav and sahlon aren&#39;t proper thu&#39;um words. they need to be one syllable in dragon.</p><p>fus ro dah (Proper shout)</p><p>(Your shout) ko-raav hon sah-lon</p><p>Sorry, but it&#39;s true :P</p></blockquote><p>Your smell ability is encreased.</p><p>They are one sylable, see the apostrophe&#39;s? Kor&#39;v hon s&#39;lon</p><p>Now you are gonna say: &quot;But Sharsosah, It says that your post was edited!&quot; Yeah, I know, I was trying to fix the fact that the roman letters of dovahzul had numbers in them.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=3808.html">
+                            <img class="thread-preview-img" src="http://www.animateit.net/data/media/august2009/spin_spiral.gif" />
+                            <div>by Sharsosah</div>
+                        </a>
+                        <div>August 2, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <blockquote><a href="viewuser.php%3Fauthor=3850.html">GoldGonian</a><p>@Sharsosah</p><p>how would smell work?</p><p>also, koraav and sahlon aren&#39;t proper thu&#39;um words. they need to be one syllable in dragon.</p><p>fus ro dah (Proper shout)</p><p>(Your shout) ko-raav hon sah-lon</p><p>Sorry, but it&#39;s true :P</p></blockquote><p>Your smell ability is encreased.</p><p>They are one sylable, see the apostrophe&#39;s? Kor&#39;v hon s&#39;lon</p><p>Now you are gonna say: &quot;But Sharsosah, It says that your post was edited!&quot; Yeah, I know, I was trying to fix the fact that the roman letters of dovahzul had numbers in them.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="20250"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/5qXHJcO.jpg" width="100" height="100"  /><br />
+                        <span id="postname20250" style="display: none"><a href="viewuser.php%3Fauthor=727.html">Loniizrath</a></span>
+                        <span id="postbody20250" style="display:none"><blockquote><a href="viewuser.php%3Fauthor=3808.html">Sharsosah</a><p>Your smell ability is encreased.</p><p>They are one sylable, see the apostrophe&#39;s? Kor&#39;v hon s&#39;lon</p><p>Now you are gonna say: &quot;But Sharsosah, It says that your post was edited!&quot; Yeah, I know, I was trying to fix the fact that the roman letters of dovahzul had numbers in them.</p></blockquote><p>I don&#39;t think Dovahzul works like that. The only time an apostrophe is used is in u&#39;u, where it represents a glottal stop, so kor&#39;v and s&#39;lon would still be two syllables (assuming the human mouth can even move like that).</p></span>
+                        <a href="viewuser.php%3Fauthor=727.html">Loniizrath</a>
+							<br/><span style="font-size:12px;">August 3, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <blockquote><a href="viewuser.php%3Fauthor=3808.html">Sharsosah</a><p>Your smell ability is encreased.</p><p>They are one sylable, see the apostrophe&#39;s? Kor&#39;v hon s&#39;lon</p><p>Now you are gonna say: &quot;But Sharsosah, It says that your post was edited!&quot; Yeah, I know, I was trying to fix the fact that the roman letters of dovahzul had numbers in them.</p></blockquote><p>I don&#39;t think Dovahzul works like that. The only time an apostrophe is used is in u&#39;u, where it represents a glottal stop, so kor&#39;v and s&#39;lon would still be two syllables (assuming the human mouth can even move like that).</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=727.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/5qXHJcO.jpg" />
+                            <div>by Loniizrath</div>
+                        </a>
+                        <div>August 3, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <blockquote><a href="viewuser.php%3Fauthor=3808.html">Sharsosah</a><p>Your smell ability is encreased.</p><p>They are one sylable, see the apostrophe&#39;s? Kor&#39;v hon s&#39;lon</p><p>Now you are gonna say: &quot;But Sharsosah, It says that your post was edited!&quot; Yeah, I know, I was trying to fix the fact that the roman letters of dovahzul had numbers in them.</p></blockquote><p>I don&#39;t think Dovahzul works like that. The only time an apostrophe is used is in u&#39;u, where it represents a glottal stop, so kor&#39;v and s&#39;lon would still be two syllables (assuming the human mouth can even move like that).</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="20537"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="https://41.media.tumblr.com/tumblr_m7xyihaOum1rbu6xmo3_100.png" width="100" height="100" /><br />
+                        <span id="postname20537" style="display: none"><a href="viewuser.php%3Fauthor=3850.html">Grolahmul</a></span>
+                        <span id="postbody20537" style="display:none"><p>Besides, how does smell even work in Skyrim? There&#39;s no smell option/power/etc.</p></span>
+                        <a href="viewuser.php%3Fauthor=3850.html">Grolahmul</a>
+							<br/><span style="font-size:12px;">August 5, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Besides, how does smell even work in Skyrim? There&#39;s no smell option/power/etc.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=3850.html">
+                            <img class="thread-preview-img" src="https://41.media.tumblr.com/tumblr_m7xyihaOum1rbu6xmo3_100.png" />
+                            <div>by Grolahmul</div>
+                        </a>
+                        <div>August 5, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Besides, how does smell even work in Skyrim? There&#39;s no smell option/power/etc.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="21598"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="assets/images/avatars/avatar-8.jpg" width="100" height="100"  /><br />
+                        <span id="postname21598" style="display: none"><a href="viewuser.php%3Fauthor=891.html">Tanzyolviing</a></span>
+                        <span id="postbody21598" style="display:none"><blockquote><a href="viewuser.php%3Fauthor=1313.html">Koorahlok</a><br />I would want one that turns you into a dov like<div style="font-family:dragonscript;" title="vuld frul dov">VULD FRUL DOV</div></blockquote><p>Lol, I created one that had the opposite effect. I&#39;m planning out a fanfiction that is set 200 years after Alduin&#39;s defeat.</p><p>He returns again, and there is a new dragonborn. This dragonborn is friends with a dragon, and unfortunately due to my anime influence, I want the dragon to be able to go into human form, so they can go on proper adventures together. So I created a shout, that the dragonborn makes to turn his dragon friend into a human.</p><p>But it has to preceded by the dragonrend, which in my headcanon makes the dragon&#39;s soul temporarily mortal.</p><p>After, you use this shout to turn the dragon into one.</p><p>&#39;Incarnate-Mortal-Nord&#39;</p><p>The first word being to mean the dragon takes the body. He/She is incarnated.</p><p>The second word for obvious reasons of being incarnated into a mortal.</p><p>The last word being interchangeable which would change the dragon into the mortal specified in the last word, but only if it is one syllable.</p><p>So it is all to basically say the dragon is being incarnated into the specific type of mortal.</p><p>So the actual shout is, &quot;Mel-Joor-Bron&quot;</p><p>The counter shout would be, &quot;Daal-Dov-Mul&quot;</p><p>Return-Dragon-Strength</p></span>
+                        <a href="viewuser.php%3Fauthor=891.html">Tanzyolviing</a>
+							<br/><span style="font-size:12px;">August 9, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <blockquote><a href="viewuser.php%3Fauthor=1313.html">Koorahlok</a><br />I would want one that turns you into a dov like<div style="font-family:dragonscript;" title="vuld frul dov">VULD FRUL DOV</div></blockquote><p>Lol, I created one that had the opposite effect. I&#39;m planning out a fanfiction that is set 200 years after Alduin&#39;s defeat.</p><p>He returns again, and there is a new dragonborn. This dragonborn is friends with a dragon, and unfortunately due to my anime influence, I want the dragon to be able to go into human form, so they can go on proper adventures together. So I created a shout, that the dragonborn makes to turn his dragon friend into a human.</p><p>But it has to preceded by the dragonrend, which in my headcanon makes the dragon&#39;s soul temporarily mortal.</p><p>After, you use this shout to turn the dragon into one.</p><p>&#39;Incarnate-Mortal-Nord&#39;</p><p>The first word being to mean the dragon takes the body. He/She is incarnated.</p><p>The second word for obvious reasons of being incarnated into a mortal.</p><p>The last word being interchangeable which would change the dragon into the mortal specified in the last word, but only if it is one syllable.</p><p>So it is all to basically say the dragon is being incarnated into the specific type of mortal.</p><p>So the actual shout is, &quot;Mel-Joor-Bron&quot;</p><p>The counter shout would be, &quot;Daal-Dov-Mul&quot;</p><p>Return-Dragon-Strength</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=891.html">
+                            <img class="thread-preview-img" src="assets/images/avatars/avatar-8.jpg" />
+                            <div>by Tanzyolviing</div>
+                        </a>
+                        <div>August 9, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <blockquote><a href="viewuser.php%3Fauthor=1313.html">Koorahlok</a><br />I would want one that turns you into a dov like<div style="font-family:dragonscript;" title="vuld frul dov">VULD FRUL DOV</div></blockquote><p>Lol, I created one that had the opposite effect. I&#39;m planning out a fanfiction that is set 200 years after Alduin&#39;s defeat.</p><p>He returns again, and there is a new dragonborn. This dragonborn is friends with a dragon, and unfortunately due to my anime influence, I want the dragon to be able to go into human form, so they can go on proper adventures together. So I created a shout, that the dragonborn makes to turn his dragon friend into a human.</p><p>But it has to preceded by the dragonrend, which in my headcanon makes the dragon&#39;s soul temporarily mortal.</p><p>After, you use this shout to turn the dragon into one.</p><p>&#39;Incarnate-Mortal-Nord&#39;</p><p>The first word being to mean the dragon takes the body. He/She is incarnated.</p><p>The second word for obvious reasons of being incarnated into a mortal.</p><p>The last word being interchangeable which would change the dragon into the mortal specified in the last word, but only if it is one syllable.</p><p>So it is all to basically say the dragon is being incarnated into the specific type of mortal.</p><p>So the actual shout is, &quot;Mel-Joor-Bron&quot;</p><p>The counter shout would be, &quot;Daal-Dov-Mul&quot;</p><p>Return-Dragon-Strength</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="22954"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://www.animateit.net/data/media/august2009/spin_spiral.gif" width="100" height="100"  /><br />
+                        <span id="postname22954" style="display: none"><a href="viewuser.php%3Fauthor=3808.html">Sharsosah</a></span>
+                        <span id="postbody22954" style="display:none"><blockquote><a href="viewuser.php%3Fauthor=3808.html">Sharsosah</a></blockquote><blockquote><div style="font-family:dragonscript;" title="korv hon slon">KORV HON SLON</div><p><span style="font-size: 100%; line-height: 1.4;">KOR</span><span style="font-size: 100%; line-height: 1.4;">V HON S</span><span style="font-size: 100%; line-height: 1.4;">LON</span></p><p>see hear smell</p><p>The shout gives you the ability to have the senses of a dragon, great for hunters! (It uses short forms of words) I&#39;m talking about an actual shout, not in the game, I&#39;m saying if we had thu&#39;um in real life, I&#39;d use this one.</p></blockquote><p>So it makes sense.</p></span>
+                        <a href="viewuser.php%3Fauthor=3808.html">Sharsosah</a>
+							<br/><span style="font-size:12px;">August 18, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <blockquote><a href="viewuser.php%3Fauthor=3808.html">Sharsosah</a></blockquote><blockquote><div style="font-family:dragonscript;" title="korv hon slon">KORV HON SLON</div><p><span style="font-size: 100%; line-height: 1.4;">KOR</span><span style="font-size: 100%; line-height: 1.4;">V HON S</span><span style="font-size: 100%; line-height: 1.4;">LON</span></p><p>see hear smell</p><p>The shout gives you the ability to have the senses of a dragon, great for hunters! (It uses short forms of words) I&#39;m talking about an actual shout, not in the game, I&#39;m saying if we had thu&#39;um in real life, I&#39;d use this one.</p></blockquote><p>So it makes sense.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=3808.html">
+                            <img class="thread-preview-img" src="http://www.animateit.net/data/media/august2009/spin_spiral.gif" />
+                            <div>by Sharsosah</div>
+                        </a>
+                        <div>August 18, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <blockquote><a href="viewuser.php%3Fauthor=3808.html">Sharsosah</a></blockquote><blockquote><div style="font-family:dragonscript;" title="korv hon slon">KORV HON SLON</div><p><span style="font-size: 100%; line-height: 1.4;">KOR</span><span style="font-size: 100%; line-height: 1.4;">V HON S</span><span style="font-size: 100%; line-height: 1.4;">LON</span></p><p>see hear smell</p><p>The shout gives you the ability to have the senses of a dragon, great for hunters! (It uses short forms of words) I&#39;m talking about an actual shout, not in the game, I&#39;m saying if we had thu&#39;um in real life, I&#39;d use this one.</p></blockquote><p>So it makes sense.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="24427"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i492.photobucket.com/albums/rr283/FLCL/0003.gif" width="100" height="100"  /><br />
+                        <span id="postname24427" style="display: none"><a href="viewuser.php%3Fauthor=4664.html">Veyd Sahvoz</a></span>
+                        <span id="postbody24427" style="display:none"><p>Hmm since i am a void dragon i have a few void shouts like for example</p><p>Blackfire</p><p>YOL SIL NIL</p><p>Fire Soul Void</p><p>Instead of a normal breath shout this shout allows you to breathe blackfire which is deadly and nothing could repel it because it&#39;s a void based shout pretty cool huh.</p></span>
+                        <a href="viewuser.php%3Fauthor=4664.html">Veyd Sahvoz</a>
+							<br/><span style="font-size:12px;">August 27, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Hmm since i am a void dragon i have a few void shouts like for example</p><p>Blackfire</p><p>YOL SIL NIL</p><p>Fire Soul Void</p><p>Instead of a normal breath shout this shout allows you to breathe blackfire which is deadly and nothing could repel it because it&#39;s a void based shout pretty cool huh.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=4664.html">
+                            <img class="thread-preview-img" src="http://i492.photobucket.com/albums/rr283/FLCL/0003.gif" />
+                            <div>by Veyd Sahvoz</div>
+                        </a>
+                        <div>August 27, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Hmm since i am a void dragon i have a few void shouts like for example</p><p>Blackfire</p><p>YOL SIL NIL</p><p>Fire Soul Void</p><p>Instead of a normal breath shout this shout allows you to breathe blackfire which is deadly and nothing could repel it because it&#39;s a void based shout pretty cool huh.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="24490"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i492.photobucket.com/albums/rr283/FLCL/0003.gif" width="100" height="100"  /><br />
+                        <span id="postname24490" style="display: none"><a href="viewuser.php%3Fauthor=4664.html">Veyd Sahvoz</a></span>
+                        <span id="postbody24490" style="display:none"><p>and not to mention....</p><p>Soul Fire</p><p>YOL SIL KRII</p><p>Fire Soul Kill</p><p>this shout does specific damage to a beings soul so it is irreversible the effects it can cause.</p></span>
+                        <a href="viewuser.php%3Fauthor=4664.html">Veyd Sahvoz</a>
+							<br/><span style="font-size:12px;">August 28, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>and not to mention....</p><p>Soul Fire</p><p>YOL SIL KRII</p><p>Fire Soul Kill</p><p>this shout does specific damage to a beings soul so it is irreversible the effects it can cause.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=4664.html">
+                            <img class="thread-preview-img" src="http://i492.photobucket.com/albums/rr283/FLCL/0003.gif" />
+                            <div>by Veyd Sahvoz</div>
+                        </a>
+                        <div>August 28, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>and not to mention....</p><p>Soul Fire</p><p>YOL SIL KRII</p><p>Fire Soul Kill</p><p>this shout does specific damage to a beings soul so it is irreversible the effects it can cause.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="24539"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="https://41.media.tumblr.com/tumblr_m7xyihaOum1rbu6xmo3_100.png" width="100" height="100" /><br />
+                        <span id="postname24539" style="display: none"><a href="viewuser.php%3Fauthor=3850.html">Grolahmul</a></span>
+                        <span id="postbody24539" style="display:none"><blockquote><a href="viewuser.php%3Fauthor=4664.html">Veyd Sahvoz</a><p>and not to mention....</p><p>Soul Fire</p><p>YOL DINOK SIL</p><p>Fire Death Soul</p><p>this shout does specific damage to a beings soul so it is irreversible the effects it can cause.</p></blockquote><p>This one doesn&#39;t work. You need 1 syllable per word on shouts.</p></span>
+                        <a href="viewuser.php%3Fauthor=3850.html">Grolahmul</a>
+							<br/><span style="font-size:12px;">August 28, 2015</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <blockquote><a href="viewuser.php%3Fauthor=4664.html">Veyd Sahvoz</a><p>and not to mention....</p><p>Soul Fire</p><p>YOL DINOK SIL</p><p>Fire Death Soul</p><p>this shout does specific damage to a beings soul so it is irreversible the effects it can cause.</p></blockquote><p>This one doesn&#39;t work. You need 1 syllable per word on shouts.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=3850.html">
+                            <img class="thread-preview-img" src="https://41.media.tumblr.com/tumblr_m7xyihaOum1rbu6xmo3_100.png" />
+                            <div>by Grolahmul</div>
+                        </a>
+                        <div>August 28, 2015</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <blockquote><a href="viewuser.php%3Fauthor=4664.html">Veyd Sahvoz</a><p>and not to mention....</p><p>Soul Fire</p><p>YOL DINOK SIL</p><p>Fire Death Soul</p><p>this shout does specific damage to a beings soul so it is irreversible the effects it can cause.</p></blockquote><p>This one doesn&#39;t work. You need 1 syllable per word on shouts.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+	<div class="forumtable">
+    <div class="forumitem">
+    	<div style="text-align:right">
+        <a href="viewthread.php%3Fpage=1&amp;thread=131.html" ><< </a>&nbsp;<a href="viewthread.php%3Fpage=4&amp;thread=131.html" >< </a>&nbsp;<a href="viewthread.php%3Fpage=1&amp;thread=131.html" >1</a>&nbsp;&nbsp;<a href="viewthread.php%3Fpage=2&amp;thread=131.html" >2</a>&nbsp;&nbsp;<a href="viewthread.php%3Fpage=3&amp;thread=131.html" >3</a>&nbsp;&nbsp;<a href="viewthread.php%3Fpage=4&amp;thread=131.html" >4</a>&nbsp;&nbsp;<span style="font-weight:bold; padding:5px; color:#111; background:#ccc;">5</span>&nbsp;&nbsp;<a href="viewthread.php%3Fpage=6&amp;thread=131.html" >6</a>&nbsp;&nbsp;<a href="viewthread.php%3Fpage=7&amp;thread=131.html" >7</a>&nbsp;&nbsp;<a href="viewthread.php%3Fpage=8&amp;thread=131.html" >8</a>&nbsp;<a href="viewthread.php%3Fpage=6&amp;thread=131.html" >> </a><a href="viewthread.php%3Fpage=8&amp;thread=131.html" >>> </a>&nbsp;        </div>
+    </div>
+</div>
+    <p>This thread is more than 6 months old and is no longer open to new posts. If you have a topic you want to discuss, consider starting a new thread. Contact the administrator for assistance if you are the author of this thread.</p><script type="text/javascript">
+function replyToPost(nameelement, postelement){
+	var namehtml = document.getElementById(nameelement).innerHTML;
+	
+	$("#"+postelement + " blockquote").remove();
+	
+	var $post = $(".forumtable #"+postelement).clone();
+	$post.remove("blockquote");
+	
+	var posthtml = $post.html();
+	location.hash = "";
+	location.hash = "reply";
+
+if($(window).width() > 800){
+	document.getElementById('postspan').innerHTML = '<textarea name="body" id="postreply"><blockquote>' + namehtml + '<br />' + posthtml + '</blockquote><br /></textarea>';
+	CKEDITOR.replace( 'body', {
+		  uiColor : '#0B0B0B'});
+	CKEDITOR.on('instanceReady', function(e) {
+		// First time
+		e.editor.document.getBody().setStyle('background-color', '#0b0b0b');
+		e.editor.document.getBody().setStyle('color', '#a3a3a3');
+		e.editor.document.getBody().setStyle('font', '100%/1.4 "Palatino Linotype", "Book Antiqua", Palatino, serif');
+		// in case the user switches to source and back
+		e.editor.on('contentDom', function() {
+			e.editor.document.getBody().setStyle('background-color', '#0b0b0b');
+			e.editor.document.getBody().setStyle('color', '#a3a3a3');
+			e.editor.document.getBody().setStyle('font', '100%/1.4 "Palatino Linotype", "Book Antiqua", Palatino, serif');
+		});
+	});
+	} else{
+		document.getElementById('postreply').innerHTML = '@' + $(namehtml).html() + ' ';
+	}
+}
+
+function makesureDelete() {
+  if (confirm('Are you sure you want to delete this thread?  This will entirely remove the thread and all associated posts from the database.')) {
+    document.getElementById('editthreadform').action = "transact-thread.php?action=Delete%20Thread"
+    document.getElementById('editthreadform').submit();
+  }
+}
+function validatePost(){
+	var valid = true;
+	var error = "";
+	
+	if(CKEDITOR.instances.postreply){
+		if(CKEDITOR.instances.postreply.getData() == ""){
+			error = "Please enter text for your post";
+			valid = false;
+		}
+	} else{
+		if(document.getElementById("postreply").value == ""){
+			error = "Please enter text for your post";
+			valid = false;
+		}
+	}
+
+	if(! valid){
+		document.getElementById('errorText').innerHTML = '<div class="forumtable"><div class="forumitem">' + error + '</div></div>';
+	}
+	
+	if(valid){
+		window.onbeforeunload = null;
+		document.getElementById('newpost').target = "";
+		document.getElementById('newpost').action = "transact-thread.php?action=Post"
+		document.getElementById('newpost').submit();
+	}
+}
+
+function previewPost(){
+	document.getElementById('newpost').action = "previewpost.php"
+	document.getElementById('newpost').target = "_blank";
+	document.getElementById('newpost').submit();
+}
+
+/* Safety net for posts in progress */
+
+var confirmOnPageExit = function (e) 
+{
+	e = e || window.event;
+	
+	var postInProgress = false;
+	
+	if(CKEDITOR.instances.postreply){
+		if(CKEDITOR.instances.postreply.getData() != ""){
+			postInProgress = true;
+		}
+	} else{
+		if(document.getElementById("postreply").value != ""){
+			postInProgress = true;
+		}
+	}
+	
+	if(postInProgress){
+		var message = "If you leave this page, your post in progress will be lost.";
+		if (e) 
+		{
+			e.returnValue = message;
+		}
+		return message;
+	}
+};
+
+window.onbeforeunload = confirmOnPageExit;
+
+$(document).ready(function(){
+	
+	//Dragonscript conversion
+	$(".post-content").each(function(){
+		var content = $(this).html();
+		
+		content = content.replace(/\[/gi, '<span class="dragonspan" style="font-family:dragonscript">');
+		content = content.replace(/\]/gi, '</span>');
+		
+		$(this).html(content);
+		
+		$(this).find(".dragonspan").each(function(){
+			var text = $(this).html();
+			var dragonText = text.replace("", ""); //set by value
+			
+			dragonText = dragonText.replace(/aa/gi, "1");
+			dragonText = dragonText.replace(/ei/gi, "2");
+			dragonText = dragonText.replace(/ii/gi, "3");
+			dragonText = dragonText.replace(/ah/gi, "4");
+			dragonText = dragonText.replace(/uu/gi, "5");
+			dragonText = dragonText.replace(/u'u/gi, "5");
+			dragonText = dragonText.replace(/ur/gi, "6");
+			dragonText = dragonText.replace(/ir/gi, "7");
+			dragonText = dragonText.replace(/oo/gi, "8");
+			dragonText = dragonText.replace(/ey/gi, "9");
+			
+			$(this).html(dragonText);
+			$(this).attr("title", text);			
+		});
+		
+	});
+	
+});
+</script>
+    <br style="clear:both" />
+
+</div>
+</div>
+<div class="footer-new">
+	<div class="footer-tile">
+    	<h3>Language</h3>
+        <ul>
+        	<li><a href="dictionary.php%3Fletter=A.html">Dictionary</a></li>
+            <li><a href="lesson1.php.html">Alphabet</a></li>
+            <li><a href="library.php.html">Library</a></li>
+            <li><a href="lessons.php.html">Learn</a></li>
+        </ul>
+    </div>
+	<div class="footer-tile tile-middle">
+    	<h3>Community</h3>
+        <ul>
+        	<li><a href="forums.php.html">Forums</a></li>
+            <li><a href="questions.php.html">Question Board</a></li>
+            <li><a href="memberslist.php.html">Members List</a></li>
+			<li><a href="privacy-policy.php.html">Privacy Policy</a></li>
+            <li><a href="useraccount.php%3Ferror=0.html">Sign up</a></li>
+        </ul>
+    </div>
+	<div class="footer-tile">
+		<h3>Social</h3>
+		<div class="footer-social"><a href="https://www.facebook.com/Thuumorg"><img src="assets/images/facebook.png" height="32" width="32" /></a>
+        </div>
+		<div class="footer-social"><a href="https://diaryofadragonborn.tumblr.com"><img src="assets/images/tumblr.png" height="32" width="32" /></a>
+        </div>
+		<div class="footer-social"><a href="https://twitter.com/thuumorg"><img src="assets/images/twitter.png" height="32" width="32" /></a>
+        </div>
+    </div>
+    <p>This is an independent site and is not affiliated with Bethesda Softworks, LLC<br/>Background art by <a href="https://www.videogamesartwork.com/games/elder-scrolls-v-skyrim/barrow-entrance" target="_blank">Adam Adamowicz</a></p>
+    </div>
+</div>
+</body>
+
+</html>

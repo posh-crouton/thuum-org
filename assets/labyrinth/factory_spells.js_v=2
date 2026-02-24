@@ -1,0 +1,394 @@
+function generateSpellById(id){
+	var spell = new Spell(id);
+	
+	switch(id){
+		
+		case 0:
+			spell.name = "Flames";
+			spell.value = 8;
+			spell.type = 0;
+			spell.magicka = 15;
+			spell.skill = 6;
+			spell.effect = "DAMAGE";
+			spell.level = 1;
+			spell.description = "A jet of flames spews from NAMR fingertips.";
+		break;
+		
+		case 1:
+			spell.name = "Frostbite";
+			spell.value = 8;
+			spell.type = 1;
+			spell.magicka = 17;
+			spell.skill = 6;
+			spell.effect = "DAMAGE";
+			spell.level = 1;
+			spell.description = "A gale of icy wind flows from NAMR hand.";
+		break;
+		
+		case 2:
+			spell.name = "Sparks";
+			spell.value = 8;
+			spell.type = 2;
+			spell.magicka = 20;
+			spell.skill = 6;
+			spell.effect = "DAMAGE";
+			spell.level = 1;
+			spell.description = "Sparks surge from NAME.";
+		break;
+		
+		case 3:
+			spell.name = "Firebolt";
+			spell.value = 25;
+			spell.type = 0;
+			spell.magicka = 40;
+			spell.skill = 6;
+			spell.effect = "DAMAGE";
+			spell.level = 10;
+			spell.description = "A fireball blazes from the palm of NAMR hand.";
+		break;
+		
+		case 4:
+			spell.name = "Ice Spike";
+			spell.value = 25;
+			spell.type = 1;
+			spell.magicka = 45;
+			spell.skill = 6;
+			spell.effect = "DAMAGE";
+			spell.level = 10;
+			spell.description = "A spear of ice flies forth from NAMR hand.";
+		break;
+		
+		case 5:
+			spell.name = "Lightning Bolt";
+			spell.value = 25;
+			spell.type = 2;
+			spell.magicka = 50;
+			spell.skill = 6;
+			spell.effect = "DAMAGE";
+			spell.level = 10;
+			spell.description = "Lightning crashes from NAME.";
+		break;
+		
+		case 6:
+			spell.name = "Fireball";
+			spell.value = 40;
+			spell.type = 0;
+			spell.magicka = 100;
+			spell.skill = 6;
+			spell.effect = "DAMAGE AOE";
+			spell.level = 20;
+			spell.description = "A fireball shoots from NAMR hand and explodes in flame.";
+		break;
+		
+		case 7:
+			spell.name = "Ice Storm";
+			spell.value = 40;
+			spell.type = 1;
+			spell.magicka = 110;
+			spell.skill = 6;
+			spell.effect = "DAMAGE AOE";
+			spell.level = 20;
+			spell.description = "A cyclone of icy wind tears through the room.";
+		break;
+		
+		case 8:
+			spell.name = "Chain Lightning";
+			spell.value = 40;
+			spell.type = 2;
+			spell.magicka = 120;
+			spell.skill = 6;
+			spell.effect = "DAMAGE AOE";
+			spell.level = 20;
+			spell.description = "A fury of lightning strikes from the tips of NAMR fingers.";
+		break;
+		
+		case 9:
+			spell.name = "Silence";
+			spell.value = "SILENCE";
+			spell.magicka = 60;
+			spell.skill = 7;
+			spell.effect = "STATUS";
+			spell.level = 5;
+			spell.description = "A cold touch chokes NAME.";
+		break;
+		
+		case 10:
+			spell.name = "Healing";
+			spell.value = 20;
+			spell.magicka = 20;
+			spell.skill = 8;
+			spell.effect = "RESTORE";
+			spell.level = 1;
+			spell.description = "A healing light glows from NAME.";
+		break;
+		
+		case 11:
+			spell.name = "Lesser Ward";
+			spell.value = 20;
+			spell.magicka = 40;
+			spell.skill = 8;
+			spell.effect = "WARD";
+			spell.level = 1;
+			spell.description = "A shimmering shield surrounds NAME.";
+		break;
+		
+		case 12:
+			spell.name = "Greater Ward";
+			spell.value = 40;
+			spell.magicka = 100;
+			spell.skill = 8;
+			spell.effect = "WARD";
+			spell.level = 10;
+			spell.description = "A shimmering shield surrounds NAME.";
+		break;
+		
+		case 12:
+			spell.name = "Greater Healing";
+			spell.value = 50;
+			spell.magicka = 60;
+			spell.skill = 8;
+			spell.effect = "RESTORE";
+			spell.level = 10;
+			spell.description = "A healing light glows from NAME.";
+		break;
+		
+		case 13:
+			spell.name = "Grand Healing";
+			spell.value = 100;
+			spell.magicka = 120;
+			spell.skill = 8;
+			spell.effect = "RESTORE";
+			spell.level = 25;
+			spell.description = "A healing light glows from NAME.";
+		break;
+		
+		case 14:
+			spell.name = "Grand Ward";
+			spell.value = 80;
+			spell.magicka = 180;
+			spell.skill = 8;
+			spell.effect = "WARD";
+			spell.level = 20;
+			spell.description = "A shimmering shield surrounds NAME.";
+		break;
+		
+		case 15:
+			spell.name = "Paralysis";
+			spell.value = "PARALYSIS";
+			spell.magicka = 120;
+			spell.skill = 7;
+			spell.effect = "STATUS";
+			spell.level = 10;
+			spell.description = "A sickly glow fills NAME.";
+		break;
+		
+		case 16:
+			spell.name = "Oakflesh";
+			spell.value = 20;
+			spell.magicka = 60;
+			spell.skill = 7;
+			spell.effect = "ARMOR";
+			spell.level = 1;
+			spell.description = "A protective light envelopes NAME.";
+		break;
+		
+		case 17:
+			spell.name = "Stoneflesh";
+			spell.value = 40;
+			spell.magicka = 110;
+			spell.skill = 7;
+			spell.effect = "ARMOR";
+			spell.level = 10;
+			spell.description = "A protective light envelopes NAME.";
+		break;
+		
+		case 18:
+			spell.name = "Ironflesh";
+			spell.value = 80;
+			spell.magicka = 200;
+			spell.skill = 7;
+			spell.effect = "ARMOR";
+			spell.level = 20;
+			spell.description = "A protective light envelopes NAME.";
+		break;
+		
+		case 19:
+			spell.name = "Firebind";
+			spell.value = 0;
+			spell.magicka = 90;
+			spell.skill = 7;
+			spell.effect = "BIND";
+			spell.level = 5;
+			spell.description = "Fire wreathes NAMR weapon.";
+		break;
+		
+		case 20:
+			spell.name = "Frostbind";
+			spell.value = 1;
+			spell.magicka = 100;
+			spell.skill = 7;
+			spell.effect = "BIND";
+			spell.level = 5;
+			spell.description = "Ice encases NAMR weapon.";
+		break;
+		
+		case 21:
+			spell.name = "Shockbind";
+			spell.value = 2;
+			spell.magicka = 110;
+			spell.skill = 7;
+			spell.effect = "BIND";
+			spell.level = 5;
+			spell.description = "Lightning arcs from NAMR weapon.";
+		break;
+		
+		case 22:
+			spell.name = "Drain Vitality";
+			spell.value = 15;
+			spell.magicka = 80;
+			spell.skill = 6;
+			spell.effect = "DRAIN";
+			spell.level = 10;
+			spell.description = "The life essences are sucked from NAME.";
+		break;
+		
+		case 23:
+			spell.name = "Devour Vitality";
+			spell.value = 30;
+			spell.magicka = 140;
+			spell.skill = 6;
+			spell.effect = "DRAIN";
+			spell.level = 20;
+			spell.description = "The life essences are devoured from NAME.";
+		break;
+		
+		case 24:
+			spell.name = "Summon Flame Atronach";
+			spell.value = 4;
+			spell.magicka = 80;
+			spell.skill = 6;
+			spell.effect = "SUMMON";
+			spell.level = 1000;
+			spell.description = "Planar energies begin to swirl.";
+		break;
+		
+		case 25:
+			spell.name = "Summon Frostbite Spider";
+			spell.value = 0;
+			spell.magicka = 30;
+			spell.skill = 6;
+			spell.effect = "SUMMON";
+			spell.level = 1000;
+			spell.description = "The webs shift.";
+		break;
+		
+		case 26:
+			spell.name = "Summon Skeleton Champion";
+			spell.value = 0;
+			spell.magicka = 100;
+			spell.skill = 6;
+			spell.effect = "SUMMON";
+			spell.level = 1000;
+			spell.description = "Necromantic forces stir within the room.";
+		break;
+		
+		case 27:
+			spell.name = "Steam Breath";
+			spell.value = 25;
+			spell.type = 3;
+			spell.magicka = 150;
+			spell.skill = 6;
+			spell.effect = "DAMAGE";
+			spell.level = 1000;
+			spell.description = "Scalding steam blasts from NAME.";
+		break;
+		
+		case 28:
+			spell.name = "Summon Ice Wraith";
+			spell.value = 3;
+			spell.magicka = 60;
+			spell.skill = 6;
+			spell.effect = "SUMMON";
+			spell.level = 1000;
+			spell.description = "An icy wind begins to stir.";
+		break;
+			
+		case 29:
+			spell.name = "Moonfire";
+			spell.value = "VULNERABLE";
+			spell.type = 0;
+			spell.magicka = 100;
+			spell.skill = 7;
+			spell.effect = "STATUS";
+			spell.level = 1000;
+			spell.description = "A blinding ray of moonlight burns through the dungeon.";
+		break;
+	}
+	
+	return spell;
+}
+
+
+function generateShoutById(id){
+	var shout = new Shout(id);
+	
+	switch(id){
+		case 0:
+			shout.name = "Unrelenting Force";
+			shout.words = new Array("FUS", "RO", "DAH");
+			shout.recharge = new Array(4, 7, 11);
+		break;
+		
+		case 1:
+			shout.name = "Fire Breath";
+			shout.words = new Array("YOL", "TOOR", "SHUL");
+			shout.recharge = new Array(7, 11, 15);
+		break;
+		
+		case 2:
+			shout.name = "Disarm";
+			shout.words = new Array("ZUN", "HAAL", "VIIK");
+			shout.recharge = new Array(7, 9, 13);
+		break;
+		
+		case 3:
+			shout.name = "Become Ethereal";
+			shout.words = new Array("FEIM", "ZII", "GRON");
+			shout.recharge = new Array(6, 10, 15);
+		break;
+		
+		case 4:
+			shout.name = "Aura Whisper";
+			shout.words = new Array("LAAS", "YAH", "NIR");
+			shout.recharge = new Array(5, 7, 9);
+		break;
+		
+		case 5:
+			shout.name = "Eternity Bind";
+			shout.words = new Array("GRON", "UL", "NIL");
+			shout.recharge = new Array(5, 7, 9);
+		break;
+		
+		case 6:
+			shout.name = "Frost Breath";
+			shout.words = new Array("FO", "KRAH", "DIIN");
+			shout.recharge = new Array(5, 7, 11);
+		break;
+		
+		//When one enemy affected by Eternity Bind is killed, all enemies affected by Eternity Bind are swallowed into the Void.
+			
+		case 7:
+			shout.name = "Kyne's Peace";
+			shout.words = new Array("KAAN", "DREM", "OV");
+			shout.recharge = new Array(6, 8, 10);
+		break;
+			
+		case 8:
+			shout.name = "Elemental Fury";
+			shout.words = new Array("SU", "GRAH", "DUN");
+			shout.recharge = new Array(8, 10, 12);
+		break;
+	}
+	
+	return shout;
+}

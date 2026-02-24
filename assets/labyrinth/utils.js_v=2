@@ -1,0 +1,899 @@
+// JavaScript Document
+$(document).ready(function(){
+	
+	init();
+	
+	$("#input").keyup(function(event){
+		if(event.keyCode == 13){
+			var str = $("#input").val();
+			if(str != ""){
+				$("#text").append('<p style="background-color:#ccc; color:#111;">> ' + str + '</p>');
+				$("#input").val('');
+				processQuery(str);
+				lastQuery = str;
+			} else{
+				if(lastQuery != ""){
+					$("#text").append('<p style="background-color:#ccc; color:#111;">> ' + lastQuery + '</p>');
+					processQuery(lastQuery);
+				}
+			}
+		}
+	});
+	
+	/*$("#hint_button").click(function(){
+		generateHint();		
+	});*/
+});
+
+function updateUI(){
+	for(var i = 0; i < 3; i++){
+		$("#stat_"+i+" #text").html(player.stats[i]);
+		$("#stat_"+i+" #bar").width(Math.floor( 177 * ( player.stats[i] / player.baseStats[i] ) ) );
+	}
+	for(var i = 0; i < 3; i++){
+		if(player.equipped[i] != null){
+			$("#equipped_"+i).html(getItemDescription(player.equipped[i]));
+		} else{
+			$("#equipped_"+i).html("---");
+		}
+	}
+	if(player.equipped[3] != null){
+		$("#equipped_"+3).html(getSpellDescription(player.equipped[3]));
+	} else{
+		$("#equipped_"+3).html("---");
+	}
+	for(var i = 0; i < player.skills.length; i++){
+		$("#skill_"+i).html(player.skills[i]);
+		$("#bar_"+i).width(Math.floor( 50 * ( player.skillExperience[i] / (player.skills[i]*10) ) ) );
+	}
+	$("#level_header").html("Level "+player.level);
+	$("#stat_experience #bar").width(Math.floor( 177 * ( player.stats[3] / player.baseStats[3] ) ) );
+	
+	$("#weight").html(player.weight + " / " + player.baseStats[1]);
+	var armor = 0;
+	if(player.equipped[1] != null){ armor += player.equipped[1].value; }
+	if(player.equipped[2] != null){ armor += player.equipped[2].value; }
+	if(player.hasStatus("ARMOR")){ armor += player.getStatus("ARMOR").value; }
+	armor *= 1 + (.5 * (player.skills[1] / 100));
+	armor = Math.round(armor);
+	
+	var reduction = (20 - (armor * .1 )) / 20;
+	reduction = Math.floor((1 - reduction) * 100);
+	if(reduction > 80){ reduction = 80; }
+	$("#armor").html(armor + ", " + reduction + "%");
+	$("#stage").html('<i>'+level.name+'</i>');
+	
+}
+
+function updateMap(){
+	
+	cnvMap.width = cnvMap.width;
+	
+	var bg = new Image();
+	bg.src = "assets/labyrinth/images/grid_dark.png";
+	bg.onload = function() {
+		ctxMap.drawImage(bg,0,0,200,200);
+	}
+	
+	var aura = player.hasStatus("AURA WHISPER");
+	var auraRange = 0;
+	if(aura){
+		if(player.getStatus("AURA WHISPER").value == 0){ auraRange = 1; }
+		if(player.getStatus("AURA WHISPER").value == 1){ auraRange = 2; }
+		if(player.getStatus("AURA WHISPER").value == 2){ auraRange = 3; }
+	}
+	
+	for(var i = 0; i < rooms.length; i++){
+		if(aura){
+			var posX = (i % 10) * 20;
+			var posY = Math.floor(i / 10) * 20;
+			var homeX = (player.location % 10) * 20;
+			var homeY = Math.floor(player.location / 10) * 20;
+			var distX = Math.abs(homeX - posX) / 20;
+			var distY = Math.abs(homeY - posY) / 20;
+
+			if((rooms[i].enemies.length > 0) && (distX <= auraRange) && (distY <= auraRange)){
+				drawEnemies(i, rooms[i]);	
+			}
+		}
+		if((rooms[i].visited) || (rooms[i].revealed) || (i == player.goal)){
+			drawRoom(i, rooms[i]);
+		}
+	}
+	
+}
+
+function drawRoom(index, room){
+	var posX = (index % 10) * 20;
+	var posY = Math.floor(index / 10) * 20;
+	var wall0, wall1, wall2, wall3;
+	
+	for(var i = 0; i < room.paths.length; i++)
+	{
+		var wall_url = "assets/labyrinth/images/wall_"+i;
+		if(room.paths[i] == true){ wall_url += "_open" }
+		if(index == player.goal){ wall_url += "_red" }
+		wall_url+=".png";
+		
+		if(i == 0){ drawWall(wall0, wall_url) }
+		if(i == 1){ drawWall(wall1, wall_url) }
+		if(i == 2){ drawWall(wall2, wall_url) }
+		if(i == 3){ drawWall(wall3, wall_url) }
+	}
+	
+	function drawWall(wall,url,x,y){
+ 		wall = new Image();
+		wall.src = url;
+		wall.onload = function() {
+			ctxMap.drawImage(wall,posX,posY,20,20);
+		}
+	}
+	
+	if(index == player.location){
+		var marker = new Image();
+		marker.src = "assets/labyrinth/images/player_marker.png";
+		marker.onload = function() {
+			ctxMap.drawImage(marker,posX,posY,20,20);
+		}
+	}
+	
+}
+
+function drawEnemies(index, room){
+	var posX = (index % 10) * 20;
+	var posY = Math.floor(index / 10) * 20;
+	
+	var marker = new Image();
+	if(room.enemies.length == 1){
+		marker.src = "assets/labyrinth/images/enemy_marker_1.png";
+	} else if((room.enemies.length == 2) || (room.enemies.length == 3)){
+		marker.src = "assets/labyrinth/images/enemy_marker_2.png";
+	} else if(room.enemies.length > 3){
+		marker.src = "assets/labyrinth/images/enemy_marker_3.png";
+	}
+	marker.onload = function() {
+		ctxMap.drawImage(marker,posX,posY,20,20);
+	}
+	
+}
+
+function skillToString(index){
+	var str = "";
+	if(index == 0){ str = "Archery"; }
+	if(index == 1){ str = "Armor"; }
+	if(index == 2){ str = "Melee"; }
+	if(index == 3){ str = "Lockpicking"; }
+	if(index == 4){ str = "Sneak"; }
+	if(index == 5){ str = "Speech"; }
+	if(index == 6){ str = "Destruction"; }
+	if(index == 7){ str = "Alteration"; }
+	if(index == 8){ str = "Restoration"; }
+	return str;
+}
+
+function generateRoomDescription(){
+	var room = rooms[player.location];
+	var desc = "";
+	var doors = 0;
+	var directions = new Array();
+	for(var i = 0; i < room.paths.length; i++){
+		if(room.paths[i] == true){
+			doors++;
+			if(i == 0) { directions.push("BROM"); }
+			if(i == 1) { directions.push("SEDIN"); }
+			if(i == 2) { directions.push("JER"); }
+			if(i == 3) { directions.push("WELKAND"); }
+		}
+	}
+	if(doors == 1){
+		desc += "A door stands " + directions[0] + ". ";
+	} else if (doors == 2){
+		 desc += "Doors stand " + directions[0] + " and " + directions[1] + ". ";
+	} else if (doors > 2){
+		desc += "Doors stand " + directions[0];
+		for(var i = 1; i < directions.length; i++){
+			desc += ", ";
+			if(i != directions.length-1){
+				desc += directions[i];
+			} else{
+				desc += " and " + directions[i];
+			}
+		}
+		desc += ". ";
+	}
+	
+	for(var i = 0; i < room.features.length; i++){
+		desc += " " + room.features[i].description;
+	}
+	
+	$("#text").append('<p>' + desc + '</p>');
+	
+	if((room.inventory.length > 0) && (room.enemies.length == 0)){
+		$("#text").append('<p>You find the following items:</p><p><dl>');
+		for(var i = 0; i < room.inventory.length; i++)
+		{
+			var index = i + 1;
+			$("#text").append('<dd>' + index + ' : ' + getItemDescription(room.inventory[i]) + '</dd>');	
+		}
+		$("#text").append('</dl></p>');
+		$("#text").append('<p>Commands:</p><p><dl>');
+		$("#text").append('<dd>KUN # : take</dd>');
+		$("#text").append('</dl></p>');
+	}
+}
+
+function generateCommandList(){
+	var list = new Array();
+	var list_desc = new Array();
+	var room = rooms[player.location];
+	
+	for(var i = 0; i < room.paths.length; i++)
+	{
+		if(room.paths[i] == true){
+			switch(i){
+				case 0:
+					list.push("BROM");
+					list_desc.push("move north");
+				break;
+				case 1:
+					list.push("SEDIN");
+					list_desc.push("move south");
+				break;
+				case 2:
+					list.push("JER");
+					list_desc.push("move east");
+				break;
+				case 3:
+					list.push("WELKAND");
+					list_desc.push("move west");
+				break;
+			}
+		}
+	}
+	for(var i = 0; i < room.features.length; i++){
+		if((room.features[i].active) && (room.features[i].description != "")){
+			list.push(room.features[i].type);
+			list_desc.push(room.features[i].command);
+		}
+	}
+	list.push("VUUK");
+	list_desc.push("inventory");
+	list.push("LUH");
+	list_desc.push("spells");
+	if(player.shouts.length > 0){
+		list.push("THUUM");
+		list_desc.push("shouts");
+	}
+	if(getDetectedNum() == 0){
+		list.push("TOVIT");
+		list_desc.push("search room");
+		list.push("PRAAN");
+		list_desc.push("rest");
+		if(saveEnabled){
+			list.push("PEL");
+			list_desc.push("save game");
+		}
+		list.push("VAHRUKT");
+		list_desc.push("load game");
+	} else{
+		list.push("NOS #");
+		list_desc.push("attack");
+		list.push("MULAAG #");
+		list_desc.push("power attack");
+		list.push("STAVEK #");
+		list_desc.push("cast spell");
+		list.push("RU");
+		list_desc.push("flee");
+		list.push("VAHRUKT");
+		list_desc.push("load game");
+	}
+	
+	list.push("MINDOK");
+	list_desc.push("get a hint");
+	list.push("UTH");
+	list_desc.push("commands");
+	
+	$("#text").append('<p>'+player.name+', what will you do?</p><p><dl>');
+	for(var i = 0; i < list.length; i++)
+	{
+		$("#text").append('<dd>- ' + list[i] + ' : ' + list_desc[i] + '</dd>');	
+	}
+	$("#text").append('</dl></p>');
+}
+
+function generateInventoryList(){
+	
+	if(player.inventory.length > 0){
+		$("#text").append('<p>You are carrying:</p><p><dl>');
+		for(var i = 0; i < player.inventory.length; i++)
+		{
+			var index = i + 1;
+			$("#text").append('<dd>' + index + ' : ' + getItemDescription(player.inventory[i]) + '</dd>');	
+		}
+		$("#text").append('</dl></p>');
+		$("#text").append('<p>Commands:</p><p><dl>');
+		$("#text").append('<dd>KOD # : equip</dd>');
+		$("#text").append('<dd>VOKOD # : unequip, 1 - Weapon, 2 - Shield, 3 - Armor</dd>');
+		$("#text").append('<dd>GOVEY # : drop</dd>');
+		$("#text").append('<dd>DREH # : use</dd>');
+		$("#text").append('</dl></p>');
+	} else{
+		$("#text").append('<p>Your inventory is empty.</p>');
+		$("#text").append('<p>Commands:</p><p><dl>');
+		$("#text").append('<dd>KOD # : equip</dd>');
+		$("#text").append('<dd>VOKOD # : unequip, 1 - Weapon, 2 - Shield, 3 - Armor</dd>');
+		$("#text").append('<dd>GOVEY # : drop</dd>');
+		$("#text").append('<dd>DREH # : use</dd>');
+		$("#text").append('</dl></p>');
+	}
+}
+
+function generateSpellList(){
+	
+	$("#text").append('<p>You know the following spells:</p><p><dl>');
+	for(var i = 0; i < player.spells.length; i++)
+	{
+		var index = i + 1;
+		$("#text").append('<dd>' + index + ' : ' + getSpellDescription(player.spells[i]) + '</dd>');	
+	}
+	$("#text").append('</dl></p>');
+	$("#text").append('<p>Commands:</p><p><dl>');
+	$("#text").append('<dd>STAV # : equip spell</dd>');
+	$("#text").append('</dl></p>');
+}
+
+function generateShoutList(){
+	if(player.shouts.length > 0){
+		$("#text").append('<p>You know the following Shouts:</p><p><dl>');
+		for(var i = 0; i < player.shouts.length; i++)
+		{
+			var shout = player.shouts[i];
+			var output = "";
+			
+			for(var n = 0; n < 3; n++){
+				if(n != 0){ output += " "; }
+				if(shout.level >= n){
+					output += shout.words[n];
+				} else{
+					output += "---";
+				}
+			}
+			
+			output += " : " + shout.name + ", ";
+			for(var n = 0; n < 3; n++){
+				if(n != 0){ output += "/"; }
+				if(shout.level >= n){
+					var recharge = shout.recharge[n];
+					if(player.race == "Lokolteiren"){
+						recharge = Math.round(recharge * .8);
+					}
+					recharge--;
+					output += recharge;
+				} else{
+					output += "-";
+				}
+			}
+			
+			$("#text").append('<dd>' +output+ '</dd>');	
+		}
+		$("#text").append('</dl></p>');
+		if(player.shoutRecharge == 0){
+			$("#text").append('<p>You are prepared to Shout.</p>');
+		} else{
+			$("#text").append("<p>Your Thu'um will be ready in "+player.shoutRecharge+" turn(s).</p>");
+		}
+	} else{
+		$("#text").append('<p>You do not know any Shouts.</p>');
+	}
+}
+
+
+function generateEnemyList(){
+	if(player.stats[0] > 0){
+		var room = rooms[player.location];
+		$("#text").append('<p>Enemies are in the room:</p><p><dl>');
+		var index = 0;
+		for(var i = 0; i < room.enemies.length; i++)
+		{
+			index++;
+			if(room.enemies[i].detected == true){
+				$("#text").append('<dd>' + index + ' : ' + room.enemies[i].name + ', '+room.enemies[i].stats[0]+' HP</dd>');	
+			} else{
+				index--;
+			}
+		}
+		$("#text").append('</dl></p>');
+		$("#text").append('<p>Commands:</p><p><dl>');
+		$("#text").append('<dd>NOS # : attack</dd>');
+		if((player.equipped[0].skill == 2) && (player.stats[1] >= player.equipped[0].weight * 2)){
+			$("#text").append('<dd>MULAAG # : power attack</dd>');
+		}
+		$("#text").append('<dd>STAVEK # : cast spell</dd>');
+		$("#text").append('<dd>RU : flee</dd>');
+		$("#text").append('</dl></p>');
+	} else{
+		$("#text").append('<p>Commands:</p><p><dl>');
+		$("#text").append('<dd>VAHRUKT # : load a previous save</dd>');
+		$("#text").append('</dl></p>');
+		gameState = "END GAME";
+	}
+}
+
+function getDetectedNum(){
+	var room = rooms[player.location];
+	var detectNumber = 0;
+	for(var i = 0; i < room.enemies.length; i++){
+		if(room.enemies[i].detected){
+			detectNumber++;
+		}
+	}
+	return detectNumber;
+}
+
+function getCommand(string){
+	var command = new Command();
+	string = string.toUpperCase();
+
+	var index = 0;
+	for(var i = 0; i < string.length+1; i++)
+	{
+		index = i;
+		if(string.charAt(i) == " "){
+			i = string.length;
+		}
+	}
+	
+	command.type = string.substr(0, index);
+	command.target = string.substr(index, string.length-index);
+	
+	return command;
+}
+
+function getItemDescription(object){
+	var str = object.name;
+	switch(object.role){
+		case "WEAPON":
+			str += ", " + object.value;
+			if(object.type == 0){ str += " Fire"; }
+			if(object.type == 1){ str += " Frost"; }
+			if(object.type == 2){ str += " Shock"; }
+			if(object.type == 3){ str += " Magic"; }
+			if(object.type == 4){ str += " Poison"; }
+			str += "/" + object.weight;
+		break;
+		case "SHIELD":
+			str += ", " + object.value;
+			str += "/" + object.weight;
+		break;
+		case "ARMOR":
+			str += ", " + object.value;
+			str += "/" + object.weight;
+		break;
+		case "POTION":
+			str += ", " + object.value;
+			str += "/" + object.weight;
+		break;
+		
+	}
+	return str;
+}
+
+function getSpellDescription(object){
+	var str = object.name;
+	str += ", " + object.value;
+	str += "/" + calculateSpellCost(object.magicka, player);
+	return str;
+}
+
+function visitLocation(location){
+	var room = rooms[location];
+	if(! room.visited){
+		generateRoomDescription();
+		room.visited = true;
+	}
+	
+	if((stage == 6) && (location == 24) && (room.enemies.length > 0)){
+		rooms[24].paths = new Array(false, false, false, false);
+		$("#text").append('<p>The doors of the room slam shut. A haunting wind howls through the chamber, and the tomb at the center bursts open.</p>');
+		saveEnabled = false;
+	}
+	
+	if((stage == 6) && (location == 14) && (room.enemies.length > 0)){
+		rooms[14].paths = new Array(false, false, false, false);
+		$("#text").append('<p>The doors of the room slam shut. Bahlok stands before you.</p>');
+	}
+	
+	if((stage == 6) && (location == 4) && (room.enemies.length > 0)){
+		rooms[4].paths = new Array(false, false, false, false);
+		$("#text").append('<p>The doors of the room slam shut. Bahlok stands before you.</p>');
+	}
+
+	if(room.enemies.length > 0){
+		initCombat();
+	}
+	processEndOfTurn();
+	updateMap();
+}
+
+function equipItem(index){
+	var category = 0;
+	var valid = true;
+	var it = player.inventory[index];
+	if((it.role != "WEAPON") && (it.role != "ARMOR") && (it.role != "SHIELD")){
+		valid = false;
+		$("#text").append('<p>You cannot equip that item.</p>');
+	} else{
+		switch(it.role){
+			case "WEAPON":
+				category = 0;
+			break;
+			
+			case "SHIELD":
+				category = 1;
+			break;
+			
+			case "ARMOR":
+				category = 2;
+			break;
+		}
+	}
+	
+	if(valid){
+		var current = player.equipped[category];
+		player.equipped[category] = it;
+		if(current != null){
+			if(current.natural == false){
+				player.inventory[index] = current;
+			} else{
+				player.inventory.splice(index, 1);
+			}
+		} else{
+			player.inventory.splice(index, 1);
+		}
+		player.equipped[category] = it;
+		$("#text").append('<p>You equip the ' + it.name + '.</p>');
+		
+		if((it.hands == 2) && (player.equipped[1] != null)){
+			unequip(1);
+		}
+		if((it.role == "SHIELD") && (player.equipped[0].hands == 2)){
+			unequip(0);
+		}
+		
+		updateUI();
+		
+		if(rooms[player.location].enemies.length > 0){
+			if(player.detected){
+				if(isAble(rooms[player.location].enemies[0])){
+					enemyAction(rooms[player.location].enemies[0]);
+				}
+			}
+			processEndOfTurn();
+			if(getDetectedNum() > 0){ generateEnemyList(); }
+		}
+	}
+}
+
+function useItem(index){
+	var category = 0;
+	var output = "";
+	var it = player.inventory[index];
+
+	switch(it.role){
+		default:
+		$("#text").append('<p>There is nothing to do with that item.</p>');
+		break;
+		
+		case "POTION":
+			var stat = "health";
+			var diff = player.baseStats[it.type] - player.stats[it.type];
+			var amount = Math.round(it.value * (1 + (.5 * (player.skills[it.skill]/100))));
+			if(diff < it.value){ amount = diff; }
+			if(it.type == 1){ stat = "stamina"; }
+			if(it.type == 2){ stat = "magicka"; }
+			player.damage(it.type, -amount);
+			output = "You drink the potion. Your " + stat + " is restored by "+amount+" points.";
+			player.giveExperience(it.skill, amount*2);
+		break;
+		
+		case "TOME":
+			var spell = generateSpellById(it.value);
+			if(! player.knowsSpell(it.value)){
+				player.spells.push(spell);
+				player.giveExperience(spell.skill, spell.level*5);
+				output = "You learn the "+spell.name+" spell.";
+			} else{
+				$("#text").append('<p>You already know the '+spell.name+' spell.</p>');
+			}
+		break;
+	}
+	
+	if(output != ""){
+		$("#text").append('<p>'+output+'</p>');
+		player.inventory.splice(index, 1);
+		
+		if(rooms[player.location].enemies.length > 0){
+			if(player.detected){
+				enemyAction(rooms[player.location].enemies[0]);
+			}
+		}
+		processEndOfTurn();
+		if(getDetectedNum() > 0){ generateEnemyList(); }
+	}
+	
+	player.calculateWeight();
+	updateUI();
+}
+
+function removeItem(index){
+	var it = player.inventory[index];
+	rooms[player.location].inventory.push(it);
+	player.inventory.splice(index, 1);
+	player.weight -= it.weight;
+	player.calculateWeight();
+	updateUI();
+	$("#text").append('<p>Your ' + it.name + ' falls to the floor.</p>');
+}
+
+function unequip(index){
+	var it = player.equipped[index];
+	if(index < 3){
+		player.inventory.push(it);
+		player.equipped[index] = null;
+		if(index == 0){
+			if(player.race != "Kaaz"){
+				player.equipped[index] = generateWeaponById(11);
+			} else{
+				player.equipped[index] = generateWeaponById(13);
+			}
+		}
+		$("#text").append('<p>You unequip your ' + it.name + '.</p>');
+	}
+	updateUI();
+}
+
+function takeItem(index){
+	var room = rooms[player.location];
+	var it = room.inventory[index];
+	player.inventory.push(it);
+	player.calculateWeight();
+	updateUI();
+	room.inventory.splice(index, 1);
+	$("#text").append('<p>You take the ' + it.name + '.</p>');
+	if(player.weight > player.baseStats[1]){
+		$("#text").append('<p>You are overencumbered.</p>');
+	}
+	if(room.inventory.length > 0){
+		$("#text").append('<p>You find the following items:</p><p><dl>');
+		for(var i = 0; i < room.inventory.length; i++)
+		{
+			var index = i + 1;
+			$("#text").append('<dd>' + index + ' : ' + getItemDescription(room.inventory[i]) + '</dd>');	
+		}
+		$("#text").append('</dl></p>');
+		$("#text").append('<p>Commands:</p><p><dl>');
+		$("#text").append('<dd>KUN # : take</dd>');
+		$("#text").append('</dl></p>');
+	}
+}
+
+function equipSpell(index){
+		player.equipped[3] = player.spells[index];
+		$("#text").append('<p>You equip the ' + player.spells[index].name + ' spell.</p>');
+		updateUI();
+}
+
+function calculateSpellCost(base, target){
+	return Math.round(base * (1 + (.5 * (target.weight / target.baseStats[1]))));
+}
+
+function inflictStatus(target, name){
+	if(target.hasStatus(name)){
+		return false;
+	} else{
+		if((name == "POISON") || (name == "FIRE") || (name == "SILENCE") || (name == "PARALYSIS") || (name == "ETERNITY BIND") || (name == "KYNE'S PEACE")){
+			if(target.hasStatus("WARD")){
+				if(target == player){
+					$("#text").append('<p>Your ward shields you from harm.</p>');
+				} else{
+					$("#text").append("<p>The "+target.name+"'s ward shields it from harm.</p>");
+				}
+				return false;
+			}
+		}
+		if((name == "POISON") || (name == "PARALYSIS")){
+			if(target.hasStatus("AUTOMATON")){
+				return false;
+			}
+		}
+		if((name == "FROZEN") && (target.hasStatus("THAWED"))){
+			return false;
+		}
+		if((name == "FIRE") && (rooms[player.location].hasFeature("OIL"))){
+			var room = rooms[player.location];
+			for(var i = 0; i < room.features.length; i++){
+				if(room.features[i].type == "OIL"){
+					room.features.splice(i, 1);
+					i--;
+				}
+			}
+			
+			$("#text").append("<p>The oil ignites!</p>");
+			
+			for(var i = 0; i < room.enemies.length; i++){
+				if(room.enemies[i] != target){
+					if(inflictStatus(room.enemies[i], "FIRE")){
+						$("#text").append("<p>The "+room.enemies[i].name+" is set on fire.</p>");
+					}
+				}
+			}
+			if(inflictStatus(player, "FIRE")){
+				$("#text").append("<p>You are set on fire.</p>");
+			}
+			
+		}
+		if((name == "FIRE") && (rooms[player.location].hasFeature("ICE"))){
+			var room = rooms[player.location];
+			for(var i = 0; i < room.features.length; i++){
+				if(room.features[i].type == "ICE"){
+					room.features.splice(i, 1);
+					i--;
+				}
+			}
+			
+			$("#text").append("<p>The ice under your feet melts away!</p>");			
+		}
+		if((name == "STAGGERED") && (rooms[player.location].hasFeature("ICE"))){
+			if(inflictStatus(target, "PRONE")){
+				if(target == player){
+					$("#text").append("<p>You slipped and fell on the ice!</p>");
+				} else{
+					$("#text").append("<p>The " + target.name+ " slipped and fell on the ice!</p>");
+				}
+				
+			}
+						
+		}
+		
+		if(name == "INVISIBILITY"){
+			target.detected = false;
+		}
+		
+		var status = generateStatusByName(name);
+		target.statuses.push(status);
+	}
+	return true;
+}
+
+function outputStatusRemoved(status, target){
+	switch(status){
+		case "FIRE":
+			if(target == player){ $("#text").append('<p>You are no longer burning.</p>'); }
+			if(target != player){ $("#text").append('<p>The '+target.name+' is no longer burning.</p>'); }
+		break;	
+		case "POISON":
+			if(target == player){ $("#text").append('<p>You are no longer poisoned.</p>'); }
+			if(target != player){ $("#text").append('<p>The '+target.name+' is no longer poisoned.</p>'); }
+		break;	
+		case "SILENCE":
+			if(target == player){ $("#text").append('<p>You are no longer silenced.</p>'); }
+			if(target != player){ $("#text").append('<p>The '+target.name+' is no longer silenced.</p>'); }
+		break;
+		case "WARD":
+			if(target == player){ $("#text").append('<p>Your ward fades.</p>'); }
+			if(target != player){ $("#text").append("<p>The "+target.name+"'s ward fades.</p>"); }
+		break;
+		case "PARALYSIS":
+			if(target == player){ $("#text").append('<p>You are no longer paralyzed.</p>'); }
+			if(target != player){ $("#text").append('<p>The '+target.name+' is no longer paralyzed.</p>'); }
+		break;
+		case "PRONE":
+			if(target == player){ $("#text").append('<p>You climb to your feet.</p>'); }
+			if(target != player){ $("#text").append('<p>The '+target.name+' rises from the floor.</p>'); }
+		break;
+		case "ARMOR":
+			if(target == player){ $("#text").append('<p>Your magical armor fades.</p>'); }
+			if(target != player){ $("#text").append('<p>The '+target.name+' loses its magical armor.</p>'); }
+		break;
+		case "ETHEREAL":
+			if(target == player){ $("#text").append('<p>You are no longer ethereal.</p>'); }
+			if(target != player){ $("#text").append('<p>The '+target.name+' is no longer ethereal.</p>'); }
+		break;
+		case "AURA WHISPER":
+			if(target == player){ $("#text").append('<p>Your aura vision fades.</p>'); }
+			updateMap();
+		break;
+		case "ETERNITY BIND":
+			if(target != player){ $("#text").append('<p>The '+target.name+' is no longer bound to the Void.</p>'); }
+		break;
+		case "FROZEN":
+			if(target == player){ $("#text").append('<p>You are no longer frozen.</p>'); }
+			if(target != player){ $("#text").append('<p>The '+target.name+' is no longer frozen.</p>'); }
+			inflictStatus(target, "THAWED");
+		break;
+		case "INVISIBILITY":
+			if(target == player){ $("#text").append('<p>You are no longer invisible.</p>'); }
+			if(target != player){ $("#text").append('<p>The '+target.name+' is no longer invisible.</p>'); }
+		break;
+		case "ELEMENTAL FURY":
+			if(target == player){ $("#text").append('<p>Your Elemental Fury has faded.</p>'); }
+			if(target != player){ $("#text").append('<p>The '+target.name+' is no longer empowered by graceful light.</p>'); }
+			inflictStatus(target, "THAWED");
+		break;
+		case "VULNERABLE":
+			if(target == player){ $("#text").append('<p>You are no longer dazed and vulnerable.</p>'); }
+			if(target != player){ $("#text").append('<p>The '+target.name+' is no longer dazed and vulnerable.</p>'); }
+			inflictStatus(target, "THAWED");
+		break;
+	}
+}
+
+function getHint(){
+	var hintList = new Array();
+	
+	hintList.push('Enter "UTH" at any time to get a list of commands.');
+	hintList.push('Pressing Enter with nothing entered will run the last command you gave.');
+	hintList.push("You can enter attack, casting, and take commands without a number. Doing so will target the first listed enemy or item.");
+	hintList.push("<i>Kill it with fire!</i> Many enemies that dwell in the Labyrinth are vulnerable to fire attacks. Burn them for extra damage over time.");
+	hintList.push('Use "PRAAN" to rest and restore your attributes - but beware! Enemies may creep back into rooms you&#39;ve already cleared or even stumble across you while you rest!');
+	hintList.push("Manage your power attacks wisely! Stamina determines whether you or the enemy moves first.");
+	hintList.push("Power attacks have a small chance of staggering whoever is on the receiving end.");
+	hintList.push("Shouts such as Unrelenting Force and Fire Breath will strike all enemies in the room and force any enemies lurking in the shadows out of hiding.");
+	hintList.push("You automatically attempt to sneak when you encounter enemies. A higher weight will impair your ability to sneak.");
+	hintList.push("A Silence spell will prevent a target from casting spells or using Shouts.");
+	hintList.push("Ward spells do more than just block damage - they prevent volatile effects such as burning, poison, or paralysis.");
+	hintList.push("Unrelenting Force will knock over enemies with low stamina. Use it in combination with frost spells and attacks to send your opponents flying! Alternatively, use frost spells after Unrelenting Force for a high to chance to freeze them.");
+	hintList.push('You can use the command "KUN" to take objects lying on the floor, even in the middle of combat.');
+	hintList.push('Power attack while sneaking for even greater damage!');
+	hintList.push("A power attack requires stamina equal to double the weapon's weight.");
+	hintList.push('Weapons can be permanently enchanted using the Firebind, Frostbind, and Shockbind Alteration spells.');
+	hintList.push('You can use the command "RU" to flee from combat in a random direction. The higher your stamina, the higher your chance will be of escaping.');
+	hintList.push('Most weapons have a x2 sneak attack multiplier. Bows have a x3 multiplier and daggers have a x6 multiplier.');
+	hintList.push('Unlike other races, Argonians have health regeneration. Combine this with heavy armor or mage armor spells to make for a highly sturdy adventurer.');
+	hintList.push('Capitalized words denote commands you can use to interact. Enter "QAHD" to open a chest or "QETHSEGOL" to read a Word Wall.');
+	hintList.push('Frost attacks and spells damage both health and stamina. If a frost attack reduces stamina to 0, the target will become frozen!');
+	hintList.push('Frozen enemies will remain frozen for a long time, but attacking them will break them free of the ice.');
+	hintList.push('Shock attacks and spells damage both health and magicka.');
+	hintList.push("During combat, equipping an item takes up a turn's action. Taking or dropping items count as free actions.");
+	hintList.push('Make sure to search a room using the command "TOVIT" after each battle. You never know what your enemies might have dropped!');
+	hintList.push("Even though archery uses up stamina, you can fire a ranged weapon when your stamina is depleted.");
+	hintList.push("Armor can offer you a maximum of 80% damage reduction from physical attacks.");
+	hintList.push("Using healing spells instead of resting can be an effective way of leveling up Restoration.");
+	hintList.push("A Khajiit's claws make for an effective beginner weapon.");
+	hintList.push("Enemies have a chance of discovering you after you make a sneak attack. Ranged attacks give you a greater chance of staying hidden than melee attacks.");
+	hintList.push("Ranged attacks have a small chance of staggering a target.");
+
+	if(stage == 1){
+		hintList.push('"Where there is a portcullis, there must also be a lever." - <i>Ancient Nord Proverb</i>');
+		hintList.push('Incorporeal foes such as ghosts are immune to normal weapons. Use spells or enchanted weapons against them.');
+	} else if (stage == 2){
+		hintList.push("Some enemies explode when killed. If you encounter them alongside other enemies, target them first to get an upper hand on the rest.");
+		hintList.push("If you're in need of some spells, hunt down Cultist enemies. Each carries a spell tome waiting to be read.");
+		hintList.push('Incorporeal foes such as ghosts are immune to normal weapons. Use spells or enchanted weapons against them.');
+	} else if (stage == 3){
+		hintList.push("The Become Ethereal Shout can be used to strike incorporeal foes with normal weapon.");
+		hintList.push("Set trolls on fire or poison them to prevent them from recovering health.");
+		hintList.push('Incorporeal foes such as ghosts are immune to normal weapons. Use spells or enchanted weapons against them.');
+		hintList.push('The effects of the Become Ethereal Shout will allow you to flee from any battle.');
+		hintList.push('Use the Aura Whisper Shout to reveal enemies in nearby rooms. The larger the dot, the more enemies that are in a room.');
+	} else if (stage == 4){
+		hintList.push('The effects of the Become Ethereal Shout will allow you to flee from any battle.');
+		hintList.push('Use the Aura Whisper Shout to reveal enemies in nearby rooms. The larger the dot, the more enemies that are in a room.');
+	} else if (stage == 5){
+		hintList.push("Some enemies explode when killed. If you encounter them alongside other enemies, target them first to get an upper hand on the rest.");
+		hintList.push('The effects of the Become Ethereal Shout will allow you to flee from any battle.');
+		hintList.push('Use the Aura Whisper Shout to reveal enemies in nearby rooms. The larger the dot, the more enemies that are in a room.');
+		hintList.push('Dwarven automatons are immune to frost attacks, poison, and paralysis, and have a weakness to shock damage.');
+	} else if (stage == 6){
+		hintList.push("The Become Ethereal Shout can be used to strike incorporeal foes with normal weapon.");
+		hintList.push("Some enemies explode when killed. If you encounter them alongside other enemies, target them first to get an upper hand on the rest.");
+		hintList.push("If you're in need of some spells, hunt down Cultist enemies. Each carries a spell tome waiting to be read.");
+		hintList.push('The effects of the Become Ethereal Shout will allow you to flee from any battle.');
+		hintList.push('Incorporeal foes such as ghosts are immune to normal weapons. Use spells or enchanted weapons against them.');
+		hintList.push('Use the Aura Whisper Shout to reveal enemies in nearby rooms. The larger the dot, the more enemies that are in a room.');
+		hintList.push("When an enemy affected by the Eternity Bind Shout dies, all enemies also affected by the Shout die with it. Use it before you inflict finishing blows to wipe out whole groups of enemies.");
+	}
+	
+	var rand = Math.floor(Math.random() * hintList.length);
+	return hintList[rand];
+}

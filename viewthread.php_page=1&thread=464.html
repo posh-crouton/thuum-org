@@ -1,0 +1,994 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+    	        	<title>Rethinking Parts of Speech | Thuum.org - The Dragon Language Dictionary</title>
+                <link rel="stylesheet" href="assets/style5.min.css%3Fv=4.css"  />
+        <link rel="stylesheet" href="assets/jquery-ui.css"  />
+        <meta http-equiv="Content-Type" content="text/html" charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="mobile-web-app-capable" content="yes">
+                	<meta name="description" content="Analyzing the parts of speech in Dovahzul, and a proposal for a new system in place of the English parts of speech.">
+                <meta property="og:image" content="https://www.thuum.org/assets/images/og.jpg" />
+        			<meta property="og:description" content="Analyzing the parts of speech in Dovahzul, and a proposal for a new system in place of the English parts of speech." />
+        		<link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:700' rel='stylesheet' type='text/css'>
+
+	</head>
+    
+        
+    <body>
+   <script type="text/javascript" 
+   src="assets/jquery-1.10.2.min.js"></script>
+	<script src="assets/jquery-ui.js"></script>
+<script type="text/javascript">
+$(function() {
+    $( document ).tooltip();
+});
+
+	<!-- Google Analytics -->
+	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+	
+	ga('create', 'UA-37351553-1', 'auto');
+	
+		
+	ga('send', 'pageview');
+	<!-- End Google Analytics -->
+
+
+</script>
+
+
+
+ <div class="container">
+ <div class="mobilenav">
+        	<div class="dropdown">
+            	<img id="nav-dropdown" src="assets/images/mobile-nav-icon.png" />
+            </div>
+            <div id="nav-main" class="nav-list">
+            	<a href="index.php.html">
+                    <div class="nav-item"><p>Home</p></div>
+                </a>
+                
+				                
+                <div class="nav-item up"><p>Language</p></div>
+                <div class="nav-list">
+                    <div class="nav-item up"><p>Dictionary</p></div>
+                    <div class="nav-list">
+                        <a href="dictionary.php%3Fletter=A.html">
+                            <div class="nav-item"><p>Dragon-English</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=english.html">
+                            <div class="nav-item"><p>English-Dragon</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;lang=deutsch.html">
+                            <div class="nav-item"><p>Drachen-Deutsch</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=deutsch.html">
+                            <div class="nav-item"><p>Drachen-Deutsch</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;lang=francais.html">
+                            <div class="nav-item"><p>Dragon-Français</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=francais.html">
+                            <div class="nav-item"><p>Français-Dragon</p></div>
+                        </a>
+                    </div>
+                    <div class="nav-item up"><p>Legacy Dictionary</p></div>
+                    <div class="nav-list">
+                        <a href="dictionary-legacy.php%3Fletter=A.html">
+                            <div class="nav-item"><p>Dragon-English</p></div>
+                        </a>
+                  		<a href="dictionary-legacy.php%3Fletter=A&amp;mode=english.html">
+                            <div class="nav-item"><p>English-Dragon</p></div>
+                        </a>
+                  		<a href="translate-legacy.php.html">
+                            <div class="nav-item"><p>Legacy Translator</p></div>
+                        </a>
+                  		<a href="search-legacy.php.html">
+                            <div class="nav-item"><p>Legacy Search</p></div>
+                        </a>
+                    </div>
+                    <a href="lesson1.php.html">
+                        <div class="nav-item"><p>Alphabet</p></div>
+                    </a>
+                    <a href="translate.php.html">
+                        <div class="nav-item"><p>Translator</p></div>
+                    </a>
+                    <a href="lesson1.php.html#3">
+                        <div class="nav-item"><p>Transcriber</p></div>
+                    </a>
+                    <a href="search.php.html">
+                        <div class="nav-item"><p>Search</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>Learn</p></div>
+                <div class="nav-list">
+                    <a href="lessons.php.html">
+                        <div class="nav-item"><p>Lessons</p></div>
+                    </a>
+                    <a href="library.php.html">
+                        <div class="nav-item"><p>Library</p></div>
+                    </a>
+                    <a href="https://www.memrise.com/course/183924/dovahzul-canon/">
+                        <div class="nav-item"><p>Memrise Course</p></div>
+                    </a>
+                    <a href="sikaav/index.html">
+                        <div class="nav-item"><p>Sikaav</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>Community</p></div>
+                <div class="nav-list">
+                    <a href="forums.php.html">
+                        <div class="nav-item"><p>Forums</p></div>
+                    </a>
+                    <a href="questions.php.html">
+                        <div class="nav-item"><p>Question Board</p></div>
+                    </a>
+					                    <a href="viewthread.php%3Fthread=390.html">
+                        <div class="nav-item"><p>Pel Pals</p></div>
+                    </a>
+                    <a href="memberslist.php.html">
+                        <div class="nav-item"><p>Members List</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>About</p></div>
+                <div class="nav-list">
+                    <a href="about.php.html">
+                        <div class="nav-item"><p>About Thuum.org</p></div>
+                    </a>
+                    <a href="faq.php.html">
+                        <div class="nav-item"><p>FAQ</p></div>
+                    </a>
+                </div>
+                <a href="library.php.html">
+                    <div class="nav-item"><p>Library</p></div>
+                </a>
+                <a href="sitemap.php.html">
+                    <div class="nav-item"><p>Site Map</p></div>
+                </a>
+                                <a href="login.php.html">
+                    <div class="nav-item"><p>Login</p></div>
+                </a>
+                            </div>
+        </div>
+        
+        <div class="headingbar">
+        	<a href="message.php%3Fto=1.html" class="heading-content">
+            	<div class="square square-large square-t"></div>
+        		<h1>Thuum.org</h1>
+                <p>A community for the dragon language of <em>The Elder Scrolls V: Skyrim</em></p>
+            </a>
+        </div>
+        
+        <div class="mobile-header">
+        	<h1>Thuum.org</h1>
+            <p>A community for the dragon language of <em>The Elder Scrolls V: Skyrim</em></p>
+        </div>
+  <div class="content">
+<ul class="topnav">
+    <li><a href="index.php.html">Home</a></li>
+    <li>
+        <a href="dictionary.php%3Fletter=A.html">Language</a>
+        <ul class="subnav">
+            <li><a href="dictionary.php%3Fletter=A.html">Dictionary
+            <img src="assets/images/subscribed.png" style="position:relative; left:52px; top: 3px; border:0px;"/>
+            </a>
+                <ul class="subsubnav">
+                    <li><a href="dictionary.php%3Fletter=A.html">Dragon-English</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=english.html">English-Dragon</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;lang=deutsch.html">Drachen-Deutsch</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=deutsch.html">Deutsch-Drachen</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;lang=francais.html">Dragon-Français</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=francais.html">Français-Dragon</a></li>
+                </ul>
+            </li>
+            <li><a href="dictionary-legacy.php%3Fletter=A.html">Legacy Dictionary
+            <img src="assets/images/subscribed.png" style="position:relative; left:5px; top: 3px; border:0px;"/>
+            </a>
+                <ul class="subsubnav">
+                    <li><a href="dictionary-legacy.php%3Fletter=A.html">Dragon-English</a></li>
+                    <li><a href="dictionary-legacy.php%3Fletter=A&amp;mode=english.html">English-Dragon</a></li>
+                    <li><a href="translate-legacy.php.html">Legacy Translator</a></li>
+                    <li><a href="search-legacy.php.html">Legacy Search</a></li>
+                </ul>
+            </li>
+            <li><a href="lesson1.php.html">Alphabet</a></li>
+            <li><a href="translate.php.html">Translator</a></li>
+            <li><a href="lesson1.php.html#3">Transcriber</a></li>
+            <li><a href="search.php.html">Search</a></li>
+        </ul>
+    </li>
+    <li>
+        <a href="lessons.php.html">Learn</a>
+        <ul class="subnav">
+            <li><a href="lessons.php.html">Lessons</a></li>
+            <li><a href="library.php.html">Library</a></li>
+            <li><a href="viewthread.php%3Fpage=1&amp;thread=464.html#">Games
+            <img src="assets/images/subscribed.png" style="position:relative; left:40px; top: 3px; border:0px;"/></a>
+            	<ul class="subsubnav">
+                	<li><a href="sikaav/index.html">Sikaav</a></li>
+                	<li><a href="forelnaar/index.html">Forelnaar</a></li>
+                    <li><a href="labyrinth.php.html">The Labyrinth</a></li>
+                </ul>
+            </li>
+            <li><a href="https://www.memrise.com/course/183924/dovahzul-canon/">Memrise Course</a></li>
+    	</ul>
+    </li>
+    <li>
+        <a href="forums.php.html">Community</a>
+        <ul class="subnav">
+            <li><a href="forums.php.html">Forums
+				<img src="assets/images/subscribed.png" style="position:relative; left:50px; top: 3px; border:0px;"/></a>
+                    <ul class="subsubnav">
+                        <li><a href="viewforum.php%3Fforum=2.html">Rules, FAQ & Help</a></li>
+                        <li><a href="viewforum.php%3Fforum=3.html">Site Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=4.html">Dragon Language Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=5.html">The Elder Scrolls General Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=10.html">International Translation Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=14.html">Roleplay Forum</a></li>
+                        <li><a href="viewforum.php%3Fforum=6.html">The Hearth</a></li>
+                    </ul>
+                </li>
+            <li><a href="questions.php.html">Question Board</a></li>
+                            <li><a href="viewthread.php%3Fthread=390.html">Pel Pals</a></li>
+            <li><a href="memberslist.php.html">Members List</a></li>
+        </ul>
+    </li>
+    <li>
+    	<a href="about.php.html">About</a>
+        <ul class="subnav">
+            <li><a href="about.php.html">About Thuum.org</a></li>
+            <li><a href="faq.php.html">FAQ</a></li>
+        </ul>
+    </li>
+    <li>
+    	<a href="sitemap.php.html">Site Map</a>
+    </li>
+       
+              
+    	<li><a href="login.php%3Ferror=0.html">Login</a></li>  
+            </ul>
+    <div id="maincolumn">
+<script type="text/javascript">
+
+$(document).ready(function(){	
+	$("ul.topnav li ").mouseover(function() { //When trigger is clicked...
+		
+		//Following events are applied to the subnav itself (moving subnav up and down)
+		$(this).find("ul.subnav").show(); //Drop down the subnav on click
+
+		$(this).hover(function() {
+		}, function(){	
+			$(this).parent().find("ul.subnav").hide(); //When the mouse hovers out of the subnav, move it back up
+		});
+
+		//Following events are applied to the trigger (Hover events for the trigger)
+		}).hover(function() { 
+			$(this).addClass("subhover"); //On hover over, add class "subhover"
+		}, function(){	//On Hover Out
+			$(this).removeClass("subhover"); //On hover out, remove class "subhover"
+	});
+	
+	$(".subnav li ").mouseover(function() { //When trigger is clicked...
+		
+		//Following events are applied to the subnav itself (moving subnav up and down)
+		$(this).find("ul.subsubnav").show(); //Drop down the subnav on click
+
+		$(this).hover(function() {
+		}, function(){	
+			$(this).parent().find("ul.subsubnav").hide(); //When the mouse hovers out of the subnav, move it back up
+		});
+
+		//Following events are applied to the trigger (Hover events for the trigger)
+		}).hover(function() { 
+			$(this).addClass("subhover"); //On hover over, add class "subhover"
+		}, function(){	//On Hover Out
+			$(this).removeClass("subhover"); //On hover out, remove class "subhover"
+	});
+	
+	$("#nav-dropdown").click(function(){
+		if($("#nav-main").css("display") == "none"){
+			$("#nav-main").slideDown(250);
+		} else{
+			$("#nav-main").slideUp(250);
+		}
+	});
+	
+	$(".nav-item").click(function(){
+		$list = $(this).next();
+		if($list.attr("class") == "nav-list"){
+			if($list.css("display") == "none"){
+				$(this).removeClass("up");
+				$(this).addClass("down");
+				$list.slideDown(250);
+			} else{
+				$(this).removeClass("down");
+				$(this).addClass("up");
+				$list.slideUp(250);
+			}
+		}
+	});
+	
+	$(".notification-link").click(function(e){
+		e.preventDefault();
+		
+		$('<div id="modal"></div>').appendTo('body')
+			.html('<div id="content"><div id="msg-form"><p>Getting notifications...</p></div></div>')
+			.dialog({
+				modal: true, title: '', zIndex: 10000, autoOpen: true,
+				width: '480', resizable: false,
+				close: function (event, ui) {
+					$(this).remove();
+				}
+			});
+		
+		$.ajax({
+		   type: "POST",
+		   url: "ajax/get-notifications.php",
+		   success: function(data)
+		   {
+				$("#modal").dialog("close");
+				$('<div id="modal"></div>').appendTo('body')
+					.html('<div id="content"><div id="msg-form">'+data+'</div></div>')
+					.dialog({
+						modal: true, title: '', zIndex: 10000, autoOpen: true,
+						width: '480', resizable: false,
+						close: function (event, ui) {
+							$(this).remove();
+						}
+					});
+					
+				var notes = $(".ui-front #msg-form .notification").length;
+				
+				$(".total-notifications").each(function(){
+					var count = parseInt($(this).html());
+					count -= notes;
+					$(this).html(count);
+				});
+				
+				document.activeElement.blur();
+		   },
+		   error: function(){
+			   $(".ui-front #msg-form").html("An error occured while getting notifications. Please refresh and try again.");
+		   }
+		});
+		
+	});
+
+});
+</script>
+
+	<h1>Rethinking Parts of Speech</h1>
+
+<div class="forumtable">
+    	<div class="forumitem">
+            <a href="forums.php.html">Forums</a> >
+            <a href="viewforum.php%3Fforum=4.html">Dragon Language Discussion</a> ><a href="viewthread.php%3Fthread=464.html" > Rethinking Parts of Speech</a>        </div>
+</div>
+<div class="forumtable">
+    <div class="forumitem">
+    	<div style="text-align:right">
+        &nbsp;<span style="font-weight:bold; padding:5px; color:#111; background:#ccc;">1</span>&nbsp;&nbsp;<a href="viewthread.php%3Fpage=2&amp;thread=464.html" >2</a>&nbsp;&nbsp;<a href="viewthread.php%3Fpage=3&amp;thread=464.html" >3</a>&nbsp;&nbsp;<a href="viewthread.php%3Fpage=4&amp;thread=464.html" >4</a>&nbsp;<a href="viewthread.php%3Fpage=2&amp;thread=464.html" >> </a><a href="viewthread.php%3Fpage=4&amp;thread=464.html" >>> </a>&nbsp;        </div>
+    </div>
+</div>
+		<a name="5334"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/oAqaFzQ.jpg" width="100" height="100"  /><br />
+                        <span id="postname5334" style="display: none"><a href="viewuser.php%3Fauthor=1.html">paarthurnax</a></span>
+                        <span id="postbody5334" style="display:none"><p><span style="font-size:24px;">The Problem</span></p><p>Nouns, pronouns, verbs, adjectives, adverbs, prepositions, conjunctions, interjections - these are the parts of speech by which we currently categorize Dovahzul. They&#39;re familiar because they&#39;re the same parts of speech to which English is held.</p><p>Identifying parts of speech is useful for knowing which words in a language can be used which way. For example, &quot;sword&quot; is a noun, so I can say, &quot;I have a sword,&quot; but I can&#39;t say &quot;I sworded the bandit.&quot; &quot;Fly&quot; is a verb, so I can say &quot;I&#39;m flying to Chicago,&quot; but I can&#39;t say, &quot;I took a fly to Chicago.&quot;</p><p>In Dovahzul we oftentimes encounter words that can be used as (what we perceive to be)&nbsp;multiple parts of speech. For example,&nbsp;<em>tinvaak</em>&nbsp;&quot;speak/speech&#39; can be both a noun (&quot;<em>aan&nbsp;pruzah tinvaak</em>&quot;) and a verb (&quot;<em>mu fent tinvaak</em>&quot;). The word&nbsp;<em>stin</em>&nbsp;&quot;free&quot;&nbsp;can be both an adjective (&quot;<em>zu&#39;u stin</em>&quot;)&nbsp;and a noun (&quot;<em>zu&#39;u lost dii stin</em>&quot;). In these cases, the way this is handled is to list in the notes, &quot;this can be the adjective &#39;free&#39; and the noun &#39;freedom&#39;,&quot; or &quot;this can be the verb &#39;to speak&#39; and the noun &#39;speech&#39;.&quot; Another possibility&nbsp;is to list each word multiple times for each English role it can fill. For example, have one entry for&nbsp;<em>stin</em>&nbsp;&#39;free&#39; as an adjective and a separate entry for&nbsp;<em>stin</em>&nbsp;&#39;freedom&#39; as a noun.</p><p>Here we see the problem -&nbsp;English&#39;s parts of speech are wholly inadequate for describing Dovahzul.</p><p>Describing&nbsp;<em>stin</em>&nbsp;as &quot;both an adjective and a noun&quot; or&nbsp;<em>tinvaak</em>&nbsp;as &quot;both an verb and a noun&quot; does the language a great disservice. Internally, the word&nbsp;<em>stin</em>&nbsp;is just&nbsp;<em>stin</em>. The word&nbsp;<em>tinvaak</em>&nbsp;is just&nbsp;<em>tinvaak</em>.&nbsp;<em>Mul&nbsp;</em>in the sentence&nbsp;<em>rok los mul</em>&nbsp;&quot;he is strong&quot; is the same&nbsp;<em>mul</em>&nbsp;in&nbsp;<em>rok lot mul</em>&nbsp;&quot;his great strength.&quot; They shouldn&#39;t be classified as different words because &quot;strong&quot; and &quot;strength&quot; are different words in English.</p><p><span style="font-size:24px;">The Solution</span></p><p>How do we proceed? We analyze the language and identify new parts of speech to describe Dovahzul. For example, if&nbsp;<em>stin</em>&nbsp;and&nbsp;<em>mul</em>&nbsp;can both be used as English adjectives (&quot;free&quot; / &quot;strong&quot;) and English nouns (&quot;freedom&quot; / &quot;strength&quot;), then we devise a new part of speech that can be used this way.</p><p>Below is a list of possible parts of speech with tentative names:</p><blockquote><p><span style="font-size:18px;">Strong Verb</span></p><p>Strong verbs are used in the same way as an English verb and an English noun that means &ldquo;the act of {verb}.&rdquo; Strong verbs are the default behavior of verbs unless a canon noun is explicitly stated.</p><p>Examples: <em>tinvaak, nir, krif, rel, grah</em>.</p></blockquote><blockquote><p><span style="font-size:18px;">Weak Verb</span></p><p>Weak verbs are only used in the same way as an English verb. It has a separate noun that means &ldquo;the act of {verb}.&rdquo; Rare in comparison to strong verbs.</p><p>Examples: <em>dir, aam</em>. These have specified nouns <em>dinok</em> and <em>ahmik</em>.</p></blockquote><blockquote><p><span style="font-size:18px;">Noun</span></p><p>Dovahzul nouns are used only like an English noun.</p><p>Examples: <em>dovah, zahkrii, tiid, strunmah</em>.</p></blockquote><blockquote><p><span style="font-size:18px;">Strong Adjective</span></p><p>Strong adjectives are used the same way as an English adjective and an English noun that means &ldquo;the quality of being {adjective}.&rdquo; Both strong and weak adjectives can also be used in the same way as English adverbs, specifically <em>&ndash;ly</em> adverbs. Strong adjectives are the default behavior of adjectives unless a canon noun is explicitly stated.</p><p>Examples: <em>stin, mul, boziik.</em></p></blockquote><blockquote><p><span style="font-size:18px;">Weak Adjective</span></p><p>Weak adjectives are used the same way as an English adjective, with a separate noun that means &ldquo;the quality of being {adjective}.&rdquo; Both strong and weak adjectives can also be used in the same way as English adverbs, specifically <em>&ndash;ly</em> adverbs.</p><p>Examples: <em>vul, kras, hevno, munax</em>. These have specified nouns <em>vulom, krasaar, hevnoraak</em>, and <em>nax</em>.</p></blockquote><p><span style="font-size:24px;">What does this change?</span></p><p>The main purpose of this is reorganization, classifying Dovahzul words using parts of speech designed for the language rather than classifying them according to the parts of speech of a different language.</p><p>In addition this also expands the usefulness of all words. For example, sahlo &ldquo;weak,&rdquo; according to these parts of speech, could then be used in the same way as the English words &ldquo;weakness&rdquo; and &ldquo;weakly.&rdquo;</p><p>What are now multiple words would be condensed into one. Specifically:</p><ul><li>Most -tion words like &ldquo;action,&rdquo; &ldquo;division,&rdquo; or &ldquo;execution&rdquo; would be condensed into their respective strong verbs; &ldquo;to act / action,&rdquo; &ldquo;to divide / division,&rdquo; &ldquo;to execute / execution.&rdquo;</li><li>Most -ness words like &ldquo;hotness&rdquo; or &ldquo;sharpness&rdquo; would be condensed into their respective strong adjectives; &ldquo;hot / heat / hotness,&rdquo; &ldquo;sharp / sharpness.&rdquo;</li><li>All adjectives would be usable as adverbs. Instead of needing to say phrases such as &ldquo;with truth&rdquo; or &ldquo;with courage,&rdquo; vahzah and krin could be used to mean &ldquo;truly&rdquo; and &ldquo;courageously.&rdquo;</li><li>Strong verbs and strong adjectives won&rsquo;t need separate dictionary entries that equate to separate English parts of speech. This saves a lot of time, and no longer requires &ldquo;can be used as a noun or a verb&rdquo; to be specified in the word notes. You will be able to tell at a glance which words can be used as both nouns and verbs, or both nouns and adjectives, without having to memorize which can do this.</li></ul></span>
+                        <a href="viewuser.php%3Fauthor=1.html">paarthurnax</a>
+							<br/><span style="color:#e8a523; font-size:12px;">Administrator</span><br/><span style="font-size:12px;">June 30, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p><span style="font-size:24px;">The Problem</span></p><p>Nouns, pronouns, verbs, adjectives, adverbs, prepositions, conjunctions, interjections - these are the parts of speech by which we currently categorize Dovahzul. They&#39;re familiar because they&#39;re the same parts of speech to which English is held.</p><p>Identifying parts of speech is useful for knowing which words in a language can be used which way. For example, &quot;sword&quot; is a noun, so I can say, &quot;I have a sword,&quot; but I can&#39;t say &quot;I sworded the bandit.&quot; &quot;Fly&quot; is a verb, so I can say &quot;I&#39;m flying to Chicago,&quot; but I can&#39;t say, &quot;I took a fly to Chicago.&quot;</p><p>In Dovahzul we oftentimes encounter words that can be used as (what we perceive to be)&nbsp;multiple parts of speech. For example,&nbsp;<em>tinvaak</em>&nbsp;&quot;speak/speech&#39; can be both a noun (&quot;<em>aan&nbsp;pruzah tinvaak</em>&quot;) and a verb (&quot;<em>mu fent tinvaak</em>&quot;). The word&nbsp;<em>stin</em>&nbsp;&quot;free&quot;&nbsp;can be both an adjective (&quot;<em>zu&#39;u stin</em>&quot;)&nbsp;and a noun (&quot;<em>zu&#39;u lost dii stin</em>&quot;). In these cases, the way this is handled is to list in the notes, &quot;this can be the adjective &#39;free&#39; and the noun &#39;freedom&#39;,&quot; or &quot;this can be the verb &#39;to speak&#39; and the noun &#39;speech&#39;.&quot; Another possibility&nbsp;is to list each word multiple times for each English role it can fill. For example, have one entry for&nbsp;<em>stin</em>&nbsp;&#39;free&#39; as an adjective and a separate entry for&nbsp;<em>stin</em>&nbsp;&#39;freedom&#39; as a noun.</p><p>Here we see the problem -&nbsp;English&#39;s parts of speech are wholly inadequate for describing Dovahzul.</p><p>Describing&nbsp;<em>stin</em>&nbsp;as &quot;both an adjective and a noun&quot; or&nbsp;<em>tinvaak</em>&nbsp;as &quot;both an verb and a noun&quot; does the language a great disservice. Internally, the word&nbsp;<em>stin</em>&nbsp;is just&nbsp;<em>stin</em>. The word&nbsp;<em>tinvaak</em>&nbsp;is just&nbsp;<em>tinvaak</em>.&nbsp;<em>Mul&nbsp;</em>in the sentence&nbsp;<em>rok los mul</em>&nbsp;&quot;he is strong&quot; is the same&nbsp;<em>mul</em>&nbsp;in&nbsp;<em>rok lot mul</em>&nbsp;&quot;his great strength.&quot; They shouldn&#39;t be classified as different words because &quot;strong&quot; and &quot;strength&quot; are different words in English.</p><p><span style="font-size:24px;">The Solution</span></p><p>How do we proceed? We analyze the language and identify new parts of speech to describe Dovahzul. For example, if&nbsp;<em>stin</em>&nbsp;and&nbsp;<em>mul</em>&nbsp;can both be used as English adjectives (&quot;free&quot; / &quot;strong&quot;) and English nouns (&quot;freedom&quot; / &quot;strength&quot;), then we devise a new part of speech that can be used this way.</p><p>Below is a list of possible parts of speech with tentative names:</p><blockquote><p><span style="font-size:18px;">Strong Verb</span></p><p>Strong verbs are used in the same way as an English verb and an English noun that means &ldquo;the act of {verb}.&rdquo; Strong verbs are the default behavior of verbs unless a canon noun is explicitly stated.</p><p>Examples: <em>tinvaak, nir, krif, rel, grah</em>.</p></blockquote><blockquote><p><span style="font-size:18px;">Weak Verb</span></p><p>Weak verbs are only used in the same way as an English verb. It has a separate noun that means &ldquo;the act of {verb}.&rdquo; Rare in comparison to strong verbs.</p><p>Examples: <em>dir, aam</em>. These have specified nouns <em>dinok</em> and <em>ahmik</em>.</p></blockquote><blockquote><p><span style="font-size:18px;">Noun</span></p><p>Dovahzul nouns are used only like an English noun.</p><p>Examples: <em>dovah, zahkrii, tiid, strunmah</em>.</p></blockquote><blockquote><p><span style="font-size:18px;">Strong Adjective</span></p><p>Strong adjectives are used the same way as an English adjective and an English noun that means &ldquo;the quality of being {adjective}.&rdquo; Both strong and weak adjectives can also be used in the same way as English adverbs, specifically <em>&ndash;ly</em> adverbs. Strong adjectives are the default behavior of adjectives unless a canon noun is explicitly stated.</p><p>Examples: <em>stin, mul, boziik.</em></p></blockquote><blockquote><p><span style="font-size:18px;">Weak Adjective</span></p><p>Weak adjectives are used the same way as an English adjective, with a separate noun that means &ldquo;the quality of being {adjective}.&rdquo; Both strong and weak adjectives can also be used in the same way as English adverbs, specifically <em>&ndash;ly</em> adverbs.</p><p>Examples: <em>vul, kras, hevno, munax</em>. These have specified nouns <em>vulom, krasaar, hevnoraak</em>, and <em>nax</em>.</p></blockquote><p><span style="font-size:24px;">What does this change?</span></p><p>The main purpose of this is reorganization, classifying Dovahzul words using parts of speech designed for the language rather than classifying them according to the parts of speech of a different language.</p><p>In addition this also expands the usefulness of all words. For example, sahlo &ldquo;weak,&rdquo; according to these parts of speech, could then be used in the same way as the English words &ldquo;weakness&rdquo; and &ldquo;weakly.&rdquo;</p><p>What are now multiple words would be condensed into one. Specifically:</p><ul><li>Most -tion words like &ldquo;action,&rdquo; &ldquo;division,&rdquo; or &ldquo;execution&rdquo; would be condensed into their respective strong verbs; &ldquo;to act / action,&rdquo; &ldquo;to divide / division,&rdquo; &ldquo;to execute / execution.&rdquo;</li><li>Most -ness words like &ldquo;hotness&rdquo; or &ldquo;sharpness&rdquo; would be condensed into their respective strong adjectives; &ldquo;hot / heat / hotness,&rdquo; &ldquo;sharp / sharpness.&rdquo;</li><li>All adjectives would be usable as adverbs. Instead of needing to say phrases such as &ldquo;with truth&rdquo; or &ldquo;with courage,&rdquo; vahzah and krin could be used to mean &ldquo;truly&rdquo; and &ldquo;courageously.&rdquo;</li><li>Strong verbs and strong adjectives won&rsquo;t need separate dictionary entries that equate to separate English parts of speech. This saves a lot of time, and no longer requires &ldquo;can be used as a noun or a verb&rdquo; to be specified in the word notes. You will be able to tell at a glance which words can be used as both nouns and verbs, or both nouns and adjectives, without having to memorize which can do this.</li></ul>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/oAqaFzQ.jpg" />
+                            <div>by paarthurnax</div>
+                        </a>
+                        <div>June 30, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p><span style="font-size:24px;">The Problem</span></p><p>Nouns, pronouns, verbs, adjectives, adverbs, prepositions, conjunctions, interjections - these are the parts of speech by which we currently categorize Dovahzul. They&#39;re familiar because they&#39;re the same parts of speech to which English is held.</p><p>Identifying parts of speech is useful for knowing which words in a language can be used which way. For example, &quot;sword&quot; is a noun, so I can say, &quot;I have a sword,&quot; but I can&#39;t say &quot;I sworded the bandit.&quot; &quot;Fly&quot; is a verb, so I can say &quot;I&#39;m flying to Chicago,&quot; but I can&#39;t say, &quot;I took a fly to Chicago.&quot;</p><p>In Dovahzul we oftentimes encounter words that can be used as (what we perceive to be)&nbsp;multiple parts of speech. For example,&nbsp;<em>tinvaak</em>&nbsp;&quot;speak/speech&#39; can be both a noun (&quot;<em>aan&nbsp;pruzah tinvaak</em>&quot;) and a verb (&quot;<em>mu fent tinvaak</em>&quot;). The word&nbsp;<em>stin</em>&nbsp;&quot;free&quot;&nbsp;can be both an adjective (&quot;<em>zu&#39;u stin</em>&quot;)&nbsp;and a noun (&quot;<em>zu&#39;u lost dii stin</em>&quot;). In these cases, the way this is handled is to list in the notes, &quot;this can be the adjective &#39;free&#39; and the noun &#39;freedom&#39;,&quot; or &quot;this can be the verb &#39;to speak&#39; and the noun &#39;speech&#39;.&quot; Another possibility&nbsp;is to list each word multiple times for each English role it can fill. For example, have one entry for&nbsp;<em>stin</em>&nbsp;&#39;free&#39; as an adjective and a separate entry for&nbsp;<em>stin</em>&nbsp;&#39;freedom&#39; as a noun.</p><p>Here we see the problem -&nbsp;English&#39;s parts of speech are wholly inadequate for describing Dovahzul.</p><p>Describing&nbsp;<em>stin</em>&nbsp;as &quot;both an adjective and a noun&quot; or&nbsp;<em>tinvaak</em>&nbsp;as &quot;both an verb and a noun&quot; does the language a great disservice. Internally, the word&nbsp;<em>stin</em>&nbsp;is just&nbsp;<em>stin</em>. The word&nbsp;<em>tinvaak</em>&nbsp;is just&nbsp;<em>tinvaak</em>.&nbsp;<em>Mul&nbsp;</em>in the sentence&nbsp;<em>rok los mul</em>&nbsp;&quot;he is strong&quot; is the same&nbsp;<em>mul</em>&nbsp;in&nbsp;<em>rok lot mul</em>&nbsp;&quot;his great strength.&quot; They shouldn&#39;t be classified as different words because &quot;strong&quot; and &quot;strength&quot; are different words in English.</p><p><span style="font-size:24px;">The Solution</span></p><p>How do we proceed? We analyze the language and identify new parts of speech to describe Dovahzul. For example, if&nbsp;<em>stin</em>&nbsp;and&nbsp;<em>mul</em>&nbsp;can both be used as English adjectives (&quot;free&quot; / &quot;strong&quot;) and English nouns (&quot;freedom&quot; / &quot;strength&quot;), then we devise a new part of speech that can be used this way.</p><p>Below is a list of possible parts of speech with tentative names:</p><blockquote><p><span style="font-size:18px;">Strong Verb</span></p><p>Strong verbs are used in the same way as an English verb and an English noun that means &ldquo;the act of {verb}.&rdquo; Strong verbs are the default behavior of verbs unless a canon noun is explicitly stated.</p><p>Examples: <em>tinvaak, nir, krif, rel, grah</em>.</p></blockquote><blockquote><p><span style="font-size:18px;">Weak Verb</span></p><p>Weak verbs are only used in the same way as an English verb. It has a separate noun that means &ldquo;the act of {verb}.&rdquo; Rare in comparison to strong verbs.</p><p>Examples: <em>dir, aam</em>. These have specified nouns <em>dinok</em> and <em>ahmik</em>.</p></blockquote><blockquote><p><span style="font-size:18px;">Noun</span></p><p>Dovahzul nouns are used only like an English noun.</p><p>Examples: <em>dovah, zahkrii, tiid, strunmah</em>.</p></blockquote><blockquote><p><span style="font-size:18px;">Strong Adjective</span></p><p>Strong adjectives are used the same way as an English adjective and an English noun that means &ldquo;the quality of being {adjective}.&rdquo; Both strong and weak adjectives can also be used in the same way as English adverbs, specifically <em>&ndash;ly</em> adverbs. Strong adjectives are the default behavior of adjectives unless a canon noun is explicitly stated.</p><p>Examples: <em>stin, mul, boziik.</em></p></blockquote><blockquote><p><span style="font-size:18px;">Weak Adjective</span></p><p>Weak adjectives are used the same way as an English adjective, with a separate noun that means &ldquo;the quality of being {adjective}.&rdquo; Both strong and weak adjectives can also be used in the same way as English adverbs, specifically <em>&ndash;ly</em> adverbs.</p><p>Examples: <em>vul, kras, hevno, munax</em>. These have specified nouns <em>vulom, krasaar, hevnoraak</em>, and <em>nax</em>.</p></blockquote><p><span style="font-size:24px;">What does this change?</span></p><p>The main purpose of this is reorganization, classifying Dovahzul words using parts of speech designed for the language rather than classifying them according to the parts of speech of a different language.</p><p>In addition this also expands the usefulness of all words. For example, sahlo &ldquo;weak,&rdquo; according to these parts of speech, could then be used in the same way as the English words &ldquo;weakness&rdquo; and &ldquo;weakly.&rdquo;</p><p>What are now multiple words would be condensed into one. Specifically:</p><ul><li>Most -tion words like &ldquo;action,&rdquo; &ldquo;division,&rdquo; or &ldquo;execution&rdquo; would be condensed into their respective strong verbs; &ldquo;to act / action,&rdquo; &ldquo;to divide / division,&rdquo; &ldquo;to execute / execution.&rdquo;</li><li>Most -ness words like &ldquo;hotness&rdquo; or &ldquo;sharpness&rdquo; would be condensed into their respective strong adjectives; &ldquo;hot / heat / hotness,&rdquo; &ldquo;sharp / sharpness.&rdquo;</li><li>All adjectives would be usable as adverbs. Instead of needing to say phrases such as &ldquo;with truth&rdquo; or &ldquo;with courage,&rdquo; vahzah and krin could be used to mean &ldquo;truly&rdquo; and &ldquo;courageously.&rdquo;</li><li>Strong verbs and strong adjectives won&rsquo;t need separate dictionary entries that equate to separate English parts of speech. This saves a lot of time, and no longer requires &ldquo;can be used as a noun or a verb&rdquo; to be specified in the word notes. You will be able to tell at a glance which words can be used as both nouns and verbs, or both nouns and adjectives, without having to memorize which can do this.</li></ul>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="5339"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/profiles/hiith_140302_1818_59.jpg" width="100" height="100"  /><br />
+                        <span id="postname5339" style="display: none"><a href="viewuser.php%3Fauthor=1123.html">hiith</a></span>
+                        <span id="postbody5339" style="display:none"><p>I think that classifying something as a &quot;weak&quot; or &quot;strong&quot; part of speech would be really hard to understand. Saying that something is &quot;both a noun and a verb&quot; is easy to understand, and I have no idea how this could be a disservice. It&#39;s all one word, we understand that. Practice would make this concept clearer, but changing the description would not, as I believe it. I don&#39;t see why you can&#39;t have it under one word and then describe it as multiple parts of speech.</p></span>
+                        <a href="viewuser.php%3Fauthor=1123.html">hiith</a>
+							<br/><span style="font-size:12px;">June 30, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>I think that classifying something as a &quot;weak&quot; or &quot;strong&quot; part of speech would be really hard to understand. Saying that something is &quot;both a noun and a verb&quot; is easy to understand, and I have no idea how this could be a disservice. It&#39;s all one word, we understand that. Practice would make this concept clearer, but changing the description would not, as I believe it. I don&#39;t see why you can&#39;t have it under one word and then describe it as multiple parts of speech.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1123.html">
+                            <img class="thread-preview-img" src="http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/profiles/hiith_140302_1818_59.jpg" />
+                            <div>by hiith</div>
+                        </a>
+                        <div>June 30, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>I think that classifying something as a &quot;weak&quot; or &quot;strong&quot; part of speech would be really hard to understand. Saying that something is &quot;both a noun and a verb&quot; is easy to understand, and I have no idea how this could be a disservice. It&#39;s all one word, we understand that. Practice would make this concept clearer, but changing the description would not, as I believe it. I don&#39;t see why you can&#39;t have it under one word and then describe it as multiple parts of speech.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="5346"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/oAqaFzQ.jpg" width="100" height="100"  /><br />
+                        <span id="postname5346" style="display: none"><a href="viewuser.php%3Fauthor=1.html">paarthurnax</a></span>
+                        <span id="postbody5346" style="display:none"><p>It&#39;s mostly a technical and organizational point, primarily in response to <a href="viewthread.php%3Fthread=453.html">this common problem</a>.&nbsp;Here&#39;s the difference between current dictionary entries and dictionary entries using the above terminology:</p><blockquote><p>Kriivah (<em>verb</em>) murder.&nbsp;<em>Noun or verb</em>.</p></blockquote><blockquote><p>Kriivah (<em>strong verb</em>) murder.</p></blockquote><p>It will require people to learn what a &quot;strong verb&quot; is but it leaves no ambiguity to how a word can be used. With so many words that can be used as nouns and verb, or adjectives and nouns, it&#39;s not really practical to just keep listing it in the word notes, which aren&#39;t visible from the main dictionary page.</p><p>Another example:</p><blockquote><p>Stin (<em>adjective</em>) Free.</p><p>Stin (<em>noun</em>) Freedom.</p></blockquote><blockquote><p>Stin (<em>strong adjective</em>) Free / Freedom.</p></blockquote><p>Words that may have separate entries can be condensed into one.</p><p>It&#39;s something that will take some learning but is a much better fit for the language than trying to keep everything according to nouns, verbs, and adjectives in the traditional sense. If someone were to ask, why can&nbsp;<em>stin&nbsp;</em>be used like an adjective and a noun, or why can&nbsp;<em>tinvaak</em> be used like both a verb and a noun, this gives a concrete answer that is internal to the language.</p></span>
+                        <a href="viewuser.php%3Fauthor=1.html">paarthurnax</a>
+							<br/><span style="color:#e8a523; font-size:12px;">Administrator</span><br/><span style="font-size:12px;">June 30, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>It&#39;s mostly a technical and organizational point, primarily in response to <a href="viewthread.php%3Fthread=453.html">this common problem</a>.&nbsp;Here&#39;s the difference between current dictionary entries and dictionary entries using the above terminology:</p><blockquote><p>Kriivah (<em>verb</em>) murder.&nbsp;<em>Noun or verb</em>.</p></blockquote><blockquote><p>Kriivah (<em>strong verb</em>) murder.</p></blockquote><p>It will require people to learn what a &quot;strong verb&quot; is but it leaves no ambiguity to how a word can be used. With so many words that can be used as nouns and verb, or adjectives and nouns, it&#39;s not really practical to just keep listing it in the word notes, which aren&#39;t visible from the main dictionary page.</p><p>Another example:</p><blockquote><p>Stin (<em>adjective</em>) Free.</p><p>Stin (<em>noun</em>) Freedom.</p></blockquote><blockquote><p>Stin (<em>strong adjective</em>) Free / Freedom.</p></blockquote><p>Words that may have separate entries can be condensed into one.</p><p>It&#39;s something that will take some learning but is a much better fit for the language than trying to keep everything according to nouns, verbs, and adjectives in the traditional sense. If someone were to ask, why can&nbsp;<em>stin&nbsp;</em>be used like an adjective and a noun, or why can&nbsp;<em>tinvaak</em> be used like both a verb and a noun, this gives a concrete answer that is internal to the language.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/oAqaFzQ.jpg" />
+                            <div>by paarthurnax</div>
+                        </a>
+                        <div>June 30, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>It&#39;s mostly a technical and organizational point, primarily in response to <a href="viewthread.php%3Fthread=453.html">this common problem</a>.&nbsp;Here&#39;s the difference between current dictionary entries and dictionary entries using the above terminology:</p><blockquote><p>Kriivah (<em>verb</em>) murder.&nbsp;<em>Noun or verb</em>.</p></blockquote><blockquote><p>Kriivah (<em>strong verb</em>) murder.</p></blockquote><p>It will require people to learn what a &quot;strong verb&quot; is but it leaves no ambiguity to how a word can be used. With so many words that can be used as nouns and verb, or adjectives and nouns, it&#39;s not really practical to just keep listing it in the word notes, which aren&#39;t visible from the main dictionary page.</p><p>Another example:</p><blockquote><p>Stin (<em>adjective</em>) Free.</p><p>Stin (<em>noun</em>) Freedom.</p></blockquote><blockquote><p>Stin (<em>strong adjective</em>) Free / Freedom.</p></blockquote><p>Words that may have separate entries can be condensed into one.</p><p>It&#39;s something that will take some learning but is a much better fit for the language than trying to keep everything according to nouns, verbs, and adjectives in the traditional sense. If someone were to ask, why can&nbsp;<em>stin&nbsp;</em>be used like an adjective and a noun, or why can&nbsp;<em>tinvaak</em> be used like both a verb and a noun, this gives a concrete answer that is internal to the language.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="5348"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/profiles/hiith_140302_1818_59.jpg" width="100" height="100"  /><br />
+                        <span id="postname5348" style="display: none"><a href="viewuser.php%3Fauthor=1123.html">hiith</a></span>
+                        <span id="postbody5348" style="display:none"><p>Okay. mindoraan. But what about listing it as &quot;noun-verb&quot; or &quot;adjective-noun&quot; in the stead of strong adjective/verb?</p></span>
+                        <a href="viewuser.php%3Fauthor=1123.html">hiith</a>
+							<br/><span style="font-size:12px;">June 30, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Okay. mindoraan. But what about listing it as &quot;noun-verb&quot; or &quot;adjective-noun&quot; in the stead of strong adjective/verb?</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1123.html">
+                            <img class="thread-preview-img" src="http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/profiles/hiith_140302_1818_59.jpg" />
+                            <div>by hiith</div>
+                        </a>
+                        <div>June 30, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Okay. mindoraan. But what about listing it as &quot;noun-verb&quot; or &quot;adjective-noun&quot; in the stead of strong adjective/verb?</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="5350"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/oAqaFzQ.jpg" width="100" height="100"  /><br />
+                        <span id="postname5350" style="display: none"><a href="viewuser.php%3Fauthor=1.html">paarthurnax</a></span>
+                        <span id="postbody5350" style="display:none"><p>Sure, we could do that too. The above naming is tentative. &nbsp;Another idea I had was &quot;high/low verb&quot; and &quot;high/low adjective,&quot; trying to think of a way dragons would think about these concepts, if they did.</p></span>
+                        <a href="viewuser.php%3Fauthor=1.html">paarthurnax</a>
+							<br/><span style="color:#e8a523; font-size:12px;">Administrator</span><br/><span style="font-size:12px;">June 30, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Sure, we could do that too. The above naming is tentative. &nbsp;Another idea I had was &quot;high/low verb&quot; and &quot;high/low adjective,&quot; trying to think of a way dragons would think about these concepts, if they did.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/oAqaFzQ.jpg" />
+                            <div>by paarthurnax</div>
+                        </a>
+                        <div>June 30, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Sure, we could do that too. The above naming is tentative. &nbsp;Another idea I had was &quot;high/low verb&quot; and &quot;high/low adjective,&quot; trying to think of a way dragons would think about these concepts, if they did.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="5507"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/34y6IN2.png" width="100" height="100"  /><br />
+                        <span id="postname5507" style="display: none"><a href="viewuser.php%3Fauthor=1453.html">Foduiiz</a></span>
+                        <span id="postbody5507" style="display:none"><p>I am in favor of this change, definitely. Makes much sense.&nbsp;</p><p>Perhaps these word classes would be easier to learn if they had more memorable&nbsp;relatable-to names:</p><ul><li>Strong verb&nbsp;could be &quot;nerb&quot;&nbsp;as in &quot;noun-verb&quot; (alt.&nbsp;&quot;voun&quot;)</li><li>Weak verb&nbsp;can remain&nbsp;as &quot;verb&quot;</li><li>Strong adjective can be &quot;adjverb&quot; or &quot;adjad&quot; or something</li><li>Weak adjective can&nbsp;remain as &quot;adjective&quot;</li></ul></span>
+                        <a href="viewuser.php%3Fauthor=1453.html">Foduiiz</a>
+							<br/><span style="font-size:12px;">July 3, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>I am in favor of this change, definitely. Makes much sense.&nbsp;</p><p>Perhaps these word classes would be easier to learn if they had more memorable&nbsp;relatable-to names:</p><ul><li>Strong verb&nbsp;could be &quot;nerb&quot;&nbsp;as in &quot;noun-verb&quot; (alt.&nbsp;&quot;voun&quot;)</li><li>Weak verb&nbsp;can remain&nbsp;as &quot;verb&quot;</li><li>Strong adjective can be &quot;adjverb&quot; or &quot;adjad&quot; or something</li><li>Weak adjective can&nbsp;remain as &quot;adjective&quot;</li></ul>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1453.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/34y6IN2.png" />
+                            <div>by Foduiiz</div>
+                        </a>
+                        <div>July 3, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>I am in favor of this change, definitely. Makes much sense.&nbsp;</p><p>Perhaps these word classes would be easier to learn if they had more memorable&nbsp;relatable-to names:</p><ul><li>Strong verb&nbsp;could be &quot;nerb&quot;&nbsp;as in &quot;noun-verb&quot; (alt.&nbsp;&quot;voun&quot;)</li><li>Weak verb&nbsp;can remain&nbsp;as &quot;verb&quot;</li><li>Strong adjective can be &quot;adjverb&quot; or &quot;adjad&quot; or something</li><li>Weak adjective can&nbsp;remain as &quot;adjective&quot;</li></ul>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="8064"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="https://31.media.tumblr.com/f547333fe87a8a1f2310e3cef2e288b1/tumblr_mxofw7CrWo1rse8rro1_100.jpg" width="100" height="100"  /><br />
+                        <span id="postname8064" style="display: none"><a href="viewuser.php%3Fauthor=772.html">Aaliizah</a></span>
+                        <span id="postbody8064" style="display:none"><p>I know this is an older post, but&nbsp;I feel like it didn&#39;t get the reception it deserves, so I&#39;m bringing it back in hopes that people just didn&#39;t see it.</p><p>I absolutely love this idea. It would really help us&nbsp;understand the concept and fundamentals&nbsp;of the language itself rather than seeing it as a word-for-word code for English. What a lot of people don&#39;t realize is that, while heavily based on English, Dovahzul is its own language. Literal translations from Dovahzul to English don&#39;t make perfect sense and really aren&#39;t supposed to. Dovahzul is much more abstract and flexible; trying to shove dragon words into English molds is a disservice to the language.</p><p>I think that if we classify these new parts of speech with names&nbsp;like &quot;noun-adjective&quot; or something like that, the problem won&#39;t be fixed because we&#39;ll still be confining the words to parts of speech that we (mostly) English speakers are familiar with. We&#39;ll be thinking &quot;this word is both a noun and an adjective&quot; rather than thinking &quot;this word can both be a thing and describe a thing.&quot;&nbsp;By adding in a&nbsp;<em>dovah</em>&nbsp;concept, we come closer to understanding the language as the&nbsp;they&nbsp;do.</p><p>I actually really like the names that paarthurnax has come up with for the new parts of speech. Since strength and power are such important elements of dragon culture (especially in the Word department), it would make sense for them to label words according to their strength.</p><p>I know that this&nbsp;would mean some learning and rethinking, but isn&#39;t learning what we&#39;re all here for?</p></span>
+                        <a href="viewuser.php%3Fauthor=772.html">Aaliizah</a>
+							<br/><span style="font-size:12px;">September 10, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>I know this is an older post, but&nbsp;I feel like it didn&#39;t get the reception it deserves, so I&#39;m bringing it back in hopes that people just didn&#39;t see it.</p><p>I absolutely love this idea. It would really help us&nbsp;understand the concept and fundamentals&nbsp;of the language itself rather than seeing it as a word-for-word code for English. What a lot of people don&#39;t realize is that, while heavily based on English, Dovahzul is its own language. Literal translations from Dovahzul to English don&#39;t make perfect sense and really aren&#39;t supposed to. Dovahzul is much more abstract and flexible; trying to shove dragon words into English molds is a disservice to the language.</p><p>I think that if we classify these new parts of speech with names&nbsp;like &quot;noun-adjective&quot; or something like that, the problem won&#39;t be fixed because we&#39;ll still be confining the words to parts of speech that we (mostly) English speakers are familiar with. We&#39;ll be thinking &quot;this word is both a noun and an adjective&quot; rather than thinking &quot;this word can both be a thing and describe a thing.&quot;&nbsp;By adding in a&nbsp;<em>dovah</em>&nbsp;concept, we come closer to understanding the language as the&nbsp;they&nbsp;do.</p><p>I actually really like the names that paarthurnax has come up with for the new parts of speech. Since strength and power are such important elements of dragon culture (especially in the Word department), it would make sense for them to label words according to their strength.</p><p>I know that this&nbsp;would mean some learning and rethinking, but isn&#39;t learning what we&#39;re all here for?</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=772.html">
+                            <img class="thread-preview-img" src="https://31.media.tumblr.com/f547333fe87a8a1f2310e3cef2e288b1/tumblr_mxofw7CrWo1rse8rro1_100.jpg" />
+                            <div>by Aaliizah</div>
+                        </a>
+                        <div>September 10, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>I know this is an older post, but&nbsp;I feel like it didn&#39;t get the reception it deserves, so I&#39;m bringing it back in hopes that people just didn&#39;t see it.</p><p>I absolutely love this idea. It would really help us&nbsp;understand the concept and fundamentals&nbsp;of the language itself rather than seeing it as a word-for-word code for English. What a lot of people don&#39;t realize is that, while heavily based on English, Dovahzul is its own language. Literal translations from Dovahzul to English don&#39;t make perfect sense and really aren&#39;t supposed to. Dovahzul is much more abstract and flexible; trying to shove dragon words into English molds is a disservice to the language.</p><p>I think that if we classify these new parts of speech with names&nbsp;like &quot;noun-adjective&quot; or something like that, the problem won&#39;t be fixed because we&#39;ll still be confining the words to parts of speech that we (mostly) English speakers are familiar with. We&#39;ll be thinking &quot;this word is both a noun and an adjective&quot; rather than thinking &quot;this word can both be a thing and describe a thing.&quot;&nbsp;By adding in a&nbsp;<em>dovah</em>&nbsp;concept, we come closer to understanding the language as the&nbsp;they&nbsp;do.</p><p>I actually really like the names that paarthurnax has come up with for the new parts of speech. Since strength and power are such important elements of dragon culture (especially in the Word department), it would make sense for them to label words according to their strength.</p><p>I know that this&nbsp;would mean some learning and rethinking, but isn&#39;t learning what we&#39;re all here for?</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="8068"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/5qXHJcO.jpg" width="100" height="100"  /><br />
+                        <span id="postname8068" style="display: none"><a href="viewuser.php%3Fauthor=727.html">Loniizrath</a></span>
+                        <span id="postbody8068" style="display:none"><p>I like the strong and weak names. They&nbsp;make&nbsp;enough sense in context, and they sound like real grammar terms, at least more so than noun-adjective.</p></span>
+                        <a href="viewuser.php%3Fauthor=727.html">Loniizrath</a>
+							<br/><span style="font-size:12px;">September 11, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>I like the strong and weak names. They&nbsp;make&nbsp;enough sense in context, and they sound like real grammar terms, at least more so than noun-adjective.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=727.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/5qXHJcO.jpg" />
+                            <div>by Loniizrath</div>
+                        </a>
+                        <div>September 11, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>I like the strong and weak names. They&nbsp;make&nbsp;enough sense in context, and they sound like real grammar terms, at least more so than noun-adjective.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="8070"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/oAqaFzQ.jpg" width="100" height="100"  /><br />
+                        <span id="postname8070" style="display: none"><a href="viewuser.php%3Fauthor=1.html">paarthurnax</a></span>
+                        <span id="postbody8070" style="display:none"><p>Thanks for the comments! This is an idea I&#39;m personally very fond of, and I&#39;d really like to move forward with it at some point. I&#39;m grateful for the support! &quot;Strong&quot; and &quot;weak&quot; are my preferred terms too, and they are&nbsp;<a href="https://en.wikipedia.org/wiki/Strong_inflection">actual linguistic terms</a>. It&#39;s just a bonus that they fit the language so well.</p><p>I really agree with everything you&#39;ve said, Aaliizah. I have the same thoughts about the language as you do.</p></span>
+                        <a href="viewuser.php%3Fauthor=1.html">paarthurnax</a>
+							<br/><span style="color:#e8a523; font-size:12px;">Administrator</span><br/><span style="font-size:12px;">September 11, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Thanks for the comments! This is an idea I&#39;m personally very fond of, and I&#39;d really like to move forward with it at some point. I&#39;m grateful for the support! &quot;Strong&quot; and &quot;weak&quot; are my preferred terms too, and they are&nbsp;<a href="https://en.wikipedia.org/wiki/Strong_inflection">actual linguistic terms</a>. It&#39;s just a bonus that they fit the language so well.</p><p>I really agree with everything you&#39;ve said, Aaliizah. I have the same thoughts about the language as you do.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/oAqaFzQ.jpg" />
+                            <div>by paarthurnax</div>
+                        </a>
+                        <div>September 11, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Thanks for the comments! This is an idea I&#39;m personally very fond of, and I&#39;d really like to move forward with it at some point. I&#39;m grateful for the support! &quot;Strong&quot; and &quot;weak&quot; are my preferred terms too, and they are&nbsp;<a href="https://en.wikipedia.org/wiki/Strong_inflection">actual linguistic terms</a>. It&#39;s just a bonus that they fit the language so well.</p><p>I really agree with everything you&#39;ve said, Aaliizah. I have the same thoughts about the language as you do.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="8073"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/34y6IN2.png" width="100" height="100"  /><br />
+                        <span id="postname8073" style="display: none"><a href="viewuser.php%3Fauthor=1453.html">Foduiiz</a></span>
+                        <span id="postbody8073" style="display:none"><p>I am in favour of this movement.&nbsp;</p></span>
+                        <a href="viewuser.php%3Fauthor=1453.html">Foduiiz</a>
+							<br/><span style="font-size:12px;">September 11, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>I am in favour of this movement.&nbsp;</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1453.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/34y6IN2.png" />
+                            <div>by Foduiiz</div>
+                        </a>
+                        <div>September 11, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>I am in favour of this movement.&nbsp;</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="8076"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="assets/images/default_avatar.jpg" width="100" height="100"  /><br />
+                        <span id="postname8076" style="display: none"><a href="viewuser.php%3Fauthor=2094.html">Sketchi Devil</a></span>
+                        <span id="postbody8076" style="display:none"><p>I lurk so much that I feel like such a butthole when I agree or give my input. I&#39;m actually very aggressively learning Dovahzul (I&#39;ve switched my phone to Runes) and so some conslidation and clarification would probably speed me along.</p><p>&nbsp;</p><p>P.S. I lurk so much because I&#39;m on here mostly when I&#39;m work and my phone does not respond well to the formatting of this site.</p></span>
+                        <a href="viewuser.php%3Fauthor=2094.html">Sketchi Devil</a>
+							<br/><span style="font-size:12px;">September 12, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>I lurk so much that I feel like such a butthole when I agree or give my input. I&#39;m actually very aggressively learning Dovahzul (I&#39;ve switched my phone to Runes) and so some conslidation and clarification would probably speed me along.</p><p>&nbsp;</p><p>P.S. I lurk so much because I&#39;m on here mostly when I&#39;m work and my phone does not respond well to the formatting of this site.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=2094.html">
+                            <img class="thread-preview-img" src="assets/images/default_avatar.jpg" />
+                            <div>by Sketchi Devil</div>
+                        </a>
+                        <div>September 12, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>I lurk so much that I feel like such a butthole when I agree or give my input. I&#39;m actually very aggressively learning Dovahzul (I&#39;ve switched my phone to Runes) and so some conslidation and clarification would probably speed me along.</p><p>&nbsp;</p><p>P.S. I lurk so much because I&#39;m on here mostly when I&#39;m work and my phone does not respond well to the formatting of this site.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="8079"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="https://31.media.tumblr.com/f547333fe87a8a1f2310e3cef2e288b1/tumblr_mxofw7CrWo1rse8rro1_100.jpg" width="100" height="100"  /><br />
+                        <span id="postname8079" style="display: none"><a href="viewuser.php%3Fauthor=772.html">Aaliizah</a></span>
+                        <span id="postbody8079" style="display:none"><blockquote><a href="viewuser.php%3Fauthor=1.html">paarthurnax</a></blockquote><p>Thank you! I really appreciate that. :) &nbsp;What makes you decide to bring any new idea into effect? Do a lot of people have to agree on it or do you&nbsp;make the decision yourself?</p><p>And Sketchi Devil, thank you for your input! Don&#39;t ever feel bad about sharing your opinion;&nbsp;that&#39;s what the forums are for! Trust me when I say that when it comes to lurking, <i>zu&#39;u thuru</i>. :P &nbsp;Seriously, this is my life.&nbsp;And&nbsp;I really admire you for&nbsp;your dedication to learning the runes. I wish I had the patience for that.</p></span>
+                        <a href="viewuser.php%3Fauthor=772.html">Aaliizah</a>
+							<br/><span style="font-size:12px;">September 12, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <blockquote><a href="viewuser.php%3Fauthor=1.html">paarthurnax</a></blockquote><p>Thank you! I really appreciate that. :) &nbsp;What makes you decide to bring any new idea into effect? Do a lot of people have to agree on it or do you&nbsp;make the decision yourself?</p><p>And Sketchi Devil, thank you for your input! Don&#39;t ever feel bad about sharing your opinion;&nbsp;that&#39;s what the forums are for! Trust me when I say that when it comes to lurking, <i>zu&#39;u thuru</i>. :P &nbsp;Seriously, this is my life.&nbsp;And&nbsp;I really admire you for&nbsp;your dedication to learning the runes. I wish I had the patience for that.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=772.html">
+                            <img class="thread-preview-img" src="https://31.media.tumblr.com/f547333fe87a8a1f2310e3cef2e288b1/tumblr_mxofw7CrWo1rse8rro1_100.jpg" />
+                            <div>by Aaliizah</div>
+                        </a>
+                        <div>September 12, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <blockquote><a href="viewuser.php%3Fauthor=1.html">paarthurnax</a></blockquote><p>Thank you! I really appreciate that. :) &nbsp;What makes you decide to bring any new idea into effect? Do a lot of people have to agree on it or do you&nbsp;make the decision yourself?</p><p>And Sketchi Devil, thank you for your input! Don&#39;t ever feel bad about sharing your opinion;&nbsp;that&#39;s what the forums are for! Trust me when I say that when it comes to lurking, <i>zu&#39;u thuru</i>. :P &nbsp;Seriously, this is my life.&nbsp;And&nbsp;I really admire you for&nbsp;your dedication to learning the runes. I wish I had the patience for that.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="8081"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/34y6IN2.png" width="100" height="100"  /><br />
+                        <span id="postname8081" style="display: none"><a href="viewuser.php%3Fauthor=1453.html">Foduiiz</a></span>
+                        <span id="postbody8081" style="display:none"><p>How many more opinions do we need to put this idea forward? I know!&nbsp;Get a strawpoll on the front page!</p></span>
+                        <a href="viewuser.php%3Fauthor=1453.html">Foduiiz</a>
+							<br/><span style="font-size:12px;">September 12, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>How many more opinions do we need to put this idea forward? I know!&nbsp;Get a strawpoll on the front page!</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1453.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/34y6IN2.png" />
+                            <div>by Foduiiz</div>
+                        </a>
+                        <div>September 12, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>How many more opinions do we need to put this idea forward? I know!&nbsp;Get a strawpoll on the front page!</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="8118"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/oAqaFzQ.jpg" width="100" height="100"  /><br />
+                        <span id="postname8118" style="display: none"><a href="viewuser.php%3Fauthor=1.html">paarthurnax</a></span>
+                        <span id="postbody8118" style="display:none"><p>Ultimately I do make the decision &nbsp;myself but it&#39;s good to hear other&#39;s input. If it&#39;s something a lot of people are adamantly against I wouldn&#39;t go through with it.</p><p>The main thing I was waiting for was to put the 5th edition dictionary together, so with that out of the way I think we&#39;re ready to make this happen.</p></span>
+                        <a href="viewuser.php%3Fauthor=1.html">paarthurnax</a>
+							<br/><span style="color:#e8a523; font-size:12px;">Administrator</span><br/><span style="font-size:12px;">September 15, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Ultimately I do make the decision &nbsp;myself but it&#39;s good to hear other&#39;s input. If it&#39;s something a lot of people are adamantly against I wouldn&#39;t go through with it.</p><p>The main thing I was waiting for was to put the 5th edition dictionary together, so with that out of the way I think we&#39;re ready to make this happen.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/oAqaFzQ.jpg" />
+                            <div>by paarthurnax</div>
+                        </a>
+                        <div>September 15, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Ultimately I do make the decision &nbsp;myself but it&#39;s good to hear other&#39;s input. If it&#39;s something a lot of people are adamantly against I wouldn&#39;t go through with it.</p><p>The main thing I was waiting for was to put the 5th edition dictionary together, so with that out of the way I think we&#39;re ready to make this happen.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="8144"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/0GSBaar.png?1" width="100" height="100"  /><br />
+                        <span id="postname8144" style="display: none"><a href="viewuser.php%3Fauthor=2039.html">Mul klo riik</a></span>
+                        <span id="postbody8144" style="display:none"><blockquote><a href="viewuser.php%3Fauthor=1453.html">Foduiiz</a><p>How many more opinions do we need to put this idea forward? I know!&nbsp;Get a strawpoll on the front page!</p></blockquote><p>Or a poll system? Eh Paarthurnax? On a more serious note, I do beleive adding more parts of speech would save many people time, and confusion. You wouldn&#39;t beleive how much I struggle to learn these words. If it were a grammar thing, I would have gotten it at first glance. I am pro this change, how long would it take to reformat this?</p></span>
+                        <a href="viewuser.php%3Fauthor=2039.html">Mul klo riik</a>
+							<br/><span style="font-size:12px;">September 16, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <blockquote><a href="viewuser.php%3Fauthor=1453.html">Foduiiz</a><p>How many more opinions do we need to put this idea forward? I know!&nbsp;Get a strawpoll on the front page!</p></blockquote><p>Or a poll system? Eh Paarthurnax? On a more serious note, I do beleive adding more parts of speech would save many people time, and confusion. You wouldn&#39;t beleive how much I struggle to learn these words. If it were a grammar thing, I would have gotten it at first glance. I am pro this change, how long would it take to reformat this?</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=2039.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/0GSBaar.png?1" />
+                            <div>by Mul klo riik</div>
+                        </a>
+                        <div>September 16, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <blockquote><a href="viewuser.php%3Fauthor=1453.html">Foduiiz</a><p>How many more opinions do we need to put this idea forward? I know!&nbsp;Get a strawpoll on the front page!</p></blockquote><p>Or a poll system? Eh Paarthurnax? On a more serious note, I do beleive adding more parts of speech would save many people time, and confusion. You wouldn&#39;t beleive how much I struggle to learn these words. If it were a grammar thing, I would have gotten it at first glance. I am pro this change, how long would it take to reformat this?</p>                    </div>
+                </div>
+                                </div>
+        </div>
+	<div class="forumtable">
+    <div class="forumitem">
+    	<div style="text-align:right">
+        &nbsp;<span style="font-weight:bold; padding:5px; color:#111; background:#ccc;">1</span>&nbsp;&nbsp;<a href="viewthread.php%3Fpage=2&amp;thread=464.html" >2</a>&nbsp;&nbsp;<a href="viewthread.php%3Fpage=3&amp;thread=464.html" >3</a>&nbsp;&nbsp;<a href="viewthread.php%3Fpage=4&amp;thread=464.html" >4</a>&nbsp;<a href="viewthread.php%3Fpage=2&amp;thread=464.html" >> </a><a href="viewthread.php%3Fpage=4&amp;thread=464.html" >>> </a>&nbsp;        </div>
+    </div>
+</div>
+    <p>This thread is more than 6 months old and is no longer open to new posts. If you have a topic you want to discuss, consider starting a new thread. Contact the administrator for assistance if you are the author of this thread.</p><script type="text/javascript">
+function replyToPost(nameelement, postelement){
+	var namehtml = document.getElementById(nameelement).innerHTML;
+	
+	$("#"+postelement + " blockquote").remove();
+	
+	var $post = $(".forumtable #"+postelement).clone();
+	$post.remove("blockquote");
+	
+	var posthtml = $post.html();
+	location.hash = "";
+	location.hash = "reply";
+
+if($(window).width() > 800){
+	document.getElementById('postspan').innerHTML = '<textarea name="body" id="postreply"><blockquote>' + namehtml + '<br />' + posthtml + '</blockquote><br /></textarea>';
+	CKEDITOR.replace( 'body', {
+		  uiColor : '#0B0B0B'});
+	CKEDITOR.on('instanceReady', function(e) {
+		// First time
+		e.editor.document.getBody().setStyle('background-color', '#0b0b0b');
+		e.editor.document.getBody().setStyle('color', '#a3a3a3');
+		e.editor.document.getBody().setStyle('font', '100%/1.4 "Palatino Linotype", "Book Antiqua", Palatino, serif');
+		// in case the user switches to source and back
+		e.editor.on('contentDom', function() {
+			e.editor.document.getBody().setStyle('background-color', '#0b0b0b');
+			e.editor.document.getBody().setStyle('color', '#a3a3a3');
+			e.editor.document.getBody().setStyle('font', '100%/1.4 "Palatino Linotype", "Book Antiqua", Palatino, serif');
+		});
+	});
+	} else{
+		document.getElementById('postreply').innerHTML = '@' + $(namehtml).html() + ' ';
+	}
+}
+
+function makesureDelete() {
+  if (confirm('Are you sure you want to delete this thread?  This will entirely remove the thread and all associated posts from the database.')) {
+    document.getElementById('editthreadform').action = "transact-thread.php?action=Delete%20Thread"
+    document.getElementById('editthreadform').submit();
+  }
+}
+function validatePost(){
+	var valid = true;
+	var error = "";
+	
+	if(CKEDITOR.instances.postreply){
+		if(CKEDITOR.instances.postreply.getData() == ""){
+			error = "Please enter text for your post";
+			valid = false;
+		}
+	} else{
+		if(document.getElementById("postreply").value == ""){
+			error = "Please enter text for your post";
+			valid = false;
+		}
+	}
+
+	if(! valid){
+		document.getElementById('errorText').innerHTML = '<div class="forumtable"><div class="forumitem">' + error + '</div></div>';
+	}
+	
+	if(valid){
+		window.onbeforeunload = null;
+		document.getElementById('newpost').target = "";
+		document.getElementById('newpost').action = "transact-thread.php?action=Post"
+		document.getElementById('newpost').submit();
+	}
+}
+
+function previewPost(){
+	document.getElementById('newpost').action = "previewpost.php"
+	document.getElementById('newpost').target = "_blank";
+	document.getElementById('newpost').submit();
+}
+
+/* Safety net for posts in progress */
+
+var confirmOnPageExit = function (e) 
+{
+	e = e || window.event;
+	
+	var postInProgress = false;
+	
+	if(CKEDITOR.instances.postreply){
+		if(CKEDITOR.instances.postreply.getData() != ""){
+			postInProgress = true;
+		}
+	} else{
+		if(document.getElementById("postreply").value != ""){
+			postInProgress = true;
+		}
+	}
+	
+	if(postInProgress){
+		var message = "If you leave this page, your post in progress will be lost.";
+		if (e) 
+		{
+			e.returnValue = message;
+		}
+		return message;
+	}
+};
+
+window.onbeforeunload = confirmOnPageExit;
+
+$(document).ready(function(){
+	
+	//Dragonscript conversion
+	$(".post-content").each(function(){
+		var content = $(this).html();
+		
+		content = content.replace(/\[/gi, '<span class="dragonspan" style="font-family:dragonscript">');
+		content = content.replace(/\]/gi, '</span>');
+		
+		$(this).html(content);
+		
+		$(this).find(".dragonspan").each(function(){
+			var text = $(this).html();
+			var dragonText = text.replace("", ""); //set by value
+			
+			dragonText = dragonText.replace(/aa/gi, "1");
+			dragonText = dragonText.replace(/ei/gi, "2");
+			dragonText = dragonText.replace(/ii/gi, "3");
+			dragonText = dragonText.replace(/ah/gi, "4");
+			dragonText = dragonText.replace(/uu/gi, "5");
+			dragonText = dragonText.replace(/u'u/gi, "5");
+			dragonText = dragonText.replace(/ur/gi, "6");
+			dragonText = dragonText.replace(/ir/gi, "7");
+			dragonText = dragonText.replace(/oo/gi, "8");
+			dragonText = dragonText.replace(/ey/gi, "9");
+			
+			$(this).html(dragonText);
+			$(this).attr("title", text);			
+		});
+		
+	});
+	
+});
+</script>
+    <br style="clear:both" />
+
+</div>
+</div>
+<div class="footer-new">
+	<div class="footer-tile">
+    	<h3>Language</h3>
+        <ul>
+        	<li><a href="dictionary.php%3Fletter=A.html">Dictionary</a></li>
+            <li><a href="lesson1.php.html">Alphabet</a></li>
+            <li><a href="library.php.html">Library</a></li>
+            <li><a href="lessons.php.html">Learn</a></li>
+        </ul>
+    </div>
+	<div class="footer-tile tile-middle">
+    	<h3>Community</h3>
+        <ul>
+        	<li><a href="forums.php.html">Forums</a></li>
+            <li><a href="questions.php.html">Question Board</a></li>
+            <li><a href="memberslist.php.html">Members List</a></li>
+			<li><a href="privacy-policy.php.html">Privacy Policy</a></li>
+            <li><a href="useraccount.php%3Ferror=0.html">Sign up</a></li>
+        </ul>
+    </div>
+	<div class="footer-tile">
+		<h3>Social</h3>
+		<div class="footer-social"><a href="https://www.facebook.com/Thuumorg"><img src="assets/images/facebook.png" height="32" width="32" /></a>
+        </div>
+		<div class="footer-social"><a href="https://diaryofadragonborn.tumblr.com"><img src="assets/images/tumblr.png" height="32" width="32" /></a>
+        </div>
+		<div class="footer-social"><a href="https://twitter.com/thuumorg"><img src="assets/images/twitter.png" height="32" width="32" /></a>
+        </div>
+    </div>
+    <p>This is an independent site and is not affiliated with Bethesda Softworks, LLC<br/>Background art by <a href="https://www.videogamesartwork.com/games/elder-scrolls-v-skyrim/barrow-entrance" target="_blank">Adam Adamowicz</a></p>
+    </div>
+</div>
+</body>
+
+</html>

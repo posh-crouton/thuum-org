@@ -1,0 +1,299 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+	<title>Stats | Thuum.org Sikaav</title>
+
+<meta name="description" content="Play Sikaav, a crossword game based on Scrabble® for Dovahzul, the dragon language of Skyrim! Play for free in competitive or cooperative matches with 1-4 players.">
+
+<meta property="og:description" content="Play Sikaav, a crossword game for Dovahzul, the dragon language of Skyrim! Play for free in competitive or cooperative matches with 1-4 players." />
+
+<meta property="og:image" content="https://www.thuum.org/sikaav/img/og_2.jpg" />
+
+<link rel="icon" type="image/png" href="favicon.png" />
+
+<link rel="stylesheet" type="text/css" href="css/style.min.css%3Fv=5.css" />
+<link rel="stylesheet" type="text/css" href="css/jquery-ui.css" />
+<link rel="stylesheet" type="text/css" href="css/magnific-popup.css" />
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+<script src="js/libs/magnific-popup.min.js"></script>
+<script src="js/script.js"></script>
+</head>
+
+
+
+
+<body>
+
+<script type="text/javascript">
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-37351553-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+	ga.src = 'https://stats.g.doubleclick.net/dc.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+
+
+<div class="content">
+	<header>
+    	<a class="sikaav" href="index.html">Sikaav</a>
+        <a class="browse desktop" href="browse.php.html">Browse</a>
+        <a class="leaderboard desktop" href="leaderboard.php.html">Leaderboard</a>
+        <a class="rules desktop" href="rules.php.html">Rules</a>
+    	<a class="thuum" href="../message.php%3Fto=1.html">Thuum.org</a>
+        <div id="panel" class="desktop">
+        	        		<a href="stats.php%3Fu=5650.html#login" class="login-btn">Log In</a>
+                    </div>
+        <div id="panel" class="mobile">
+        	<a href="stats.php%3Fu=5650.html#" class="hamburger"></a>
+        </div>
+    </header>
+    
+    <div class="mobile-nav">
+    	<a class="browse" href="browse.php.html">Browse</a>
+    	<a class="leaderboard" href="leaderboard.php.html">Leaderboard</a>
+        <a class="rules" href="rules.php.html">Rules</a>
+        
+                	<a href="stats.php%3Fu=5650.html#login" class="login-btn">Log In</a>
+            </div>
+    
+    <div class="frame center"><a href="../viewnews.php%3Fthread=217.html" style="color:#fff;">Sikaav Tournament 2018</a></div>
+    
+	<div class="mfp-hide" id="login">
+    <h2>Member Login</h2>
+    <p>Use your Thuum.org account to sign in. Don't have one yet? <a href="http://thuum.org/useraccount.php" target="_blank">Sign up!</a></p>
+    <form name="login" id="login-form" action="../message.php%3Fto=1.html" method="post">
+        <input id="email" type="text" class="input" name="email" maxlength="255" value="" placeholder="Email" />
+        <input id="password" type="password" class="input" name="password" maxlength="50" placeholder="Password" />
+        <div class="checkbox"><input type="checkbox" name="remember" >Remember Me</div>
+    <input id="submit" type="submit" class="submit button" name="action" value="Log In" />
+    <div class="feedback">Please enter your email and password.</div>
+    </form>        
+</div>
+    
+<script type="text/javascript">
+
+	$(document).ready(function(){
+		$('.login-btn').magnificPopup({
+		  type:'inline',
+		  midClick: true
+		});
+		
+		$('.login-btn').click(function(e){
+			$(".mfp-content #login-form").submit(function(e) {
+				e.preventDefault();
+				
+				$(".mfp-content .feedback").hide();
+				
+				if(($("#login #email").val() == "") || ($("#login #password").val() == "")){
+					$(".mfp-content .feedback").html("Please enter your email and password.");
+					$(".mfp-content .feedback").show();
+				
+					return false;
+				}
+				
+				$.ajax({
+					   type: "POST",
+					   url: "ajax/login.php",
+					   data: $(".mfp-content #login-form").serialize(),
+					   beforeSend: function(){
+						   $(".mfp-content #submit").attr("value", "Logging in...");
+						   $(".mfp-content #submit").attr("enabled", "false");
+					   },
+					   success: function(data)
+					   {
+						   console.log(data);	   
+							var result = parseInt(data);
+							
+							switch(result){
+								case 0:
+								window.location.reload(true); 
+								break;
+								
+								case 1:
+								$(".mfp-content .feedback").html("Your email or password are incorrect. Forgot your password? Contact admin@thuum.org.");
+								break;
+								
+								case 2:
+								$(".mfp-content .feedback").html("This account hasn't been activated yet.  Please check your email for instructions on how to activate your account.");
+								break;
+								
+								case 3:
+								$(".mfp-content .feedback").html("This account has been temporarily banned.  An email will be sent to you regarding further notice when the ban expires.");
+								break;
+								
+								case 4:
+								$(".mfp-content .feedback").html("An error occurred. Check your email and password and try again.");
+								break;
+								
+								case 5:
+								$(".mfp-content .feedback").html("This account has been locked due to too many failed logins. Please conact admin@thuum.org for further assistance.");
+								break;
+							}
+							
+							if(isNaN(result)){
+								$(".mfp-content .feedback").html("An error occurred. Please try again or contact admin@thuum.org if you continue to experience this error.");
+							}
+							
+							if(result != 0){
+								$("#login #password").val("");
+								$(".mfp-content .feedback").show();
+								$(".mfp-content #submit").attr("value", "Log In");
+								$(".mfp-content #submit").attr("enabled", "true");
+							}
+							
+					   },
+					   error: function(){
+						   $(".feedback").html("An error occured while logging in. Check your connection and try again.");
+						   $(".feedback").show();
+						   $(".mfp-content #submit").attr("value", "Log In");
+						   $(".mfp-content #submit").attr("enabled", "true");
+					   }
+				});
+			});		
+		});
+		
+		
+	});
+
+</script>
+        
+            
+        <div class="container stats">
+            
+            <h1 class="center">Vokun ah</h1>
+            
+            <div class="column">
+                <div class="content">
+                    <div class="column">
+                        <div class="content">
+							<img src="../assets/images/avatars/avatar-4.jpg" />
+                        </div>
+                    </div><!--end column-->
+                    
+					<div class="column">
+                        <div class="content center">
+							<h3>Sikaav Rating</h3>
+                            <div class="sikaav-rating sr-brown">-</div>
+                                                    </div>
+                    </div><!--end column-->
+                    
+                    <div class="clear"></div>
+                    
+                    <div class="content">
+                    	<a href="../viewuser.php%3Fauthor=5650.html" class="thuum" target="_blank">Thuum.org Profile &rarr;</a>
+                    </div>
+
+                </div>
+            </div><!--end column-->
+            
+            <div class="column">
+                <div class="content">
+                    <div class="column">
+                        <div class="content center">
+							<h3>Games</h3>
+                            <div class="score">3</div>
+                        </div>
+                    </div><!--end column-->
+                    
+					<div class="column">
+                        <div class="content center">
+							<h3>Career Points</h3>
+                            <div class="score">0</div>
+                        </div>
+                    </div><!--end column-->
+                    
+					<div class="clear"></div>
+
+                </div>
+            </div><!--end column-->
+
+
+            <div class="clear"></div>
+            
+            <div class="content">
+                <div class="column">
+                    <div class="content center">
+                        <h3>Best Game Score</h3>
+                        <div class="score">
+                        	<a href="game.php%3Fg=127&amp;k=uizXc.html" target="_blank">0</a>                        </div>
+                    </div>
+                </div><!--end column-->
+    
+                <div class="column">
+                    <div class="content center">
+                        <h3>Best Word Score</h3>
+                        <div class="score">
+                        	<a href="game.php%3Fg=452&amp;k=ZIUxc.html" target="_blank"><span class="dragon" title=""></span> (0)</a>                       	</div>
+                    </div>
+                </div><!--end column-->
+                
+                <div class="clear"></div>
+                
+                <div class="column">
+                    <div class="content center">
+                        <h3>Points Per Word</h3>
+                        <div class="score">0</div>
+                    </div>
+                </div><!--end column-->
+                
+                <div class="clear"></div>
+                
+            
+                <div class="content">
+                    <h3>Recent Games</h3>
+                    
+                                    <a href="game.php%3Fg=516&amp;k=oDo3y.html" id="game-516" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="score">
+                    	1st (0)                    </div>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="Lokulyol" src="../assets/images/avatars/avatar-3.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	June 21, 2017                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=452&amp;k=ZIUxc.html" id="game-452" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="score">
+                    	1st (0)                    </div>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="Corvo" src="../assets/images/default_avatar.jpg"  /><img title="Couler" src="../assets/images/default_avatar.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	June 21, 2017                    </div>
+                </a>
+                           
+	
+	                <a href="game.php%3Fg=127&amp;k=uizXc.html" id="game-127" class="button game-btn game-recent">
+                    <canvas class="thumbnail" data="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"></canvas>
+                    <div class="score">
+                    	1st (0)                    </div>
+                    <div class="info">
+                                                <span class="players">vs.&nbsp;</span><img title="vulokiist" src="../assets/images/avatars/avatar-4.jpg"  />                    </div>
+                    <div class="clear"></div>
+                    <div class="settings">
+                    	                    	March 13, 2017                    </div>
+                </a>
+                           
+	
+	                </div>
+            </div>
+            
+        </div><!--end container-->
+    
+</div>
+</body>
+</html>
+

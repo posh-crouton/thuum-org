@@ -1,0 +1,314 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+	<title>Rules | Thuum.org Sikaav</title>
+
+<meta name="description" content="Play Sikaav, a crossword game based on Scrabble® for Dovahzul, the dragon language of Skyrim! Play for free in competitive or cooperative matches with 1-4 players.">
+
+<meta property="og:description" content="Play Sikaav, a crossword game for Dovahzul, the dragon language of Skyrim! Play for free in competitive or cooperative matches with 1-4 players." />
+
+<meta property="og:image" content="https://www.thuum.org/sikaav/img/og_2.jpg" />
+
+<link rel="icon" type="image/png" href="favicon.png" />
+
+<link rel="stylesheet" type="text/css" href="css/style.min.css%3Fv=5.css" />
+<link rel="stylesheet" type="text/css" href="css/jquery-ui.css" />
+<link rel="stylesheet" type="text/css" href="css/magnific-popup.css" />
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+<script src="js/libs/magnific-popup.min.js"></script>
+<script src="js/script.js"></script>
+</head>
+
+
+
+
+<body>
+
+<script type="text/javascript">
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-37351553-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+	ga.src = 'https://stats.g.doubleclick.net/dc.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+
+
+<div class="content">
+	<header>
+    	<a class="sikaav" href="index.html">Sikaav</a>
+        <a class="browse desktop" href="browse.php.html">Browse</a>
+        <a class="leaderboard desktop" href="leaderboard.php.html">Leaderboard</a>
+        <a class="rules desktop" href="rules.php.html">Rules</a>
+    	<a class="thuum" href="../message.php%3Fto=1.html">Thuum.org</a>
+        <div id="panel" class="desktop">
+        	        		<a href="rules.php.html#login" class="login-btn">Log In</a>
+                    </div>
+        <div id="panel" class="mobile">
+        	<a href="rules.php.html#" class="hamburger"></a>
+        </div>
+    </header>
+    
+    <div class="mobile-nav">
+    	<a class="browse" href="browse.php.html">Browse</a>
+    	<a class="leaderboard" href="leaderboard.php.html">Leaderboard</a>
+        <a class="rules" href="rules.php.html">Rules</a>
+        
+                	<a href="rules.php.html#login" class="login-btn">Log In</a>
+            </div>
+    
+    <div class="frame center"><a href="../viewnews.php%3Fthread=217.html" style="color:#fff;">Sikaav Tournament 2018</a></div>
+    
+	<div class="mfp-hide" id="login">
+    <h2>Member Login</h2>
+    <p>Use your Thuum.org account to sign in. Don't have one yet? <a href="http://thuum.org/useraccount.php" target="_blank">Sign up!</a></p>
+    <form name="login" id="login-form" action="../message.php%3Fto=1.html" method="post">
+        <input id="email" type="text" class="input" name="email" maxlength="255" value="" placeholder="Email" />
+        <input id="password" type="password" class="input" name="password" maxlength="50" placeholder="Password" />
+        <div class="checkbox"><input type="checkbox" name="remember" >Remember Me</div>
+    <input id="submit" type="submit" class="submit button" name="action" value="Log In" />
+    <div class="feedback">Please enter your email and password.</div>
+    </form>        
+</div>
+    
+<script type="text/javascript">
+
+	$(document).ready(function(){
+		$('.login-btn').magnificPopup({
+		  type:'inline',
+		  midClick: true
+		});
+		
+		$('.login-btn').click(function(e){
+			$(".mfp-content #login-form").submit(function(e) {
+				e.preventDefault();
+				
+				$(".mfp-content .feedback").hide();
+				
+				if(($("#login #email").val() == "") || ($("#login #password").val() == "")){
+					$(".mfp-content .feedback").html("Please enter your email and password.");
+					$(".mfp-content .feedback").show();
+				
+					return false;
+				}
+				
+				$.ajax({
+					   type: "POST",
+					   url: "ajax/login.php",
+					   data: $(".mfp-content #login-form").serialize(),
+					   beforeSend: function(){
+						   $(".mfp-content #submit").attr("value", "Logging in...");
+						   $(".mfp-content #submit").attr("enabled", "false");
+					   },
+					   success: function(data)
+					   {
+						   console.log(data);	   
+							var result = parseInt(data);
+							
+							switch(result){
+								case 0:
+								window.location.reload(true); 
+								break;
+								
+								case 1:
+								$(".mfp-content .feedback").html("Your email or password are incorrect. Forgot your password? Contact admin@thuum.org.");
+								break;
+								
+								case 2:
+								$(".mfp-content .feedback").html("This account hasn't been activated yet.  Please check your email for instructions on how to activate your account.");
+								break;
+								
+								case 3:
+								$(".mfp-content .feedback").html("This account has been temporarily banned.  An email will be sent to you regarding further notice when the ban expires.");
+								break;
+								
+								case 4:
+								$(".mfp-content .feedback").html("An error occurred. Check your email and password and try again.");
+								break;
+								
+								case 5:
+								$(".mfp-content .feedback").html("This account has been locked due to too many failed logins. Please conact admin@thuum.org for further assistance.");
+								break;
+							}
+							
+							if(isNaN(result)){
+								$(".mfp-content .feedback").html("An error occurred. Please try again or contact admin@thuum.org if you continue to experience this error.");
+							}
+							
+							if(result != 0){
+								$("#login #password").val("");
+								$(".mfp-content .feedback").show();
+								$(".mfp-content #submit").attr("value", "Log In");
+								$(".mfp-content #submit").attr("enabled", "true");
+							}
+							
+					   },
+					   error: function(){
+						   $(".feedback").html("An error occured while logging in. Check your connection and try again.");
+						   $(".feedback").show();
+						   $(".mfp-content #submit").attr("value", "Log In");
+						   $(".mfp-content #submit").attr("enabled", "true");
+					   }
+				});
+			});		
+		});
+		
+		
+	});
+
+</script>
+        <div class="container">
+            
+            <h1 class="center">Sikaav Game Rules</h1>
+            
+            <h2>Basics</h2>
+            
+            <p><em>Sikaav</em> ("rune-join") is a crossword game, like Scrabble®, played on a 15x15-square board. A "bag" contains 102 lettered tiles used for play. Each tile has a rune and a point value depending on its rarity and how difficult it is to use. You begin play with 7 tiles in your hand. During your turn, you place your tiles on the board to make words and earn points. You then draw more tiles from the bag, and play passes to the next player.</p>
+            <p>The game ends once the bag is empty and a player successfully empties their hand. The player with the most total points at the end wins.</p>
+            
+            <h2>Your Turn</h2>
+            
+            <p>On your turn, you have the option to place your tiles on the board, exchange tiles from the bag, or skip your turn.</p>
+            <ul>
+            	<li><b>Place tiles:</b> Click and drag a tile from your hand to place it on the board. As you place tiles, your point total will appear beneath the "End Turn" button, as well as any potential rule problems with your turn. When finished, click "End Turn". If you've formed an unaccepted word, the game will let you know at this time which words need to be changed so you can adjust your tiles and submit your turn again.</li>
+            	<li><b>Exchange tiles:</b> Click the Exchange Tiles icon next to your hand and select the tiles you'd like to exchange. The tiles you select will be returned to the bag, and you'll draw new tiles in their place. Consider exchanging tiles if you are unable to make a play or need a specific letter to make a good play.</li>
+            	<li><b>Skip:</b> Click the "End Turn" button without placing any tiles. You will receive no points, and play will pass to the next player. You should only do this if you can't make a play or exchange tiles from the bag. If all players consecutively skip their turn, the game will end.</li>
+            </ul>
+            
+            <h2>Tiles</h2>
+            
+            <p>The bag contains 102 tiles. Each tile has a rune from the dragon alphabet and a point value. You begin with 7 tiles in your hand, and draw tiles from the bag at the end of your turn until you have 7 in your hand again.</p>
+            <p>Below is the distribution of tiles and points in the game:</p>
+            <ul>
+            	<li><b>0 points:</b> Blank x2</li>
+                
+                <li><b>1 point:</b> <span class="dragon" title="O">O</span> x8, <span class="dragon" title="K">K</span> x6, <span class="dragon" title="L">L</span> x6, <span class="dragon" title="N">N</span> x6, <span class="dragon" title="R">R</span> x6, <span class="dragon" title="aa">1</span> x5, <span class="dragon" title="ah">4</span> x5, <span class="dragon" title="I">I</span> x5, <span class="dragon" title="U">U</span> x5, <span class="dragon" title="D">D</span> x4, <span class="dragon" title="ii">3</span> x4, <span class="dragon" title="S">S</span> x4, <span class="dragon" title="V">V</span> x4, <span class="dragon" title="T">T</span> x3</li>
+                
+                <li><b>2 points:</b> <span class="dragon" title="M">M</span> x3, <span class="dragon" title="A">A</span> x2, <span class="dragon" title="E">E</span> x2</li>
+                
+                <li><b>3 points:</b> <span class="dragon" title="B">B</span> x2, <span class="dragon" title="F">F</span> x2, <span class="dragon" title="G">G</span> x2, <span class="dragon" title="H">H</span> x2, <span class="dragon" title="Z">Z</span> x2, <span class="dragon" title="ei">2</span> x1, <span class="dragon" title="ey">9</span> x1, <span class="dragon" title="P">P</span> x1</li>
+                <li><b>5 points:</b> <span class="dragon" title="ir">7</span> x1, <span class="dragon" title="J">J</span> x1, <span class="dragon" title="oo">8</span> x1, <span class="dragon" title="uu">5</span> x1, <span class="dragon" title="Q">Q</span> x1, <span class="dragon" title="W">W</span> x1</li>
+				<li><b>8 points:</b> <span class="dragon" title="ur">6</span> x1, <span class="dragon" title="Y">Y</span> x1</li>
+				<li><b>10 points:</b> <span class="dragon" title="X">X</span> x1</li>
+            </ul>
+            
+            <h2>Blank Tiles</h2>
+            
+            <p>Two tiles in the bag are blank tiles. When you place a blank tile, you can assign it any rune you choose. Save these tiles for high-scoring plays where you might be missing a specific letter. A blank tile is worth 0 points. Once played, it remains with the rune it was assigned for the rest of the game.</p>
+            
+            <h2>Making Words</h2>
+            
+            <p>Tiles must be formed horizontally from left to right, or vertically from top to bottom, like a crossword puzzle. Tiles can only be placed in one direction on a single turn. New words must use existing tiles on the board. Tiles you place must connect directly with other tiles. You cannot place tiles on occupied squares or replace existing tiles on the board. In addition, all tiles you play must be part of the same word — that is, you must place your tiles in a line without skipping over empty spaces. See the examples below for valid and invalid plays.</p>
+            
+            <p>At the end of any play, all connected tiles must form accepted words. See the examples below for valid and invalid plays involving multiple words.</p>
+            
+            <p>Words must be spelled with the correct runes. Two runes cannot be combined to spell a word where official spelling uses a single rune. For example, the word <em>diin</em> must be spelled with the tiles <span class="dragon">d3n</span> and not <span class="dragon">diin</span>. Likewise, the word <em>thur</em> must be spelled with the tiles <span class="dragon">th6</span> and not <span class="dragon">thur</span>.</p>
+            
+            <h2>Accepted Words</h2>
+            
+            <p>Any word found in Thuum.org's <a href="../dictionary.php.html" target="_blank">dragon language dictionary</a> can be played in Sikaav. This includes proper nouns that appear in the language, but not dragon names. It also includes words that are considered to be alternate spellings. Words from the Legacy Dictionary are not accepted.</p>
+            
+            <p>Any word that requires the use of a hyphen cannot be played. Certain affixes can be used to form words while others cannot. Affixes that are used to form new vocabulary such as <em>vo-</em> 'un-' or <em>-nu</em>  '-less' are only accepted in words where they officially appear, such as <em>vokun</em> 'shadow' or <em>faasnu</em> 'fearless'. Affixes that are used as part of grammar to express tense, possession, or plurality are accepted with any word where they can validly appear. Below is a list of accepted suffixes that can be used with the relevant part of speech:</p>
+            
+            <ul>
+            	<li>Nouns:
+                	<ul>
+                    	<li><a href="../lesson4.php.html#1" target="_blank">Plural suffix -e</a></li>
+                        <li><a href="../learn/grammar/possession.php.html#3" target="_blank">Possessive suffixes -i, -ii, -iil, -ro, and -u</a></li>
+                    </ul>
+                </li>
+            	<li>Verbs:
+                	<ul>
+                    	<li><a href="../lesson3.php.html#6" target="_blank">Infinitive -a/-ha</a></li>
+                        <li><a href="../learn/grammar/adjectives.php.html#5" target="_blank">Past participle -aan/-laan</a></li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <p>Many words are both a noun and a verb. Keep an eye out for any available nouns or verbs on the board if you have the tiles to form the affixes above.</p>
+            
+            <h2>Scoring</h2>
+            
+            <p>When you play tiles on the board, you earn points for each word made by your tiles. A word's point value equals the sum of the tiles used to make it. For example, the word <em>thur</em> is made up of the tiles <span class="dragon" title="T">T</span> (1), <span class="dragon" title="H">H</span> (3), and <span class="dragon" title="ur">6</span> (8), and is worth 12 points. You get points from your own tiles as well as tiles already on the board. If a tile you play is part of multiple words, its point value counts towards each word.</p>
+            
+            <p>Special squares on the board provide bonus points. If you play a tile on a double-letter or triple-letter square, that rune's point value is multiplied by that amount in each word it forms. If you play a tile on a double-word or triple-word square, any word that tile is part of has its total value (including letter bonuses) multiplied by that amount.</p>
+            
+            <p>The point values of each word you make are added together to get the total points for your turn.</p>
+            
+            <h2>Krongrah Words</h2>
+            
+            <p>If you manage to play all 7 tiles in your hand on a single turn, you earn 50 bonus points on the turn. This is called a <span class="dragon" title="krongrah">krongr4</span> ("victory") word.</p>
+            
+            <h2>Winning the Game</h2>
+            
+            <p>The game ends once any of the following occur:</p>
+            
+            <ul>
+            	<li>The bag is empty and a player successfully empties their hand.</li>
+                <li>All players have consecutively skipped their turns.</li>
+                <li>All opponents have resigned.</li>
+            </ul>           
+            
+            <p>Once the game is over, the total point value remaining in each player's hand is deducted from their score, and added to the finishing player's score if a player successfully empties their hand. Try playing any high-value tiles you have left near the end to avoid losing a lead.</p>
+            
+            <p>The player with the highest score at the end wins.</p>
+            
+            <h1 class="center">Player Conduct</h1>
+            
+            <p>All players are expected to follow the basic conduct outlined below. Poor conduct can result in changes to your account, including game records, chat privileges, or a ban.</p>
+            
+            <h2>Active Play</h2>
+            
+            <p>When you make or join a game, you are responsible for taking your turn in a timely manner. Do not join a game unless you have time to actively participate. You don't have to complete a whole game in one sitting, but try to make playing time each day. If you no longer have time to play a game, please consider resigning as a courtesy so your opponents can join new games.</p>
+            
+            <h2>Using the Dictionary</h2>
+            
+            <p>You are encouraged to use the dictionary in order to find suitable words to play. The <a href="../search.php.html" target="_blank">Search tool</a> allows you to search for words that begin, contain, or end with certain letters. The <a href="../translate.php.html" target="_blank">Translator</a> can also be used to verify words that use affixes like the plural or possessive suffixes.</p>
+
+			<p>If someone has made a word you don't consider valid, consider posting your case to the Sikaav forum. If it is invalid, the word will be removed from the Sikaav dictionary for future games.</p>
+            
+            <h2>Chat</h2>
+            
+            <p>All Sikaav games feature a chatbox. Chat is opt-in. Chat messages are publically viewable to any site member viewing the game. If you make your game private, moderators and administrators will still be able to view and post to your game chat for moderating purposes.</p>
+            
+            <p>Please follow the guidelines below regarding Sikaav game chat:</p>
+            
+            <ul>
+            	<li>Be courteous and respectful towards your fellow players. No harassment or flaming. Use common sense when it comes to competitive trash talk.</li>
+                <li>Don't post links to illegal or explicit content.</li>
+                <li>Don't spam or disrupt the chat.</li>
+                <li>Don't repeatedly solicit other members.</li>
+                <li>Don't threaten or condone violence.</li>
+                <li>Don't share personal information, yours or anyone else's.</li>
+            </ul>
+            
+            <p>If someone is harrassing you in chat, please report them to a moderator or administrator. Provide a screenshot if able.</p>
+            
+            <p>Game chat can be used to discuss whatever you'd like, but chat about the game and the dragon language should take priority. Sikaav games should not be paused to be used as a hangout for casual conversation. Please consider using your Inbox, or another chat site or application such as <a href="https://tlk.io/" target="_blank">tlk.io</a>, <a href="https://www.skype.com/en/" target="_blank">Skype</a> or <a href="https://discordapp.com/" target="_blank">Discord</a> instead. If a game is found to be intentionally paused for chatting purposes, the game will be closed. Repeat offenses may result in a loss of chat privileges.</p>
+            
+            <h2>Cheating</h2>
+            
+            <p>If you find an exploit, bug, or means to manipulate the game, we'd greatly appreciate it if you reported the problem so that we can fix it and improve the game for everyone. Anyone who is found taking advantage of an exploit will be subject to disciplinary action.</p>
+            
+            <p>Do not repeatedly quit and join games in order to obtain a perfect starting hand or play. If you resign from more than 5 games in a day, you'll be prevented from joining new games for up to 24 hours.</p>
+            
+            <p>Do not use alternate accounts to manipulate your or another player's records. Players who have been found manipulating their records will have their records reset, and repeat offenders may face account suspension.</p>
+            
+            <p>Do not give or solicit advice during competitive games unless this is okayed by the opponents. You can use any resource at your disposal to make a play, but receiving help from an outside person is poor sportsmanship. Doing so during tournament games is grounds for disqualification.</p>
+            
+        </div>
+        
+
+</div>
+</body>
+</html>
+

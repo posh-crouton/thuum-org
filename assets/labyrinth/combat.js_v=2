@@ -1,0 +1,1668 @@
+function initCombat(){
+	var enemies = rooms[player.location].enemies;
+	player.detected = false;
+	player.sneakModifier = 0;
+	var detectNumber = 0;
+	
+	for(var i = 0; i < enemies.length; i++)
+	{
+		enemies[i].sneakModifer = 0;
+		if(! enemies[i].detected){
+			var sneakRoll = Math.floor((Math.random()*enemies[i].skills[4])+1);
+			if((sneakRoll > player.skills[4]) && (! player.hasStatus("AURA WHISPER"))){
+				enemies[i].detected = false;
+			} else{
+				player.giveExperience(4, enemies[i].skills[4]*1);
+				enemies[i].detected = true;
+				detectNumber++;
+			}
+		} else{
+			detectNumber++;
+		}
+	}
+	
+	if(detectNumber != 0){
+		generateEnemyList();
+	}
+	
+	for(var i = 0; i < enemies.length; i++)
+	{
+		var weightMultiplier = 1 - (.5 * (player.weight / player.baseStats[1]));
+		var sneakRoll = Math.floor( ((Math.random()*player.skills[4])+1) * weightMultiplier );
+		
+		if((player.equipped[0].name == "Torch")&&(player.equipped[0].type==0)){
+			sneakRoll = 0;
+		}
+		
+		if((sneakRoll <= enemies[i].skills[4])&&(! player.hasStatus("INVISIBILITY"))){
+			player.detected = true;
+			
+			if((stage == 12)&&(level.objectiveValue == 0)){
+				level.objectiveValue = 1;
+				$("#text").append('<p>Shor\'s gaze turns away.</p>');
+			}
+		} else{
+			player.giveExperience(4, enemies[i].skills[4]*4);
+		}
+	}
+	if(detectNumber > 0){
+		if(player.detected){
+			$("#text").append('<p>You are detected.</p>');	
+		} else{
+			if(player.hasStatus("INVISIBILITY")){
+				$("#text").append('<p>You are invisible and undetected.</p>');
+				
+				// Award Shor's challenge
+				
+				if((stage == 12) && (player.location == level.goal)){
+					$("#text").append("<p>You have completed Shor's trial. His favor showers upon you.</p>");
+
+					var item = generateArmorById(18);
+					player.inventory.push(item);
+					player.calculateWeight();
+					updateUI();
+
+					$("#text").append("<p>You have received "+item.name+".</p>");
+				}
+			} else{
+				$("#text").append('<p>You are undetected.</p>');
+			}
+			
+		}
+	}
+	
+	if(player.equipped[1]){
+		if(player.equipped[1].name == "Whaleward"){
+			var amount = Math.round(player.equipped[2].value * (1 + (.5 * (player.skills[8]/100))));
+			if(inflictStatus(player, "WARD")){
+				player.statuses[player.statuses.length-1].value = amount;
+				$("#text").append('<p>Whaleward envelopes you in a ward of ' + amount + ' points.</p>');
+			}
+		}
+	}
+	updateUI();
+}
+
+function attackWithWeapon(actor, target, power, index){
+	var room = rooms[player.location];
+	var enemy = target;
+	
+	var critical = 1;
+	var sneak = 1;
+	if((Math.random() > .9)&&(actor.equipped[0].skill <= 2)){ critical = 1.5 }
+	
+	if((actor.hasStatus("ELEMENTAL FURY"))&&(actor.equipped[0].skill <=2)){
+		critical = 1.5 * actor.getStatus("ELEMENTAL FURY").value;
+	}
+	
+	if(! actor.detected){ 
+		sneak = actor.equipped[0].sneak;
+		if(actor.equipped[0].skill == 0){
+			actor.sneakModifier += 10;
+		} else if(actor.equipped[0].skill == 1){
+			actor.sneakModifier += 20;
+		}
+	}
+	var damage = actor.equipped[0].value * critical * power * sneak;
+	damage *= (1 + (.5 * (actor.skills[actor.equipped[0].skill] / 100)));
+	
+	if(target.hasStatus("VULNERABLE")){		
+		damage *= target.getStatus("VULNERABLE").value;
+	}
+	
+	var reduction = target.calculateReduction();
+	if(actor.equipped[0].skill > 2){ reduction = 0; }
+	if(actor.equipped[0].type == 5){
+		if((actor.hasStatus("ETHEREAL")) && (target.resist[5] == 1)){
+			damage = damage;
+		} else{
+			damage *= (1 - target.resist[actor.equipped[0].type]);
+		}
+	} else{
+		damage *= (1 - target.resist[actor.equipped[0].type]);
+	}
+	if(target.hasStatus("ETHEREAL") && (! actor.hasStatus("ETHEREAL")) && (actor.resist[5] != 1)){
+		damage = 0;
+	}
+	if(actor.hasStatus("ETHEREAL") && (! target.hasStatus("ETHEREAL")) && (target.resist[5] != 1)){
+		damage = 0;
+	}
+	damage *= (1 - reduction);
+	damage = Math.round(damage);
+	var amount = damage;
+	if(damage > target.stats[0]){ amount = target.stats[0] }
+
+	if(power != 1){
+		actor.damage(1, actor.equipped[0].weight * 2, false);
+	}
+	if(actor.equipped[0].skill == 0){
+		actor.damage(1, actor.equipped[0].weight * 2, false);
+	}
+	
+	if(target != player){
+		if(damage > 0){
+			var output = '<p>You strike the '+target.name+' for '+damage+' damage';
+			if(power != 1){
+				output += ' with a power attack!';
+			} else{
+				output += '!';
+			}
+			if(sneak != 1){ output+=' Sneak attack for x'+sneak+'!'; }
+			if(critical != 1){ output+=' A critical hit!'; }
+			output+="</p>";
+			$("#text").append(output);
+			
+			player.giveExperience(player.equipped[0].skill, amount * 6);
+			if(sneak != 1){
+				player.giveExperience(4, amount * 6);
+			}
+			
+			target.damage(0, amount);
+			
+			target.hitsTaken++;
+	
+			if(target.stats[0] == 0){
+				killEnemy(index);
+				
+				// Objective counter for Tsun
+				
+				if(target.name == "Champion of Tsun"){
+					if(actor.equipped[0].name.indexOf("Whale") > -1){
+						level.objectiveValue++;
+						$("#text").append('<p>Tsun observes in approval.</p>');
+						
+						if(level.objectiveValue > 3){
+							$("#text").append("<p>You have completed Tsun's trial. His favor showers upon you.</p>");
+
+							var item = generateShieldById(10);
+							player.inventory.push(item);
+							player.calculateWeight();
+							updateUI();
+
+							$("#text").append("<p>You have received "+item.name+".</p>");
+						}
+					} else{
+						$("#text").append('<p>Tsun observes in disapproval.</p>');
+					}
+				}
+			}
+			
+			if(actor.hasStatus("INVISIBILITY")){
+				outputStatusRemoved("INVISIBILITY", actor);
+				actor.removeStatus("INVISIBILITY");
+			}
+			
+			if(! actor.detected){
+				var hidden = true;
+				for(var i = 0; i < room.enemies.length; i++){
+					if(! hide(player, room.enemies[i])){
+						hidden = false;
+					}
+				}
+				if(hidden){
+					$("#text").append('<p>You remain undetected.</p>');
+				} else{
+					$("#text").append('<p>You have been detected.</p>');
+					
+					if((stage == 12)&&(level.objectiveValue == 0)){
+						level.objectiveValue = 1;
+						$("#text").append('<p>Shor\'s gaze turns away.</p>');
+					}
+				}
+			}
+			
+			if(actor.equipped[0].skill > 2){
+				actor.equipped[0].value--;
+				$("#text").append('<p>Your '+player.equipped[0].name+' loses 1 charge.</p>');
+			}
+			
+			// Transform enemies into animals
+			
+			if((target.stats[0] > 0)&&(! target.isAnimal)&&(target.level <= 20)&&(power != 1)&&(actor.equipped[0].name == "Wrath of Kaan")){
+				var enemyList = new Array();
+				var levelNum = 1;
+				var levelRand = Math.random();
+				if(levelRand  < .85){
+					levelNum = target.level;
+				} else if((levelRand >= .85) && (levelRand < .95)){
+					levelNum = target.level + 5;
+				} else if(levelRand >= .95){
+					levelNum = target.level + 10;
+				}
+				if(levelNum < 1){ levelNum = 1; }
+
+				for(var n = 0; n < animalCount; n++){
+					var enemy = generateAnimalById(n);
+					if(enemy.level <= levelNum){
+						enemyList.push(enemy);
+					}
+				}
+
+				var selectNum = Math.floor(Math.random() * enemyList.length);
+				var newEnemy = enemyList[selectNum];
+
+				if((player.level >= 50)&&(Math.random() > .99)){
+					// Summon the Avatar of Kaan
+					
+					newEnemy = generateAnimalById(12);
+				}
+				
+				$("#text").append('<p>Kyne\'s power overcomes the '+target.name+'. It has turned into a '+newEnemy.name+'!</p>');
+
+				newEnemy.detected = true;
+				inflictStatus(newEnemy, "STAGGERED");
+				
+				room.enemies[index] = newEnemy;
+				
+				if(target.name == "Champion of Tsun"){
+					$("#text").append('<p>Far away in the realm of Sovngarde, Tsun shakes his head.</p>');
+				}
+			}
+		} else{
+			$("#text").append('<p>You strike at the '+target.name+'! Your attack has no effect!</p>');
+		}
+	} else{
+		if(damage > 0){
+			if(sneak == 1){
+				var output = '<p>The '+actor.name+' attacks you for '+damage+' damage';
+				if(power != 1){
+					output += ' with a power attack!';
+				} else{
+					output += '!';
+				}
+			} else{
+				var output = '<p>An unseen foe attacks you for '+damage+' damage!';
+			}
+			if(critical != 1){ output+=' A critical hit!'; }
+			output+="</p>";
+			$("#text").append(output);
+			
+			target.damage(0, amount);
+			
+			if(target.stats[0] == 0){
+				$("#text").append('<p>You are dead.</p>');
+			} else{
+				if(sneak != 1){
+					actor.detected = true;
+					$("#text").append('<p>You spot the '+actor.name+' in the shadows!</p>');
+				}
+				if(reduction > 0){
+					var experience = Math.round(amount * (1 - reduction) * 4 * 1.5);
+					player.giveExperience(1, experience);
+					if(player.hasStatus("ARMOR")){
+						player.giveExperience(7, experience);
+					}
+				}
+			}
+			if(actor.equipped[0].skill > 2){
+				actor.equipped[0].value--;
+				if(actor.equipped[0].value < 2){ actor.equipped[0].value = 2; }
+			}
+			
+		} else{
+			$("#text").append('<p>The '+actor.name+' attacks to no effect!</p>');
+		}
+	}
+	
+	if(target.stats[0] > 0){
+		switch(actor.equipped[0].type){
+			case 0:
+				if(damage > 0){
+					if(Math.random() < 1 * (1-target.resist[0])){
+						if(inflictStatus(target, "FIRE")){
+							if(target == player){
+								$("#text").append('<p>You are set on fire!</p>');
+							} else{
+								$("#text").append('<p>The '+target.name+' is set on fire!</p>');
+							}
+						}
+					}
+				}
+			break;
+			
+			case 1:
+				target.damage(1, damage);
+				if(target.stats[1] == 0){
+					if(inflictStatus(target, "FROZEN")){
+						if(target != player){
+							$("#text").append("<p>The "+target.name+" is frozen solid!</p>");
+						} else{
+							$("#text").append("<p>You are frozen solid!</p>");
+						}
+					}
+				}
+				
+			break;
+			
+			case 2:
+				target.damage(2, damage);
+			break;
+			
+			case 4:
+				if(damage > 0){
+					if(Math.random() < .5 * (1-target.resist[4])){
+						if(inflictStatus(target, "POISON")){
+							if(target == player){
+								$("#text").append('<p>You are poisoned!</p>');
+							} else{
+								$("#text").append('<p>The '+target.name+' is poisoned!</p>');
+							}
+						}
+					}
+				}
+			break;
+		}
+		
+		if((actor.equipped[0].skill == 0) || (power > 1)){
+			if((Math.random() < .25) && (damage > 0)){
+				if(inflictStatus(target, "STAGGERED")){
+					if(target == player){ $("#text").append('<p>You are staggered from the attack.</p>');}
+					if(target != player){ $("#text").append('<p>The '+target.name+' is staggered from the attack.</p>'); }
+				}
+			}
+		}
+	}
+		
+	updateUI();
+	
+	
+}
+
+function castSpell(actor, target, index){
+	
+	if(actor.hasStatus("SILENCE")){
+		if(actor == player){ $("#text").append('<p>Your spell fails!</p>'); }
+		else { $("#text").append('<p>The'+actor.name+' fails to case a spell!</p>'); }
+		return 0;
+	}
+	
+	var spell = actor.equipped[3];
+	actor.damage(2, calculateSpellCost(spell.magicka, actor), false);
+	
+	switch(spell.effect){
+		case "DAMAGE":
+			var damage = spell.value * (1 + (.5 * (actor.skills[spell.skill]/100)));
+			damage *= (1 - target.resist[3]) * (1 - target.resist[spell.type]);
+			damage = Math.round(damage);
+			
+			if(target.hasStatus("VULNERABLE")){
+				damage *= target.getStatus("VULNERABLE").value;
+			}
+			
+			if(target.hasStatus("ETHEREAL") && (! actor.hasStatus("ETHEREAL")) && (actor.resist[5] != 1)){
+				damage = 0;
+			}
+			if(actor.hasStatus("ETHEREAL") && (! target.hasStatus("ETHEREAL")) && (target.resist[5] != 1)){
+				damage = 0;
+			}
+			var amount = damage;
+			if(damage > target.stats[0]){ amount = target.stats[0]; }
+			
+			var output = spell.description;
+			if(actor == player){ output=output.replace("NAME", "you"); }
+			else { output=output.replace("NAME", "the "+actor.name); }
+			if(actor == player){ output=output.replace("NAMR", "your"); }
+			else { output=output.replace("NAMR", "the "+actor.name+"'s"); }
+			if(damage > 0){
+				if(actor != player){ output += " You take "+damage+" damage!"; }
+				else { output += " The "+target.name+" takes "+damage+" damage!"; }
+				
+				target.hitsTaken++;
+			} else{
+				output += " The spell has no effect!";
+			}
+			
+			$("#text").append('<p>'+output+'</p>');
+			
+			target.damage(0, amount);
+			
+			if(target.stats[0] > 0){
+				switch(spell.type){
+					case 0:
+						if(damage > 0){
+							if(Math.random() < 1 * (1-target.resist[0])){
+								if(inflictStatus(target, "FIRE")){
+									if(target == player){
+										$("#text").append('<p>You are set on fire!</p>');
+									} else{
+										$("#text").append('<p>The '+target.name+' is set on fire!</p>');
+									}
+								}
+							}
+						}
+					break;
+					case 1:
+						target.damage(1, damage);
+						if(target.stats[1] == 0){
+							if(inflictStatus(target, "FROZEN")){
+								if(target != player){
+									$("#text").append("<p>The "+target.name+" is frozen solid!</p>");
+								} else{
+									$("#text").append("<p>You are frozen solid!</p>");
+								}
+							}
+						}
+					break;
+					
+					case 2:
+						target.damage(2, damage);
+					break;
+				}
+			} else{
+				if(target == player){
+					$("#text").append('<p>You are dead.</p>');
+				} else{
+					killEnemy(index);
+				}
+			}
+			
+			if((actor == player)&&(amount > 0)){ actor.giveExperience(spell.skill, amount * 5); }
+		break;
+		
+		case "DAMAGE AOE":
+			var damage = spell.value * (1 + (.5 * (actor.skills[spell.skill]/100)));
+			damage = Math.round(damage);
+			
+			if(target.hasStatus("VULNERABLE")){
+				damage *= target.getStatus("VULNERABLE").value;
+			}
+			
+			if(target.hasStatus("ETHEREAL") && (! actor.hasStatus("ETHEREAL")) && (actor.resist[5] != 1)){
+				damage = 0;
+			}
+			if(actor.hasStatus("ETHEREAL") && (! target.hasStatus("ETHEREAL")) && (target.resist[5] != 1)){
+				damage = 0;
+			}
+			
+			var output = spell.description;
+			if(actor == player){ output=output.replace("NAME", "you"); }
+			else { output=output.replace("NAME", "the "+actor.name); }
+			if(actor == player){ output=output.replace("NAMR", "your"); }
+			else { output=output.replace("NAMR", "the "+actor.name+"'s"); }
+			if(damage <= 0){
+				output += " The spell has no effect!";
+			}
+			
+			$("#text").append('<p>'+output+'</p>');
+			
+			if(actor == player){
+				var enemies = rooms[player.location].enemies;
+				
+				for(var i = 0; i < enemies.length; i++){
+					var amount = Math.round(damage * (1 - enemies[i].resist[spell.type]) * (1 - enemies[i].resist[3]) );
+					if(enemies[i] != target){ amount = Math.round(amount/2); }
+					
+					enemies[i].damage(0, amount);
+					
+					if(amount > 0){
+						enemies[i].detected = true;
+						enemies[i].hitsTaken++;
+						$("#text").append("<p>The spell strikes the "+enemies[i].name+" for "+amount+" damage.</p>");
+					}
+					
+					if(enemies[i].stats[0] > 0){
+						switch(spell.type){
+							case 0:
+								if(amount > 0){
+									if(Math.random() < 1 * (1-enemies[i].resist[0])){
+										if(inflictStatus(enemies[i], "FIRE")){
+												$("#text").append('<p>The '+enemies[i].name+' is set on fire!</p>');
+										}
+									}
+								}
+							break;
+							case 1:
+								enemies[i].damage(1, amount);
+								if(enemies[i].stats[1] == 0){
+									if(inflictStatus(enemies[i], "FROZEN")){
+										$("#text").append("<p>The "+enemies[i].name+" is frozen solid!</p>");
+									}
+								}
+							break;
+							
+							case 2:
+								enemies[i].damage(2, damage);
+							break;
+						}
+					}
+					
+					if(enemies[i].stats[0] <= 0){
+						var result = killEnemy(i);
+						if(result != false){ i--; }
+					}
+					
+					if(amount > 0){ actor.giveExperience(spell.skill, amount * 4); }
+				}
+			} else{
+				var amount = Math.round(damage * (1 - target.resist[spell.type]) * (1 - target.resist[3]) );
+				if(damage > target.stats[0]){ amount = target.stats[0]; }
+				
+				target.damage(0, amount);
+				
+				if(target.stats[0] > 0){
+					switch(spell.type){
+						case 0:
+							if(damage > 0){
+								if(Math.random() < 1 * (1-target.resist[0])){
+									if(inflictStatus(target, "FIRE")){
+										$("#text").append('<p>You are set on fire!</p>');
+									}
+								}
+							}
+						break;
+						case 1:
+							target.damage(1, damage);
+							if(target.stats[1] == 0){
+								if(inflictStatus(target, "FROZEN")){
+									$("#text").append("<p>You are frozen solid!</p>");
+								}
+							}
+						break;
+						
+						case 2:
+							target.damage(2, damage);
+						break;
+					}
+				} else{
+					$("#text").append('<p>You are dead.</p>');
+				}
+			}
+			
+		break;
+		
+		case "STATUS":
+			var output = spell.description;
+			if(actor != player){ output=output.replace("NAME", "you"); }
+			else { output=output.replace("NAME", "the "+target.name); }
+			if(actor != player){ output=output.replace("NAMR", "your"); }
+			else { output=output.replace("NAMR", "the "+actor.name+"'s"); }
+			
+			$("#text").append('<p>'+output+'</p>');
+			
+			if(target.hasStatus("ETHEREAL") && (! actor.hasStatus("ETHEREAL")) && (actor.resist[5] != 1)){
+				$("#text").append('<p>The spell fails!</p>');
+				return 0;
+			}
+			if(actor.hasStatus("ETHEREAL") && (! target.hasStatus("ETHEREAL")) && (target.resist[5] != 1)){
+				$("#text").append('<p>The spell fails!</p>');
+				return 0;
+			}
+			if(Math.random() < target.resist[3]){
+				if(target == player){
+					$("#text").append('<p>You resist the spell!</p>');
+				} else{
+					$("#text").append('<p>The '+target.name+' resists the spell!</p>');
+				}
+				return 0;
+			}
+			
+			if(inflictStatus(target, spell.value)){
+				if(target == player){
+					$("#text").append('<p>You are '+generateStatusByName(spell.value).description+'.</p>');
+				} else{
+					$("#text").append('<p>The '+target.name+' is '+generateStatusByName(spell.value).description+'.</p>');
+				}
+				
+				if(spell.value == "VULNERABLE"){
+					var magnitude = target.getStatus("VULNERABLE").value * (1 + (.5 * (actor.skills[spell.skill]/100)));
+					target.statuses[target.statuses.length-1].value = magnitude;
+				}
+			} else{
+				$("#text").append('<p>The spell has no effect!</p>');
+			}
+			
+			if(actor == player){ actor.giveExperience(spell.skill, spell.magicka * 4); }
+		break;
+		
+		case "RESTORE":
+			var output = spell.description;
+			if(actor == player){ output=output.replace("NAME", "you"); }
+			else { output=output.replace("NAME", "the "+actor.name); }
+			if(actor != player){ output=output.replace("NAMR", "your"); }
+			else { output=output.replace("NAMR", "the "+actor.name+"'s"); }
+			
+			var amount = Math.round(spell.value * (1 + (.5 * (actor.skills[spell.skill]/100))));
+			if(amount > actor.baseStats[0] - actor.stats[0]){ amount = actor.baseStats[0] - actor.stats[0]; }
+			if(actor == player){ output += " Your health is restored by " + amount + " points."; } else{ output += " The "+actor.name+"'s health is restored by " + amount + " points."; }
+			actor.damage(0, -amount);
+			$("#text").append('<p>'+output+'</p>');
+			
+			if(actor == player){ actor.giveExperience(spell.skill, amount * 3); }
+		break;
+		
+		case "WARD":
+			if(actor.hasStatus("WARD")){
+				actor.removeStatus("WARD");
+			}
+			var output = spell.description;
+			if(actor == player){ output=output.replace("NAME", "you"); }
+			else { output=output.replace("NAME", "the "+actor.name); }
+			if(actor == player){ output=output.replace("NAMR", "your"); }
+			else { output=output.replace("NAMR", "the "+actor.name+"'s"); }
+			
+			var amount = Math.round(spell.value * (1 + (.5 * (actor.skills[spell.skill]/100))));
+			if(inflictStatus(actor, "WARD")){
+				actor.statuses[actor.statuses.length-1].value = amount;
+				if(actor == player){ output += " You become shielded by a ward of "+amount+" points."; }
+				else { output = " The "+actor.name+" shielded by a ward of "+amount+" points."; }
+			}
+			$("#text").append('<p>'+output+'</p>');
+		break;
+		
+		case "ARMOR":
+			if(actor.hasStatus("ARMOR")){
+				actor.removeStatus("ARMOR");
+			}
+			var output = spell.description;
+			if(actor == player){ output=output.replace("NAME", "you"); }
+			else { output=output.replace("NAME", "the "+actor.name); }
+			if(actor == player){ output=output.replace("NAMR", "your"); }
+			else { output=output.replace("NAMR", "the "+actor.name+"'s"); }
+			
+			var amount = Math.round(spell.value * (1 + (.5 * (actor.skills[spell.skill]/100))));
+			if(inflictStatus(actor, "ARMOR")){
+				actor.statuses[actor.statuses.length-1].value = amount;
+				if(actor == player){ output += " Your armor increases by "+amount+" points."; }
+				else { output = " The "+actor.name+"'s armor increases by "+amount+" points."; }
+			}
+			$("#text").append('<p>'+output+'</p>');
+		break;
+		
+		case "BIND":
+			var output = spell.description;
+			if(actor == player){ output=output.replace("NAME", "you"); }
+			else { output=output.replace("NAME", "the "+actor.name); }
+			if(actor == player){ output=output.replace("NAMR", "your"); }
+			else { output=output.replace("NAMR", "the "+actor.name+"'s"); }
+			
+			var valid = true;
+			if(actor.equipped[0].natural == true){ valid = false; }
+			if(actor.equipped[0].skill > 2){ valid = false; }
+			if(actor.equipped[0].type == spell.value){ valid = false; }
+			if(valid){
+				actor.equipped[0].type = spell.value;
+				var enchant = "fire";
+				if(spell.value == 1){ enchant = "frost"; }
+				if(spell.value == 2){ enchant = "shock"; }
+				if(actor == player){
+					output += " Your "+actor.equipped[0].name+" has become enchanted with "+enchant+"!";
+				} else{
+					output += " The "+actor.name+"'s "+actor.equipped[0].name+" has become enchanted with "+enchant+"!";
+				}
+			} else{
+				output += " The binding fails.";
+			}
+			$("#text").append('<p>'+output+'</p>');
+			
+			if((actor == player)&&(valid)){ actor.giveExperience(spell.skill, spell.magicka); }
+		break;
+		
+		case "DRAIN":
+			var damage = spell.value * (1 + (.5 * (actor.skills[spell.skill]/100)));
+			damage *= (1 - target.resist[3]);
+			damage = Math.round(damage);
+			if(target.hasStatus("ETHEREAL") && (! actor.hasStatus("ETHEREAL")) && (actor.resist[5] != 1)){
+				damage = 0;
+			}
+			if(actor.hasStatus("ETHEREAL") && (! target.hasStatus("ETHEREAL")) && (target.resist[5] != 1)){
+				damage = 0;
+			}
+			var amount = damage;
+			
+			var output = spell.description;
+			if(actor != player){ output=output.replace("NAME", "you"); }
+			else { output=output.replace("NAME", "the "+target.name); }
+			if(actor == player){ output=output.replace("NAMR", "your"); }
+			else { output=output.replace("NAMR", "the "+actor.name+"'s"); }
+			if(damage > 0){
+				if(actor == player){ output += " You drain the "+target.name+" for "+damage+" points!"; }
+				else { output += " The "+actor.name+" drains you for "+damage+" points!"; }
+				target.hitsTaken++;
+			} else{
+				output += " The spell has no effect!";
+			}
+			
+			$("#text").append('<p>'+output+'</p>');
+			
+			target.damage(0, amount);
+			target.damage(1, amount);
+			target.damage(2, amount);
+			if(! target.hasStatus("WARD")){
+				actor.damage(0, -amount);
+				actor.damage(1, -amount);
+				actor.damage(2, -amount);
+			}
+			
+			if(target.stats[0] <= 0){
+				if(target == player){
+					$("#text").append('<p>You are dead.</p>');
+				} else{
+					killEnemy(index);
+				}
+			}
+			
+			if(actor == player){ actor.giveExperience(spell.skill, amount * 4); }
+		break;
+		
+		case "SUMMON":
+			var enemy = level.generateEnemyById(spell.value);
+			enemy.detected = true;
+			
+			var output = spell.description;
+			
+			output=output.replace("NAME", "the "+actor.name);
+			if(actor == player){ output=output.replace("NAMR", "your"); }
+			else { output=output.replace("NAMR", "the "+actor.name+"'s"); }
+			output += " A "+enemy.name+ " emerges from the "+actor.name+"!";
+			rooms[player.location].enemies.push(enemy);
+			
+			$("#text").append('<p>'+output+'</p>');
+		break;
+	}
+	
+	if(actor.hasStatus("INVISIBILITY")){
+		outputStatusRemoved("INVISIBILITY", actor);
+		actor.removeStatus("INVISIBILITY");
+	}
+
+	if((! actor.detected) && (target != null)){
+		actor.sneakModifier += 15;
+		if(! hide(actor, target)){
+			if(target == player){
+				$("#text").append('<p>You spot the '+actor.name+' in the shadows!</p>');
+			} else{
+				$("#text").append('<p>You have been detected.</p>');
+				
+				if((stage == 12)&&(level.objectiveValue == 0)){
+					level.objectiveValue = 1;
+					$("#text").append('<p>Shor\'s gaze turns away.</p>');
+				}
+			}
+		}
+	}
+	
+	updateUI();
+}
+
+
+function doShout(actor, shout, lvl){
+	if(actor.hasStatus("SILENCE")){
+		if(actor == player){ $("#text").append('<p>Your Shout fails!</p>'); }
+		else { $("#text").append('<p>The'+actor.name+' fails to Shout!</p>'); }
+		return 0;
+	}
+	var room = rooms[player.location];
+	var enemies = room.enemies;
+	if((actor == player) && (shout.id != 4)){
+		if(lvl == 0){ $("#text").append("<p>The walls tremble with your Thu'um.</p>"); }
+		if(lvl == 1){ $("#text").append("<p>Your Thu'um shudders through the room.</p>"); }
+		if(lvl == 2){ $("#text").append("<p>You Shout with a Voice like thunder.</p>"); }
+	} else if((actor != player) && (shout.id != 4)){
+		if(lvl == 0){ $("#text").append("<p>The walls tremble with the "+actor.name+"'s Thu'um.</p>"); }
+		if(lvl == 1){ $("#text").append("<p>The "+actor.name+"'s Thu'um shudders through the room.</p>"); }
+		if(lvl == 2){ $("#text").append("<p>The "+actor.name+" Shouts with a Voice like thunder.</p>"); }
+	}
+	if(shout.id != 4){ actor.detected = true; }
+	
+	if(actor.hasStatus("INVISIBILITY")){
+		outputStatusRemoved("INVISIBILITY", actor);
+		actor.removeStatus("INVISIBILITY");
+	}
+	
+	switch(shout.id){
+		case 0:
+			var damage = 25 + (50 * lvl);
+			var damage = Math.round(damage * (1 + (.5 * (actor.skills[5]/100))));
+			if((player.hasStatus("ETHEREAL")) || ( actor.hasStatus("ETHEREAL"))){
+				damage = 0;
+			}
+
+			if(actor == player){
+				for(var i = 0; i < enemies.length; i++){
+					var inflictStamina = Math.round(damage * (1 - enemies[i].resist[5]) * (1-enemies[i].calculateReduction()));
+					
+					if(enemies[i].hasStatus("VULNERABLE")){
+						inflictStamina *= enemies[i].getStatus("VULNERABLE").value;
+					}
+					
+					var inflictHealth = Math.round(inflictStamina/3);
+					enemies[i].damage(0, inflictHealth);
+					enemies[i].damage(1, inflictStamina);
+					
+					if(inflictStamina > 0){
+						enemies[i].detected = true;
+						$("#text").append("<p>The Unrelenting Force hits the "+enemies[i].name+" for "+inflictHealth+" damage to health and "+inflictStamina+" damage to stamina.</p>");
+						
+						enemies[i].hitsTaken++;
+					}
+					
+					if(enemies[i].stats[1] > 25){
+						inflictStatus(enemies[i], "STAGGERED");
+					} else if(inflictStamina > 0){
+						inflictStatus(enemies[i], "PRONE");
+						$("#text").append("<p>The "+enemies[i].name+" is hurled across the room!</p>");
+					}
+					
+					if(enemies[i].stats[0] <= 0){
+						var result = killEnemy(i);
+						if(result != false){ i--; }
+					}
+				}
+			} else{
+				var inflictStamina = Math.round(damage * (1 - player.resist[5]) * (1-player.calculateReduction()));
+				
+				if(player.hasStatus("VULNERABLE")){
+					inflictStamina *= player.getStatus("VULNERABLE").value;
+				}
+				
+				var inflictHealth = Math.round(inflictStamina/2);
+				player.damage(0, inflictHealth);
+				player.damage(1, inflictStamina);
+				
+				if(inflictStamina > 0){
+					$("#text").append("<p>The Unrelenting Force hits you for "+inflictHealth+" damage to health and "+inflictStamina+" damage to stamina.</p>");
+				}
+				
+				if(player.stats[1] > 25){
+					inflictStatus(player, "STAGGERED");
+					$("#text").append("<p>You are staggered.</p>");
+				} else if(inflictStamina > 0){
+					inflictStatus(player, "PRONE");
+					$("#text").append("<p>You are hurled across the room!</p>");
+				}
+				
+				if(player.stats[0] == 0){
+					$("#text").append('<p>You are dead.</p>');
+				}
+			}
+		break;
+		
+		
+		case 1:
+			var damage = 15 + (15 * lvl);
+			var damage = Math.round(damage * (1 + (.5 * (actor.skills[5]/100))));
+			if((player.hasStatus("ETHEREAL")) || ( actor.hasStatus("ETHEREAL"))){
+				damage = 0;
+			}
+			if(actor == player){
+				for(var i = 0; i < enemies.length; i++){
+					var amount = Math.round(damage * (1 - enemies[i].resist[0]));
+					
+					if(enemies[i].hasStatus("VULNERABLE")){
+						amount *= enemies[i].getStatus("VULNERABLE").value;
+					}
+					
+					enemies[i].damage(0, amount);
+					
+					if(damage > 0){
+						enemies[i].detected = true;
+						enemies[i].hitsTaken++;
+						$("#text").append("<p>The Fire Breath incinerates the "+enemies[i].name+" for "+amount+" damage.</p>");
+						if(inflictStatus(enemies[i], "FIRE")){
+							var status = enemies[i].statuses[enemies[i].statuses.length-1];
+							status.value = 5 + (5 * lvl);
+							stats.duration = 3 + (1 * lvl);
+						}
+					}
+					
+					if(enemies[i].stats[0] <= 0){
+						var result = killEnemy(i);
+						if(result != false){ i--; }
+					}
+				}
+			} else{
+				damage = Math.round(damage * (1 - player.resist[0]));
+				
+				if(player.hasStatus("VULNERABLE")){
+					amount *= player.getStatus("VULNERABLE").value;
+				}
+				
+				player.damage(0, damage);
+				
+				if(damage > 0){
+					$("#text").append("<p>The Fire Breath incinerates you for "+damage+" damage.</p>");
+					if(inflictStatus(player, "FIRE")){
+						$("#text").append("<p>You are lit ablaze.</p>");
+					}
+				}
+				
+				if(player.stats[0] == 0){
+					$("#text").append('<p>You are dead.</p>');
+				}
+			}
+		break;
+		
+		case 2:
+			var affectedLevel = 5 + (lvl * 10);
+			
+			if(actor == player){
+				for(var i = 0; i < enemies.length; i++){
+					if(enemies[i].equipped[0].natural == false){
+						if(enemies[i].level <= affectedLevel){
+							var it = enemies[i].equipped[0];
+							$("#text").append("<p>The "+enemies[i].name+"'s "+it.name+" is ripped from its hands and clatters to the floor!</p>");
+							room.inventory.push(it);
+							enemies[i].equipped[0] = generateWeaponById(11);
+							if(inflictStatus(enemies[i], "STAGGERED")){
+								$("#text").append("<p>The "+enemies[i].name+" is staggered.</p>");
+							}
+						} else{
+							$("#text").append("<p>The "+enemies[i].name+" is too powerful to be affected by the Shout.</p>");
+						}
+					}
+				}
+			} else{
+				if((player.equipped[0].natural == false)&&(! player.hasStatus("ETHEREAL"))){
+					if(player.level <= affectedLevel){
+						var it = player.equipped[0];
+						$("#text").append("<p>Your "+it.name+" is ripped from your hands and clatters to the floor!</p>");
+						room.inventory.push(it);
+						player.weight -= it.weight;
+						player.calculateWeight();
+						if(player.race != "Kaaz"){
+							player.equipped[0] = generateWeaponById(11);
+						} else{
+							player.equipped[0] = generateWeaponById(13);
+						}
+						if(inflictStatus(player, "STAGGERED")){
+							$("#text").append("<p>You are staggered.</p>");
+						}
+					} else{
+						$("#text").append("<p>The Shout is not strong enough to affect you.</p>");
+					}
+				}
+			}
+		break;
+		
+		case 3:
+			if(inflictStatus(actor, "ETHEREAL")){
+				var duration = 3 + (lvl * 2);
+				actor.statuses[actor.statuses.length-1].duration = duration;
+				if(actor == player){
+					$("#text").append("<p>Your physical form fades and becomes ethereal.</p>");
+				} else{
+					$("#text").append("<p>The "+actor.name+"'s physical form fades and becomes etheral.</p>");
+				}
+			}
+		break;
+		
+		case 4:
+			if(inflictStatus(actor, "AURA WHISPER")){
+				actor.statuses[actor.statuses.length-1].value = lvl;
+				if(actor == player){
+					$("#text").append("<p>Your Thu'um is a whisper. The auras of nearby enemies fill your vision.</p>");
+					updateMap();
+				} else{
+					$("#text").append("<p>You sense a whispered Thu'um touch your presence. You have been detected!</p>");
+					player.detected = true;
+					
+					if((stage == 12)&&(level.objectiveValue == 0)){
+						level.objectiveValue = 1;
+						$("#text").append('<p>Shor\'s gaze turns away.</p>');
+					}
+				}
+			}
+		break;
+		
+		case 5:
+			var affectedLevel = 15 + (lvl * 5);
+			
+			if(actor == player){
+				for(var i = 0; i < enemies.length; i++){
+					if(enemies[i].level <= affectedLevel){
+						if(inflictStatus(enemies[i], "ETERNITY BIND")){
+							enemies[i].detected = true;
+							$("#text").append("<p>The "+enemies[i].name+" becomes shrouded by an otherworldly aura. The "+enemies[i].name+" is bound to the Void!</p>");
+						}
+					} else{
+						$("#text").append("<p>The "+enemies[i].name+" is too powerful to be affected by the Shout.</p>");
+					}
+				}
+			}
+		break;
+		
+		case 6:
+			var damage = 15 + (15 * lvl);
+			var damage = Math.round(damage * (1 + (.5 * (actor.skills[5]/100))));
+			if((player.hasStatus("ETHEREAL")) || ( actor.hasStatus("ETHEREAL"))){
+				damage = 0;
+			}
+
+			if(actor == player){
+				for(var i = 0; i < enemies.length; i++){
+					var amount = Math.round(damage * (1 - enemies[i].resist[1]) );
+					
+					if(enemies[i].hasStatus("VULNERABLE")){
+						amount *= enemies[i].getStatus("VULNERABLE").value;
+					}
+					
+					enemies[i].damage(0, amount);
+					enemies[i].damage(1, amount);
+					
+					if(amount > 0){
+						enemies[i].detected = true;
+						enemies[i].hitsTaken++;
+						$("#text").append("<p>The Frost Breath freezes the "+enemies[i].name+" for "+amount+" damage to health and stamina.</p>");
+					}
+					
+					if((enemies[i].stats[1] <= 0) && (amount > 0)){
+						if(inflictStatus(enemies[i], "FROZEN")){
+							$("#text").append("<p>The "+enemies[i].name+" is frozen solid!</p>");
+						}
+					}
+					
+					if(enemies[i].stats[0] <= 0){
+						var result = killEnemy(i);
+						if(result != false){ i--; }
+					}
+				}
+			} else{
+				var amount = Math.round(damage * (1 - player.resist[1]));
+				
+				if(player.hasStatus("VULNERABLE")){
+					amount *= player.getStatus("VULNERABLE").value;
+				}
+				
+				player.damage(0, amount);
+				player.damage(1, amount);
+				
+				if(amount > 0){
+					$("#text").append("<p>The Frost Breath hits you for "+damage+" damage to health and stamina.</p>");
+				}
+				
+				if(player.stats[1] <= 0){
+					if(inflictStatus(player, "FROZEN")){
+						$("#text").append("<p>You are frozen solid!</p>");
+					}
+				}
+				
+				if(player.stats[0] == 0){
+					$("#text").append('<p>You are dead.</p>');
+				}
+			}
+		break;
+			
+		case 7:
+			var affectedLevel = 10 + (lvl * 5);
+			
+			if(actor == player){
+				for(var i = 0; i < enemies.length; i++){
+					if((enemies[i].level <= affectedLevel)&&(enemies[i].isAnimal)){
+						if(inflictStatus(enemies[i], "KYNE'S PEACE")){
+							if(! enemies[i].hasStatus("WARD")){
+								enemies[i].detected = true;
+								$("#text").append("<p>The "+enemies[i].name+" has become calm and peaceful. It pursues the call of Kyne.</p>");
+								enemies.splice(i, 1);
+								i--;
+							} else{
+								$("#text").append("<p>The ward of "+enemies[i].name+" protects it from the Shout.</p>");
+							}
+
+						}
+					} else{
+						$("#text").append("<p>The "+enemies[i].name+" is too powerful to be affected by the Shout.</p>");
+					}
+				}
+				
+				// Award Wrath of Kaan
+				
+				if((stage == 10)&&(player.location == level.goal) && (level.objectiveValue == 0) && (enemies.length == 0)){
+					$("#text").append("<p>You have completed Kyne's trial. Her favor showers upon you.</p>");
+					
+					var item = generateWeaponById(49);
+					player.inventory.push(item);
+					player.calculateWeight();
+					updateUI();
+					
+					$("#text").append("<p>You have received "+item.name+".</p>");
+				}
+			}
+		break;
+			
+		case 8:
+			if(inflictStatus(actor, "ELEMENTAL FURY")){
+				var magnitude = 1 + (lvl * .25);
+				actor.statuses[actor.statuses.length-1].value = magnitude;
+				if(actor == player){
+					if(lvl == 0){
+						$("#text").append("<p>You become enveloped in graceful light. Your attacks will always deal critical hits!</p>");
+					} else if(lvl == 1){
+						$("#text").append("<p>You become enveloped in graceful light. Your attacks will always deal critical hits, and more powerfully!</p>");
+					} else if(lvl == 2){
+						$("#text").append("<p>You become enveloped in graceful light. Your attacks will always deal critical hits, and much more powerfully!</p>");
+					}
+					
+				} else{
+					$("#text").append("<p>The "+actor.name+" becomes enveloped in graceful light. Their attacks will now deal critical hits!</p>");
+				}
+			}
+		break;
+	}
+	
+	if(actor == player){
+		player.giveExperience(5, 75+(75*lvl));
+	}
+	
+	actor.shoutRecharge = shout.recharge[lvl];
+	if((actor == player) && (player.race == "Lokolteiren")){
+		actor.shoutRecharge = Math.round(actor.shoutRecharge * .8);
+	}
+	if((actor == player) && (player.godMode)){
+		actor.shoutRecharge = 0;
+	}
+	
+	updateUI();
+	
+}
+
+function enemyAction(enemy){
+	if((enemy.shouts.length > 0) && (enemy.shoutRecharge==0) && (enemy.detected) && (! enemy.hasStatus("SILENCE"))){
+		doShout(enemy, enemy.shouts[0], enemy.shouts[0].level);
+	} else if((enemy.equipped[3] == null) || (! enemy.detected)){
+		if((enemy.stats[1] >= enemy.equipped[0].weight * 2) && (enemy.equipped[0].skill==2)){
+			if(Math.random() < .25){
+				attackWithWeapon(enemy, player, 1, 0);
+			} else{
+				attackWithWeapon(enemy, player, 2, 0);
+			}
+		} else{
+			attackWithWeapon(enemy, player, 1, 0);
+		}
+	} else{
+		if((enemy.stats[2] >= calculateSpellCost(enemy.equipped[3].magicka, enemy)) && (! enemy.hasStatus("SILENCE"))){
+			castSpell(enemy, player, 0);
+		} else{
+			if((enemy.stats[1] >= enemy.equipped[0].weight * 2) && (enemy.equipped[0].skill==2)){
+				if(Math.random() < .25){
+					attackWithWeapon(enemy, player, 1, 0);
+				} else{
+					attackWithWeapon(enemy, player, 2, 0);
+				}
+			} else{
+				attackWithWeapon(enemy, player, 1, 0);
+			}
+		}
+	}
+}
+
+
+function killEnemy(index){
+	var room = rooms[player.location];
+	var enemy = room.enemies[index];
+	var items = new Array();
+	
+	if((enemy.name == "Priest of the Pale, Bahlok") && (! enemy.hasStatus("ETERNITY BIND"))){
+		reviveBahlok();
+		return false;
+	}
+	
+	if(enemy.equipped[0] != null){
+		if(! enemy.equipped[0].natural){ items.push(enemy.equipped[0]); }
+	}
+	if(enemy.equipped[1] != null){
+		if(! enemy.equipped[1].natural){ items.push(enemy.equipped[1]); }
+	}
+	if(enemy.equipped[2] != null){
+		if(! enemy.equipped[2].natural){ items.push(enemy.equipped[2]); }
+	}
+	for(var i = 0; i < enemy.inventory.length; i++){
+		items.push(enemy.inventory[0]);
+	}
+	for(var i = 0; i < items.length; i++){
+		room.inventory.push(items[i]);
+	}
+	
+	var output = '<p>The '+enemy.name+' is dead.';
+	if(items.length > 0){ output += ' Its items fall to the floor.'; }
+	output += '</p>';
+	$("#text").append(output);
+	
+	if((enemy.name == "Flame Atronach") || (enemy.name == "Flame Atronach Matriarch")){
+		$("#text").append('<p>The '+enemy.name+' explodes.</p>');
+		
+		if(Math.random() < 1 * (1-player.resist[0])){
+			if(inflictStatus(player, "FIRE")){
+				$("#text").append('<p>You are set on fire!</p>');
+				if(enemy.name == "Flame Atronach Matriarch"){
+					player.statuses[player.statuses.length-1].value = 10;
+				}
+			}
+		}
+		for(var i = 0; i < room.enemies.length; i++){
+			if(Math.random() < 1 * (1-room.enemies[i].resist[0])){
+				if(inflictStatus(room.enemies[i], "FIRE")){
+					room.enemies[i].detected = true;
+					$("#text").append('<p>The '+room.enemies[i].name+' is set on fire!</p>');
+					if(enemy.name == "Flame Atronach Matriarch"){
+						room.enemies[i].statuses[room.enemies[i].statuses.length-1].value = 10;
+					}
+				}
+			}
+		}
+	}
+	
+	if((enemy.name == "Dwarven Spider") || (enemy.name == "Dwarven Spider Welder")){
+		$("#text").append('<p>The '+enemy.name+' bursts with electricity.</p>');
+		var damage = Math.round(10 * (1 - player.resist[2]));
+		player.damage(0, damage);
+		player.damage(2, damage);
+		if(damage > 0){
+			$("#text").append('<p>You are shocked for '+damage+' damage.</p>');
+		}
+		if(player.stats[0] == 0){
+			$("#text").append('<p>You are dead.</p>');
+		}
+		for(var i = 0; i < room.enemies.length; i++){
+			if(i != index){
+				var damage = Math.round(10 * (1 - room.enemies[i].resist[2]));
+				room.enemies[i].damage(0, damage);
+				room.enemies[i].damage(2, damage);
+				if(damage > 0){
+					$("#text").append('<p>The '+room.enemies[i].name+' is shocked for '+damage+' damage.</p>');
+				}
+				if(room.enemies[i].stats[0] == 0){
+					room.enemies[i].stats[0] = 1;
+				}
+			}
+		}
+	}
+	
+	if(enemy.name == "Ice Wraith"){
+		$("#text").append('<p>The '+enemy.name+' bursts into shards of ice.</p>');
+		var damage = Math.round(10 * (1 - player.resist[1]));
+		player.damage(0, damage);
+		player.damage(1, damage);
+		if(damage > 0){
+			$("#text").append('<p>You are chilled for '+damage+' damage.</p>');
+		}
+		if(player.stats[0] == 0){
+			$("#text").append('<p>You are dead.</p>');
+		} else{
+			if(player.stats[1] == 0){
+				if(inflictStatus(player, "FROZEN")){
+					$("#text").append("<p>You are frozen solid!</p>");
+				}
+			}
+		}
+		
+		for(var i = 0; i < room.enemies.length; i++){
+			if(i != index){
+				var damage = Math.round(10 * (1 - room.enemies[i].resist[1]));
+				room.enemies[i].damage(0, damage);
+				room.enemies[i].damage(1, damage);
+				if(damage > 0){
+					$("#text").append('<p>The '+room.enemies[i].name+' is chilled for '+damage+' damage.</p>');
+				}
+				if(room.enemies[i].stats[0] == 0){
+					room.enemies[i].stats[0] = 1;
+				}
+				if(room.enemies[i].stats[1] == 0){
+					if(inflictStatus(room.enemies[i], "FROZEN")){
+						$("#text").append("<p>The "+room.enemies[i].name+" is frozen solid!</p>");
+					}
+				}
+			}
+		}
+	}
+	
+	room.enemies.splice(index, 1);
+	
+	if(enemy.hasStatus("ETERNITY BIND")){
+		$("#text").append('<p>A tear into the Void rips open. The '+enemy.name+' is pulled into the Void!</p>');
+		for(var i = 0; i < room.enemies.length; i++){
+			if(room.enemies[i].hasStatus("ETERNITY BIND")){
+				$("#text").append('<p>The '+room.enemies[i].name+' is pulled into the Void!</p>');
+				room.enemies.splice(i, 1);
+				i--;
+			}
+		}
+		$("#text").append('<p>The Void tear closes.</p>');
+		
+		if(enemy.name == "Priest of the Pale, Bahlok"){
+			finOblaan();
+		}
+	}
+	
+	if((stage == 10)&&(enemy.isAnimal)){
+		if(level.objectiveValue == 0){
+			$("#text").append('<p>Kyne sheds a single tear.</p>');
+		}
+		
+		level.objectiveValue++;
+	}
+	
+	if((stage == 13)&&(enemy.name == "Moth Priestess")){
+		$("#text").append('<p>Dibella turns a cold shoulder.</p>');
+	}
+	
+	if((enemy.name.indexOf("Uderfrykte") > -1) && (enemy.hitsTaken == 1)){
+		var gameData = {valid:true};
+		
+		$.ajax({
+			url : "give-uderfrykte.php",
+			type: "POST",
+			data : gameData,
+			timeout:4000,
+			success: function(data, textStatus, jqXHR)
+			{
+				if(data != ""){
+					$('<div id="modal"></div>').appendTo('body')
+						.html('<div id="content" style="height:150px;"><h4 style="margin-left:20px">You have obtained the Uderfrykte\'s Skull!</h4><div style="margin-left:45px; margin-top:24px;"><div class="inventory-tile" style="background-image:url(assets/images/items/inventory-render/bg_4.png);" ><img class="item-image" width="48" height="48" src="assets/images/items/inventory-render/uderfrykte.png" title="Uderfrykte\'s Skull" /></div></div></div>')
+						.dialog({
+							modal: true, title: '', zIndex: 10000, autoOpen: true,
+							width: '300', resizable: false,
+							buttons: {},
+							close: function (event, ui) {
+								$(this).remove();
+							}
+						});
+						$('button').blur();
+					
+				}
+			}
+		});
+	}
+	
+}
+
+function hide(actor, opposer){
+	var weightMultiplier = 1 - (.5 * (actor.weight / actor.baseStats[1]));
+	var sneakRoll = Math.floor( ((Math.random()*actor.skills[4])+1) * weightMultiplier );
+	sneakRoll -= actor.sneakModifier;
+	if(sneakRoll <= opposer.skills[4]){
+		actor.detected = true;
+		if(actor != player){
+			player.giveExperience(4, opposer.skills[4]*1);
+		}
+		return false;
+	} else{
+		if(actor == player){
+			player.giveExperience(4, opposer.skills[4]*4);
+		}
+		return true;
+	}
+	return false;
+}
+
+function isAble(actor){
+	var able = true;
+	if(actor.stats[0] <= 0){ able = false; }
+	if(actor != player){
+		if(! player.detected){ able = false; }
+	}
+	if(actor.hasStatus("STAGGERED")){ able = false; }
+	if((actor.hasStatus("PARALYSIS")) && (actor.stats[0] > 0)){
+		able = false;
+		if(actor == player){ $("#text").append('<p>You are paralyzed.</p>'); }
+		else{ $("#text").append('<p>The '+actor.name+ ' is paralyzed.</p>'); }
+	}
+	if((actor.hasStatus("PRONE")) && (actor.stats[0] > 0)){
+		able = false;
+		if(actor == player){ $("#text").append('<p>You are prone.</p>'); }
+		else{ $("#text").append('<p>The '+actor.name+ ' is prone.</p>'); }
+	}
+	if((actor.hasStatus("FROZEN")) && (actor.stats[0] > 0)){
+		able = false;
+		if(actor == player){ $("#text").append('<p>You are frozen.</p>'); }
+		else{ $("#text").append('<p>The '+actor.name+ ' is frozen.</p>'); }
+	}
+	if((actor.hasStatus("KYNE'S PEACE")) && (actor.stats[0] > 0)){
+		able = false;
+		if(actor == player){ $("#text").append('<p>You are calm and peaceful.</p>'); }
+		else{ $("#text").append('<p>The '+actor.name+ ' is calm and peaceful.</p>'); }
+	}
+	return able;
+}
+
+function processEndOfTurn(){
+	var room = rooms[player.location];
+	for(var i = 0; i < player.statuses.length; i++){
+		var status = player.statuses[i];
+		status.duration += status.increment;
+		if(status.duration == 0){
+			outputStatusRemoved(status.name, player);
+			player.statuses.splice(i, 1);
+			i--;
+		}
+		if((status.name == "INVISIBILITY")&&(status.duration == 1)){
+			$("#text").append('<p>Your invisibility is beginning to fade....</p>');
+		}
+	}
+	
+	if(room.hasFeature("POISON")){
+		if(Math.random() < .5 * (1-player.resist[4])){
+			if(inflictStatus(player, "POISON")){
+				$("#text").append('<p>You inhale the toxic fumes of the room. You become poisoned!</p>');
+			}
+		}
+		for(var n = 0; n < room.enemies.length; n++){
+			var enemy = room.enemies[n];
+			if(Math.random() < .5 * (1-enemy.resist[4])){
+				if(inflictStatus(enemy, "POISON")){
+					$("#text").append('<p>The '+enemy.name+' inhales the toxic fumes of the room. It becomes poisoned!</p>');
+				}
+			}
+		}
+	}
+	
+	if(player.hasStatus("FIRE")){
+		var damage = player.getStatus("FIRE").value;
+		var damage = Math.round(damage * (1 - player.resist[0]));
+		
+		if(player.hasStatus("VULNERABLE")){
+			damage *= player.getStatus("VULNERABLE").value;
+		}
+		
+		player.damage(0, damage);
+		if(damage > 0){
+			$("#text").append('<p>You burn for '+damage+' damage.</p>');
+		}
+	}
+	if(player.hasStatus("POISON")){
+		var damage = Math.round(5 * (1 - player.resist[4]));
+		
+		if(player.hasStatus("VULNERABLE")){
+			damage *= player.getStatus("VULNERABLE").value;
+		}
+		
+		player.damage(0, damage);
+		if(damage > 0){
+			$("#text").append('<p>The poison wounds you for '+damage+' damage.</p>');
+		}
+	}
+	if((player.hasStatus("PRONE")) && (player.getStatus("PRONE").duration > 2)){
+		if( (! player.hasStatus("FROZEN")) && (! player.hasStatus("PARALYSIS"))){
+			outputStatusRemoved("PRONE", player);
+			player.removeStatus("PRONE");
+		}
+	}
+	
+	for(var n = 0; n < room.enemies.length; n++){
+		var enemy = room.enemies[n];
+		for(var i = 0; i < enemy.statuses.length; i++){
+			var status = enemy.statuses[i];
+			status.duration += status.increment;
+			if(status.duration == 0){
+				outputStatusRemoved(status.name, enemy);
+				enemy.statuses.splice(i, 1);
+				i--;
+			}
+		}
+		
+		if(enemy.hasStatus("FIRE")){
+			var damage = enemy.getStatus("FIRE").value;
+			
+			if(enemy.hasStatus("VULNERABLE")){
+				damage *= enemy.getStatus("VULNERABLE").value;
+			}
+			
+			damage = Math.round(damage * (1 - enemy.resist[0]));
+			enemy.damage(0, damage, false);
+			if(damage > 0){
+				$("#text").append('<p>The '+enemy.name+' burns for '+damage+' damage.</p>');
+			}
+		}
+		if(enemy.hasStatus("POISON")){
+			var damage = enemy.getStatus("POISON").value;
+			damage = Math.round(5 * (1 - enemy.resist[4]));
+			
+			if(enemy.hasStatus("VULNERABLE")){
+				damage *= enemy.getStatus("VULNERABLE").value;
+			}
+			
+			enemy.damage(0, damage, false);
+			if(damage > 0){
+				$("#text").append('<p>Poison wounds the '+enemy.name+' for '+damage+' damage.</p>');
+			}
+		}
+		if((enemy.hasStatus("PRONE")) && (enemy.getStatus("PRONE").duration > 2)){
+			if( (! enemy.hasStatus("FROZEN")) && (! enemy.hasStatus("PARALYSIS"))){
+				outputStatusRemoved("PRONE", enemy);
+				enemy.removeStatus("PRONE");
+			}
+		}
+		
+		
+		if(enemy.stats[0] == 0){
+			killEnemy(n);
+			n--;
+		} else{
+			if((enemy.name == "Colossal Frostbite Spider") && (enemy.shoutRecharge == 0)){
+				enemy.shoutRecharge = 4;
+				var spider = level.generateEnemyById(0);
+				spider.detected = true;
+				room.enemies.push(spider);
+				$("#text").append("<p>The webs shift. A Frostbite Spider crawls out from beneath the Colossal Frostbite Spider!</p>");
+			}
+			
+			if((enemy.name == "Dwarven Centurion") && (enemy.shoutRecharge == 0)){
+				enemy.shoutRecharge = 4;
+				var spider = level.generateEnemyById(0);
+				if(Math.random() < .15){ spider = level.generateEnemyById(3); }
+				spider.detected = true;
+				room.enemies.push(spider);
+				$("#text").append("<p>The vents clank and open, and a "+spider.name+" drops down into the room!</p>");
+			}
+		}
+	}
+	
+	if((player.regenFlags[0]) && (! player.hasStatus("FIRE")) && (! player.hasStatus("POISON")) && (player.stats[0] > 0)){ player.damage(0, -player.regen[0]); }
+	if(player.regenFlags[1]){ player.damage(1, -player.regen[1]); }
+	if(player.regenFlags[2]){ player.damage(2, -player.regen[2]); }
+	player.regenFlags[0] = true;
+	player.regenFlags[1] = true;
+	player.regenFlags[2] = true;
+	
+	if(player.shoutRecharge > 0){
+		player.shoutRecharge--;
+		if(player.shoutRecharge == 0){
+			$("#text").append("<p>Your Thu'um is ready.</p>");
+		}
+	}
+	
+	for(var i = 0; i < room.enemies.length; i++){
+		var enemy = room.enemies[i];
+		if((enemy.regenFlags[0]) && (! enemy.hasStatus("FIRE")) && (! enemy.hasStatus("POISON"))){ enemy.damage(0, -enemy.regen[0]); }
+		if(enemy.regenFlags[1]){ enemy.damage(1, -enemy.regen[1]); }
+		if(enemy.regenFlags[2]){ enemy.damage(2, -enemy.regen[2]); }
+		enemy.regenFlags[0] = true;
+		enemy.regenFlags[1] = true;
+		enemy.regenFlags[2] = true;
+		if(enemy.shoutRecharge > 0){
+			enemy.shoutRecharge--;
+		}
+	}
+	
+	if(stage == 6){
+		if(player.location == 24 || 14 || 4){
+			if(rooms[player.location].enemies.length > 0){
+				if(rooms[player.location].enemies[0].name == "Priest of the Pale, Bahlok"){
+					processBahlok();
+				}
+			}
+		}
+	}
+	
+	if(! player.hasLeveledUp){
+		gameState = "LEVEL UP";
+		$("#text").append('<p>Select an attribute to increase:</p><p><dl>');
+		$("#text").append('<dd>HAAS : health</dd>');
+		$("#text").append('<dd>GAAN : stamina</dd>');
+		$("#text").append('<dd>LAH  : magicka</dd>');
+		$("#text").append('</dl></p>');
+	}
+	
+	if((player.stats[0] <= 0) && (room.enemies.length == 0)){
+		$("#text").append('<p>Commands:</p><p><dl>');
+		$("#text").append('<dd>VAHRUKT # : load a previous save</dd>');
+		$("#text").append('</dl></p>');
+		gameState = "END GAME";
+	}
+
+	updateUI();
+}
+
+function processBahlok(){
+	var room = rooms[player.location];
+	var bahlok = room.enemies[0];
+	if(player.location == 24){
+		if(bahlok.stats[0] <= 300){
+			for(var i = 0; i < bahlok.statuses.length; i++){
+				bahlok.statuses.splice(i, 1);
+				i--;
+			}
+			bahlok.stats[1] = bahlok.baseStats[1];
+			bahlok.stats[2] = bahlok.baseStats[2];
+			bahlok.statuses.push(generateStatusByName("WARD"));
+			bahlok.statuses[0].value = 50;
+			bahlok.equipped[3] = generateSpellById(28);
+			bahlok.shoutRecharge = 0;
+			rooms[14].enemies = new Array();
+			rooms[23].enemies = new Array();
+			rooms[25].enemies = new Array();
+			rooms[14].enemies.push(bahlok);
+			player.goal = 14;
+			level.goal = 14;
+			rooms[24].enemies.splice(0, 1);
+			$("#text").append('<p>"Mey, dinok meyz fah hi." Bahlok vanishes in an icy whirlwind and retreats BROM.  Doors fly open BROM, JER, and WELKAND.</p>');
+			rooms[24].paths = new Array(true, false, true, true);
+			
+			updateMap();
+		}
+	}
+	
+	if(player.location == 14){
+		if(bahlok.stats[0] <= 100){
+			for(var i = 0; i < bahlok.statuses.length; i++){
+				bahlok.statuses.splice(i, 1);
+				i--;
+			}
+			bahlok.stats[1] = bahlok.baseStats[1];
+			bahlok.baseStats[2] = 160;
+			bahlok.stats[2] = bahlok.baseStats[2];
+			bahlok.regen[2] = 30;
+			bahlok.stats[2] = bahlok.baseStats[2];
+			bahlok.statuses.push(generateStatusByName("WARD"));
+			bahlok.statuses[0].value = 50;
+			bahlok.statuses.push(generateStatusByName("ARMOR"));
+			bahlok.statuses[1].value = 40;
+			bahlok.equipped[3] = generateSpellById(23);
+			bahlok.shoutRecharge = 0;
+			rooms[4].enemies = new Array();
+			rooms[4].enemies.push(bahlok);
+			player.goal = 4;
+			level.goal = 1;
+			rooms[14].enemies.splice(0, 1);
+			$("#text").append('<p>"Neh viir, neh feim. Meyz, faas dii bah!" Bahlok vanishes in an icy whirlwind and retreats BROM.</p>');
+			rooms[14].paths = new Array(true, false, false, false);
+			
+			updateMap();
+		}
+	}
+}
+
+function reviveBahlok(){
+	$("#text").append('<p>Bahlok fades into a cold mist. The vapors scatter and reform at the center of the chamber. A wind surges through the dungeon. "Ni joor, mey. Hi lost het nid suleyk."</p>');
+	var bahlok = rooms[player.location].enemies[0];
+	bahlok.stats[0] = 100;
+}

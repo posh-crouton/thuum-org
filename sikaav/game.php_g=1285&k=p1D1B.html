@@ -1,0 +1,2146 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+	<title>Game #1285 | Thuum.org Sikaav</title>
+
+<meta name="description" content="Play Sikaav, a crossword game based on Scrabble® for Dovahzul, the dragon language of Skyrim! Play for free in competitive or cooperative matches with 1-4 players.">
+
+<meta property="og:description" content="Play Sikaav, a crossword game for Dovahzul, the dragon language of Skyrim! Play for free in competitive or cooperative matches with 1-4 players." />
+
+<meta property="og:image" content="https://www.thuum.org/sikaav/img/og_2.jpg" />
+
+<link rel="icon" type="image/png" href="favicon.png" />
+
+<link rel="stylesheet" type="text/css" href="css/style.min.css%3Fv=5.css" />
+<link rel="stylesheet" type="text/css" href="css/jquery-ui.css" />
+<link rel="stylesheet" type="text/css" href="css/magnific-popup.css" />
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+<script src="js/libs/magnific-popup.min.js"></script>
+<script src="js/script.js"></script>
+</head>
+
+
+
+
+<body>
+
+<script type="text/javascript">
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-37351553-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+	ga.src = 'https://stats.g.doubleclick.net/dc.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+
+
+<div class="content">
+	<header>
+    	<a class="sikaav" href="index.html">Sikaav</a>
+        <a class="browse desktop" href="browse.php.html">Browse</a>
+        <a class="leaderboard desktop" href="leaderboard.php.html">Leaderboard</a>
+        <a class="rules desktop" href="rules.php.html">Rules</a>
+    	<a class="thuum" href="../message.php%3Fto=1.html">Thuum.org</a>
+        <div id="panel" class="desktop">
+        	        		<a href="game.php%3Fg=1285&amp;k=p1D1B.html#login" class="login-btn">Log In</a>
+                    </div>
+        <div id="panel" class="mobile">
+        	<a href="game.php%3Fg=1285&amp;k=p1D1B.html#" class="hamburger"></a>
+        </div>
+    </header>
+    
+    <div class="mobile-nav">
+    	<a class="browse" href="browse.php.html">Browse</a>
+    	<a class="leaderboard" href="leaderboard.php.html">Leaderboard</a>
+        <a class="rules" href="rules.php.html">Rules</a>
+        
+                	<a href="game.php%3Fg=1285&amp;k=p1D1B.html#login" class="login-btn">Log In</a>
+            </div>
+    
+    <div class="frame center"><a href="../viewnews.php%3Fthread=217.html" style="color:#fff;">Sikaav Tournament 2018</a></div>
+    
+	<div class="mfp-hide" id="login">
+    <h2>Member Login</h2>
+    <p>Use your Thuum.org account to sign in. Don't have one yet? <a href="http://thuum.org/useraccount.php" target="_blank">Sign up!</a></p>
+    <form name="login" id="login-form" action="../message.php%3Fto=1.html" method="post">
+        <input id="email" type="text" class="input" name="email" maxlength="255" value="" placeholder="Email" />
+        <input id="password" type="password" class="input" name="password" maxlength="50" placeholder="Password" />
+        <div class="checkbox"><input type="checkbox" name="remember" >Remember Me</div>
+    <input id="submit" type="submit" class="submit button" name="action" value="Log In" />
+    <div class="feedback">Please enter your email and password.</div>
+    </form>        
+</div>
+    
+<script type="text/javascript">
+
+	$(document).ready(function(){
+		$('.login-btn').magnificPopup({
+		  type:'inline',
+		  midClick: true
+		});
+		
+		$('.login-btn').click(function(e){
+			$(".mfp-content #login-form").submit(function(e) {
+				e.preventDefault();
+				
+				$(".mfp-content .feedback").hide();
+				
+				if(($("#login #email").val() == "") || ($("#login #password").val() == "")){
+					$(".mfp-content .feedback").html("Please enter your email and password.");
+					$(".mfp-content .feedback").show();
+				
+					return false;
+				}
+				
+				$.ajax({
+					   type: "POST",
+					   url: "ajax/login.php",
+					   data: $(".mfp-content #login-form").serialize(),
+					   beforeSend: function(){
+						   $(".mfp-content #submit").attr("value", "Logging in...");
+						   $(".mfp-content #submit").attr("enabled", "false");
+					   },
+					   success: function(data)
+					   {
+						   console.log(data);	   
+							var result = parseInt(data);
+							
+							switch(result){
+								case 0:
+								window.location.reload(true); 
+								break;
+								
+								case 1:
+								$(".mfp-content .feedback").html("Your email or password are incorrect. Forgot your password? Contact admin@thuum.org.");
+								break;
+								
+								case 2:
+								$(".mfp-content .feedback").html("This account hasn't been activated yet.  Please check your email for instructions on how to activate your account.");
+								break;
+								
+								case 3:
+								$(".mfp-content .feedback").html("This account has been temporarily banned.  An email will be sent to you regarding further notice when the ban expires.");
+								break;
+								
+								case 4:
+								$(".mfp-content .feedback").html("An error occurred. Check your email and password and try again.");
+								break;
+								
+								case 5:
+								$(".mfp-content .feedback").html("This account has been locked due to too many failed logins. Please conact admin@thuum.org for further assistance.");
+								break;
+							}
+							
+							if(isNaN(result)){
+								$(".mfp-content .feedback").html("An error occurred. Please try again or contact admin@thuum.org if you continue to experience this error.");
+							}
+							
+							if(result != 0){
+								$("#login #password").val("");
+								$(".mfp-content .feedback").show();
+								$(".mfp-content #submit").attr("value", "Log In");
+								$(".mfp-content #submit").attr("enabled", "true");
+							}
+							
+					   },
+					   error: function(){
+						   $(".feedback").html("An error occured while logging in. Check your connection and try again.");
+						   $(".feedback").show();
+						   $(".mfp-content #submit").attr("value", "Log In");
+						   $(".mfp-content #submit").attr("enabled", "true");
+					   }
+				});
+			});		
+		});
+		
+		
+	});
+
+</script>
+	    
+        
+    	    
+        
+        	
+        <div class="container game center">
+            
+                        
+			            
+            <div class="board-window">
+            	<div class="board">
+            		<div class="board-container">
+                        
+                        <div id="board-0" class="board-tile tile word-3x" x="0" y="0" bonus="3" bonus-type="word" value="0" letter=""></div><div id="board-1" class="board-tile tile " x="1" y="0" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-2" class="board-tile tile " x="2" y="0" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-3" class="board-tile tile letter-2x" x="3" y="0" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-4" class="board-tile tile " x="4" y="0" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-5" class="board-tile tile " x="5" y="0" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-6" class="board-tile tile " x="6" y="0" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-7" class="board-tile tile word-3x" x="7" y="0" bonus="3" bonus-type="word" value="0" letter=""></div><div id="board-8" class="board-tile tile " x="8" y="0" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-9" class="board-tile tile " x="9" y="0" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-10" class="board-tile tile " x="10" y="0" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-11" class="board-tile tile letter-2x" x="11" y="0" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-12" class="board-tile tile " x="12" y="0" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-13" class="board-tile tile " x="13" y="0" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-14" class="board-tile tile word-3x" x="14" y="0" bonus="3" bonus-type="word" value="0" letter=""></div><div id="board-15" class="board-tile tile " x="0" y="1" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-16" class="board-tile tile word-2x" x="1" y="1" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-17" class="board-tile tile " x="2" y="1" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-18" class="board-tile tile " x="3" y="1" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-19" class="board-tile tile " x="4" y="1" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-20" class="board-tile tile letter-3x" x="5" y="1" bonus="3" bonus-type="letter" value="0" letter=""></div><div id="board-21" class="board-tile tile " x="6" y="1" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-22" class="board-tile tile " x="7" y="1" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-23" class="board-tile tile " x="8" y="1" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-24" class="board-tile tile letter-3x" x="9" y="1" bonus="3" bonus-type="letter" value="0" letter=""></div><div id="board-25" class="board-tile tile " x="10" y="1" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-26" class="board-tile tile " x="11" y="1" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-27" class="board-tile tile " x="12" y="1" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-28" class="board-tile tile word-2x" x="13" y="1" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-29" class="board-tile tile " x="14" y="1" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-30" class="board-tile tile " x="0" y="2" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-31" class="board-tile tile " x="1" y="2" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-32" class="board-tile tile word-2x" x="2" y="2" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-33" class="board-tile tile " x="3" y="2" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-34" class="board-tile tile " x="4" y="2" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-35" class="board-tile tile " x="5" y="2" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-36" class="board-tile tile letter-2x" x="6" y="2" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-37" class="board-tile tile " x="7" y="2" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-38" class="board-tile tile letter-2x" x="8" y="2" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-39" class="board-tile tile " x="9" y="2" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-40" class="board-tile tile " x="10" y="2" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-41" class="board-tile tile " x="11" y="2" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-42" class="board-tile tile word-2x" x="12" y="2" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-43" class="board-tile tile " x="13" y="2" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-44" class="board-tile tile " x="14" y="2" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-45" class="board-tile tile letter-2x" x="0" y="3" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-46" class="board-tile tile " x="1" y="3" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-47" class="board-tile tile " x="2" y="3" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-48" class="board-tile tile word-2x" x="3" y="3" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-49" class="board-tile tile " x="4" y="3" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-50" class="board-tile tile " x="5" y="3" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-51" class="board-tile tile " x="6" y="3" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-52" class="board-tile tile letter-2x" x="7" y="3" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-53" class="board-tile tile " x="8" y="3" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-54" class="board-tile tile " x="9" y="3" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-55" class="board-tile tile " x="10" y="3" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-56" class="board-tile tile word-2x" x="11" y="3" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-57" class="board-tile tile " x="12" y="3" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-58" class="board-tile tile " x="13" y="3" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-59" class="board-tile tile letter-2x" x="14" y="3" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-60" class="board-tile tile " x="0" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-61" class="board-tile tile " x="1" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-62" class="board-tile tile " x="2" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-63" class="board-tile tile " x="3" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-64" class="board-tile tile word-2x" x="4" y="4" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-65" class="board-tile tile " x="5" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-66" class="board-tile tile " x="6" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-67" class="board-tile tile " x="7" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-68" class="board-tile tile " x="8" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-69" class="board-tile tile " x="9" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-70" class="board-tile tile word-2x" x="10" y="4" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-71" class="board-tile tile " x="11" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-72" class="board-tile tile " x="12" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-73" class="board-tile tile " x="13" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-74" class="board-tile tile " x="14" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-75" class="board-tile tile " x="0" y="5" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-76" class="board-tile tile letter-3x" x="1" y="5" bonus="3" bonus-type="letter" value="0" letter=""></div><div id="board-77" class="board-tile tile " x="2" y="5" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-78" class="board-tile tile " x="3" y="5" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-79" class="board-tile tile " x="4" y="5" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-80" class="board-tile tile letter-3x" x="5" y="5" bonus="3" bonus-type="letter" value="0" letter=""></div><div id="board-81" class="board-tile tile " x="6" y="5" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-82" class="board-tile tile " x="7" y="5" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-83" class="board-tile tile " x="8" y="5" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-84" class="board-tile tile letter-3x" x="9" y="5" bonus="3" bonus-type="letter" value="0" letter=""></div><div id="board-85" class="board-tile tile " x="10" y="5" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-86" class="board-tile tile " x="11" y="5" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-87" class="board-tile tile " x="12" y="5" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-88" class="board-tile tile letter-3x" x="13" y="5" bonus="3" bonus-type="letter" value="0" letter=""></div><div id="board-89" class="board-tile tile " x="14" y="5" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-90" class="board-tile tile " x="0" y="6" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-91" class="board-tile tile " x="1" y="6" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-92" class="board-tile tile letter-2x" x="2" y="6" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-93" class="board-tile tile " x="3" y="6" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-94" class="board-tile tile " x="4" y="6" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-95" class="board-tile tile " x="5" y="6" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-96" class="board-tile tile letter-2x" x="6" y="6" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-97" class="board-tile tile " x="7" y="6" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-98" class="board-tile tile letter-2x" x="8" y="6" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-99" class="board-tile tile " x="9" y="6" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-100" class="board-tile tile " x="10" y="6" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-101" class="board-tile tile " x="11" y="6" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-102" class="board-tile tile letter-2x" x="12" y="6" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-103" class="board-tile tile " x="13" y="6" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-104" class="board-tile tile " x="14" y="6" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-105" class="board-tile tile word-3x" x="0" y="7" bonus="3" bonus-type="word" value="0" letter=""></div><div id="board-106" class="board-tile tile " x="1" y="7" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-107" class="board-tile tile " x="2" y="7" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-108" class="board-tile tile letter-2x" x="3" y="7" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-109" class="board-tile tile " x="4" y="7" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-110" class="board-tile tile " x="5" y="7" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-111" class="board-tile tile " x="6" y="7" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-112" class="board-tile tile letter latin" x="7" y="7" letter="r" value="1"><div>r</div><span>1</span></div><div id="board-113" class="board-tile tile letter latin" x="8" y="7" letter="4" value="1"><div>4</div><span>1</span></div><div id="board-114" class="board-tile tile letter latin" x="9" y="7" letter="g" value="3"><div>g</div><span>3</span></div><div id="board-115" class="board-tile tile letter latin" x="10" y="7" letter="o" value="1"><div>o</div><span>1</span></div><div id="board-116" class="board-tile tile letter latin" x="11" y="7" letter="l" value="1"><div>l</div><span>1</span></div><div id="board-117" class="board-tile tile " x="12" y="7" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-118" class="board-tile tile " x="13" y="7" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-119" class="board-tile tile word-3x" x="14" y="7" bonus="3" bonus-type="word" value="0" letter=""></div><div id="board-120" class="board-tile tile " x="0" y="8" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-121" class="board-tile tile " x="1" y="8" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-122" class="board-tile tile letter-2x" x="2" y="8" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-123" class="board-tile tile " x="3" y="8" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-124" class="board-tile tile " x="4" y="8" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-125" class="board-tile tile " x="5" y="8" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-126" class="board-tile tile letter-2x" x="6" y="8" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-127" class="board-tile tile letter latin" x="7" y="8" letter="3" value="1"><div>3</div><span>1</span></div><div id="board-128" class="board-tile tile letter-2x" x="8" y="8" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-129" class="board-tile tile letter latin" x="9" y="8" letter="1" value="1"><div>1</div><span>1</span></div><div id="board-130" class="board-tile tile " x="10" y="8" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-131" class="board-tile tile letter latin" x="11" y="8" letter="4" value="1"><div>4</div><span>1</span></div><div id="board-132" class="board-tile tile letter-2x" x="12" y="8" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-133" class="board-tile tile " x="13" y="8" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-134" class="board-tile tile " x="14" y="8" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-135" class="board-tile tile " x="0" y="9" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-136" class="board-tile tile letter-3x" x="1" y="9" bonus="3" bonus-type="letter" value="0" letter=""></div><div id="board-137" class="board-tile tile " x="2" y="9" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-138" class="board-tile tile " x="3" y="9" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-139" class="board-tile tile " x="4" y="9" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-140" class="board-tile tile letter-3x" x="5" y="9" bonus="3" bonus-type="letter" value="0" letter=""></div><div id="board-141" class="board-tile tile " x="6" y="9" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-142" class="board-tile tile letter latin" x="7" y="9" letter="k" value="1"><div>k</div><span>1</span></div><div id="board-143" class="board-tile tile letter latin" x="8" y="9" letter="1" value="1"><div>1</div><span>1</span></div><div id="board-144" class="board-tile tile letter latin" x="9" y="9" letter="n" value="1"><div>n</div><span>1</span></div><div id="board-145" class="board-tile tile " x="10" y="9" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-146" class="board-tile tile letter latin" x="11" y="9" letter="n" value="1"><div>n</div><span>1</span></div><div id="board-147" class="board-tile tile letter latin" x="12" y="9" letter="i" value="1"><div>i</div><span>1</span></div><div id="board-148" class="board-tile tile letter latin" x="13" y="9" letter="d" value="1"><div>d</div><span>1</span></div><div id="board-149" class="board-tile tile " x="14" y="9" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-150" class="board-tile tile " x="0" y="10" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-151" class="board-tile tile " x="1" y="10" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-152" class="board-tile tile " x="2" y="10" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-153" class="board-tile tile " x="3" y="10" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-154" class="board-tile tile word-2x" x="4" y="10" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-155" class="board-tile tile " x="5" y="10" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-156" class="board-tile tile " x="6" y="10" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-157" class="board-tile tile " x="7" y="10" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-158" class="board-tile tile " x="8" y="10" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-159" class="board-tile tile " x="9" y="10" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-160" class="board-tile tile word-2x" x="10" y="10" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-161" class="board-tile tile letter latin" x="11" y="10" letter="9" value="3"><div>9</div><span>3</span></div><div id="board-162" class="board-tile tile " x="12" y="10" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-163" class="board-tile tile letter latin" x="13" y="10" letter="o" value="1"><div>o</div><span>1</span></div><div id="board-164" class="board-tile tile " x="14" y="10" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-165" class="board-tile tile letter-2x" x="0" y="11" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-166" class="board-tile tile " x="1" y="11" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-167" class="board-tile tile " x="2" y="11" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-168" class="board-tile tile word-2x" x="3" y="11" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-169" class="board-tile tile " x="4" y="11" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-170" class="board-tile tile " x="5" y="11" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-171" class="board-tile tile " x="6" y="11" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-172" class="board-tile tile letter-2x" x="7" y="11" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-173" class="board-tile tile " x="8" y="11" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-174" class="board-tile tile " x="9" y="11" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-175" class="board-tile tile " x="10" y="11" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-176" class="board-tile tile word-2x" x="11" y="11" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-177" class="board-tile tile " x="12" y="11" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-178" class="board-tile tile letter latin" x="13" y="11" letter="v" value="0"><div>v</div><span>0</span></div><div id="board-179" class="board-tile tile letter-2x" x="14" y="11" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-180" class="board-tile tile " x="0" y="12" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-181" class="board-tile tile " x="1" y="12" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-182" class="board-tile tile word-2x" x="2" y="12" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-183" class="board-tile tile " x="3" y="12" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-184" class="board-tile tile " x="4" y="12" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-185" class="board-tile tile " x="5" y="12" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-186" class="board-tile tile letter-2x" x="6" y="12" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-187" class="board-tile tile " x="7" y="12" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-188" class="board-tile tile letter-2x" x="8" y="12" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-189" class="board-tile tile " x="9" y="12" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-190" class="board-tile tile letter latin" x="10" y="12" letter="v" value="1"><div>v</div><span>1</span></div><div id="board-191" class="board-tile tile letter latin" x="11" y="12" letter="4" value="1"><div>4</div><span>1</span></div><div id="board-192" class="board-tile tile letter latin" x="12" y="12" letter="z" value="3"><div>z</div><span>3</span></div><div id="board-193" class="board-tile tile letter latin" x="13" y="12" letter="4" value="1"><div>4</div><span>1</span></div><div id="board-194" class="board-tile tile " x="14" y="12" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-195" class="board-tile tile " x="0" y="13" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-196" class="board-tile tile word-2x" x="1" y="13" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-197" class="board-tile tile " x="2" y="13" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-198" class="board-tile tile " x="3" y="13" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-199" class="board-tile tile " x="4" y="13" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-200" class="board-tile tile letter-3x" x="5" y="13" bonus="3" bonus-type="letter" value="0" letter=""></div><div id="board-201" class="board-tile tile " x="6" y="13" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-202" class="board-tile tile " x="7" y="13" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-203" class="board-tile tile " x="8" y="13" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-204" class="board-tile tile letter-3x" x="9" y="13" bonus="3" bonus-type="letter" value="0" letter=""></div><div id="board-205" class="board-tile tile letter latin" x="10" y="13" letter="3" value="1"><div>3</div><span>1</span></div><div id="board-206" class="board-tile tile " x="11" y="13" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-207" class="board-tile tile " x="12" y="13" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-208" class="board-tile tile word-2x" x="13" y="13" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-209" class="board-tile tile " x="14" y="13" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-210" class="board-tile tile word-3x" x="0" y="14" bonus="3" bonus-type="word" value="0" letter=""></div><div id="board-211" class="board-tile tile " x="1" y="14" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-212" class="board-tile tile " x="2" y="14" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-213" class="board-tile tile letter-2x" x="3" y="14" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-214" class="board-tile tile " x="4" y="14" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-215" class="board-tile tile " x="5" y="14" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-216" class="board-tile tile " x="6" y="14" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-217" class="board-tile tile word-3x" x="7" y="14" bonus="3" bonus-type="word" value="0" letter=""></div><div id="board-218" class="board-tile tile " x="8" y="14" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-219" class="board-tile tile " x="9" y="14" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-220" class="board-tile tile letter latin" x="10" y="14" letter="n" value="1"><div>n</div><span>1</span></div><div id="board-221" class="board-tile tile letter latin" x="11" y="14" letter="4" value="1"><div>4</div><span>1</span></div><div id="board-222" class="board-tile tile letter latin" x="12" y="14" letter="l" value="0"><div>l</div><span>0</span></div><div id="board-223" class="board-tile tile letter latin" x="13" y="14" letter="o" value="1"><div>o</div><span>1</span></div><div id="board-224" class="board-tile tile letter latin" x="14" y="14" letter="t" value="1"><div>t</div><span>1</span></div>                    
+                        <div class="clear"></div>
+                    </div>
+                
+                                
+                <div class="bag-container">
+                    <div class="bag">
+                        <div class="number">75</div>
+                    </div>
+                    <div class="label">tiles remaining</div>
+                    <div class="clear"></div>
+                </div>
+            </div><!--end board-->
+            </div>
+            
+            <div class="sidebar">
+                <div class="turn-message mobile">
+					               
+                </div>
+                
+                <div class="players">
+                	
+                                            
+                         
+                           
+                            <div class="player  " user-id="7490">
+                                <a href="stats.php%3Fu=7490.html">
+                                    <img src="../assets/images/avatars/avatar-d.jpg" />
+                                    <span class="online" ></span>
+                                    <div>Dok Fahdon</div>
+                                </a>
+                                <div class=" score">73</div>
+                                
+                                                                                            </div>
+                            
+                                                
+                        <div class="game-border"></div>
+                        
+                                    
+                      
+                
+					                </div><!--end players-->
+                
+                                
+                <div class="turn-score desktop"></div>
+                <div class="turn-message desktop">
+					               
+                </div>
+                
+                                
+                <a id="turn-toggle" class="button toggle open" href="https://www.thuum.org/sikaav/.turns">Turns (<span class="turn-count">132</span>/-)<span class="arrow"></span></a>
+                <div class="turns"  >
+					                        
+                        	<div class="turn " turn-id="15774" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">1. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:16 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15775" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">2. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:16 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15776" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">3. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:16 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15777" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">4. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:16 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15778" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">5. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:16 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15779" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">6. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:16 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15780" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">7. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:16 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15781" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">8. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:16 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15782" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">9. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:16 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15783" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">10. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:16 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15784" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">11. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:16 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15785" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">12. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:16 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15786" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">13. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:16 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15787" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">14. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:17 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15788" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">15. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:17 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15789" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">16. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:17 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15790" spaces="112,113">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">17. Dok Fahdon</span>&nbsp;
+                                        made <span class="dragon" title="Rah">r4</span> for 4 points.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:17 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15791" spaces="127">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">18. Dok Fahdon</span>&nbsp;
+                                        made <span class="dragon" title="Rii">r3</span> for 2 points.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:17 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15792" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">19. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:19 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15793" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">20. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:19 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15794" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">21. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:19 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15795" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">22. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:19 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15796" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">23. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:19 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15797" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">24. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:19 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15798" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">25. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:19 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15799" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">26. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:19 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15800" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">27. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:19 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15801" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">28. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:19 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15802" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">29. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:19 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15803" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">30. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:19 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15804" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">31. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:19 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15805" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">32. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:20 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15806" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">33. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:20 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15807" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">34. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:20 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15808" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">35. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:20 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15809" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">36. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:20 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15810" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">37. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:20 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15811" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">38. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:20 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15812" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">39. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:20 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15813" spaces="114,115,116">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">40. Dok Fahdon</span>&nbsp;
+                                        made <span class="dragon" title="Rahgol">r4gol</span> for 8 points.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:20 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15814" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">41. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:21 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15815" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">42. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:21 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15816" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">43. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:21 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15817" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">44. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:22 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15818" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">45. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:22 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15819" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">46. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:22 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15820" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">47. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:22 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15821" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">48. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:22 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15822" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">49. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:22 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15823" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">50. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:22 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15824" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">51. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:23 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15825" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">52. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:23 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15826" spaces="131,146,161">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">53. Dok Fahdon</span>&nbsp;
+                                        made <span class="dragon" title="Lahney">l4n9</span> for 6 points.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:23 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15827" spaces="129,144">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">54. Dok Fahdon</span>&nbsp;
+                                        made <span class="dragon" title="Gaan">g1n</span> for 7 points.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:24 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15828" spaces="147">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">55. Dok Fahdon</span>&nbsp;
+                                        made <span class="dragon" title="Ni">ni</span> for 2 points.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:26 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15829" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">56. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:27 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15830" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">57. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:27 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15831" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">58. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:27 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15832" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">59. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:27 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15833" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">60. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:27 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15834" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">61. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:27 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15835" spaces="148">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">62. Dok Fahdon</span>&nbsp;
+                                        made <span class="dragon" title="Nid">nid</span> for 5 points.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:27 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15836" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">63. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:27 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15837" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">64. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:28 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15838" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">65. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:28 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15839" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">66. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:28 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15840" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">67. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:28 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15841" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">68. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:28 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15842" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">69. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:28 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15843" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">70. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:28 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15844" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">71. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:28 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15845" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">72. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:28 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15846" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">73. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:28 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15847" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">74. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:28 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15848" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">75. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:29 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15849" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">76. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:29 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15850" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">77. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:29 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15851" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">78. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:29 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15852" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">79. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:29 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15853" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">80. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:29 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15854" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">81. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:29 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15855" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">82. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:29 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15856" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">83. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:29 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15857" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">84. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:29 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15858" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">85. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:29 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15859" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">86. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:29 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15860" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">87. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:29 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15861" spaces="178,163,193">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">88. Dok Fahdon</span>&nbsp;
+                                        made <span class="dragon" title="Dovah">dov4</span> for 3 points.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:30 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15862" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">89. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:31 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15863" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">90. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:31 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15864" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">91. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:31 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15865" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">92. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:31 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15866" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">93. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:32 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15867" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">94. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:32 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15868" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">95. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:32 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15869" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">96. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:32 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15870" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">97. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:32 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15871" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">98. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:32 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15872" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">99. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:33 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15873" spaces="192,190,191">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">100. Dok Fahdon</span>&nbsp;
+                                        made <span class="dragon" title="Vahzah">v4z4</span> for 12 points.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:33 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15874" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">101. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:36 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15875" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">102. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:36 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15876" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">103. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:36 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15877" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">104. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:36 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15878" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">105. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:36 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15879" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">106. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:37 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15880" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">107. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:37 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15881" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">108. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:37 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15882" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">109. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:37 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15883" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">110. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:37 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15884" spaces="205,220">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">111. Dok Fahdon</span>&nbsp;
+                                        made <span class="dragon" title="Viin">v3n</span> for 3 points.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:37 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15885" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">112. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:37 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15886" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">113. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:38 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15887" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">114. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:38 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15888" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">115. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:38 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15889" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">116. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:39 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15890" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">117. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:39 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15891" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">118. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:39 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15892" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">119. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:39 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15893" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">120. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:39 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15894" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">121. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:39 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15895" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">122. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:39 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15896" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">123. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:40 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15897" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">124. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:40 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15898" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">125. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:40 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15899" spaces="222,224,223,221">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">126. Dok Fahdon</span>&nbsp;
+                                        made <span class="dragon" title="Nahlot">n4lot</span> for 15 points.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:40 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15900" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">127. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:43 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15901" spaces="142">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">128. Dok Fahdon</span>&nbsp;
+                                        made <span class="dragon" title="Riik">r3k</span> for 3 points.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:43 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15902" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">129. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:44 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15903" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">130. Dok Fahdon</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:44 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15904" spaces="143">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">131. Dok Fahdon</span>&nbsp;
+                                        made <span class="dragon" title="Kaan">k1n</span> for 3 points.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:44 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="15905" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-d.jpg" />
+                                        </div>
+                                        <span class="name">132. Dok Fahdon</span>&nbsp;
+                                        resigned.                                    </div>
+                                    <div class="date">Mar 3, 2018 3:44 pm</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                        </div>
+                
+                                
+                                
+                <a href="game.php%3Fg=1285&amp;k=p1D1B.html#" id="letter-mode" class="option "><span></span>Show Runes</a>
+                <div id="share" class="option"><span></span><input type="text" class="input" value="https://www.thuum.org/sikaav/game.php?g=1285&k=p1D1B" readonly="readonly" /></div>
+                
+                <p class="small">Have a problem to report? Share bugs <a href="../viewthread.php%3Fpage=1&amp;thread=1590.html" target="_blank">here</a>.</p>
+                
+            </div><!--end sidebar-->
+            
+            <div class="clear"></div>
+
+        </div><!--end game-->
+
+		
+		  
+        
+        	            
+            <div class="mfp-hide" id="game-over">
+                <h2>Game Over!</h2>
+                <div class="players">
+											<div class="player">
+                        	<img src="../assets/images/avatars/avatar-d.jpg"  />
+                            <div class="name">1. Dok Fahdon</div>
+                            <div class="score">73</div>
+                            <div class="clear"></div>
+                        </div>
+                        
+                    	                                    </div>
+                            	<a class="button" href="game.php%3Fg=1285&amp;k=p1D1B.html#">OK</a>
+            </div>
+            
+                        
+            <script>
+			$(document).ready(function(){
+				$.magnificPopup.open({
+				  items: {
+					src: $("#game-over"),
+					type: 'inline'
+				  }
+				});
+				
+				$(".mfp-content a.button").click(function(){
+					$.magnificPopup.close();
+				});
+			});			
+			</script>
+            
+
+                
+		<script src="js/libs/jquery-ui.min.js"></script>
+        <script src="js/libs/jquery.ui.touch-punch.min.js"></script>
+		<script src="js/game.js%3Fv=4"></script>
+        
+                
+                
+    
+</div>
+
+
+</div>
+</body>
+</html>
+

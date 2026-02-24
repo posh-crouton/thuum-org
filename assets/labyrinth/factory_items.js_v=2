@@ -1,0 +1,1190 @@
+
+function generateWeaponById(id){
+	var it = new Item(id);
+	
+	switch(id){
+		
+		case 0:
+			it.name = "Iron Sword";
+			it.value = 7;
+			it.weight = 10;
+			it.skill = 2;
+			it.level = 1;
+			it.role = "WEAPON";
+		break;
+		
+		case 1:
+			it.name = "Iron War Axe";
+			it.value = 8;
+			it.weight = 11;
+			it.skill = 2;
+			it.level = 1;
+			it.role = "WEAPON";
+		break;
+		
+		case 2:
+			it.name = "Iron Mace";
+			it.value = 9;
+			it.weight = 12;
+			it.skill = 2;
+			it.level = 1;
+			it.role = "WEAPON";
+		break;
+		
+		case 3:
+			it.name = "Iron Dagger";
+			it.value = 4;
+			it.sneak = 6;
+			it.weight = 5;
+			it.skill = 2;
+			it.level = 1;
+			it.role = "WEAPON";
+		break;
+		
+		case 4:
+			it.name = "Iron Greatsword";
+			it.value = 15;
+			it.weight = 16;
+			it.hands = 2;
+			it.skill = 2;
+			it.level = 5;
+			it.role = "WEAPON";
+		break;
+		
+		case 5:
+			it.name = "Iron Battleaxe";
+			it.value = 16;
+			it.weight = 20;
+			it.hands = 2;
+			it.skill = 2;
+			it.level = 5;
+			it.role = "WEAPON";
+		break;
+		
+		case 6:
+			it.name = "Iron Warhammer";
+			it.value = 18;
+			it.weight = 24;
+			it.hands = 2;
+			it.skill = 2;
+			it.level = 1;
+			it.role = "WEAPON";
+		break;
+		
+		case 7:
+			it.name = "Nordic Sword";
+			it.value = 11;
+			it.weight = 10;
+			it.skill = 2;
+			it.level = 5;
+			it.role = "WEAPON";
+		break;
+		
+		case 8:
+			it.name = "Nordic War Axe";
+			it.value = 12;
+			it.weight = 11;
+			it.skill = 2;
+			it.level = 5;
+			it.role = "WEAPON";
+		break;
+		
+		case 9:
+			it.name = "Nordic Greatsword";
+			it.value = 20;
+			it.weight = 16;
+			it.hands = 2;
+			it.skill = 2;
+			it.level = 10;
+			it.role = "WEAPON";
+		break;
+		
+		case 10:
+			it.name = "Nordic Battleaxe";
+			it.value = 22;
+			it.weight = 20;
+			it.hands = 2;
+			it.skill = 2;
+			it.level = 1;
+			it.role = "WEAPON";
+		break;
+		
+		case 11:
+			it.name = "Unarmed";
+			it.value = 4;
+			it.weight = 5;
+			it.natural = true;
+			it.hands = 1;
+			it.skill = 2;
+			it.level = 1000;
+			it.role = "WEAPON";
+		break;
+		
+		case 12:
+			it.name = "Bite";
+			it.value = 5;
+			it.type = 4;
+			it.weight = 5;
+			it.natural = true;
+			it.hands = 1;
+			it.skill = 2;
+			it.level = 1000;
+			it.role = "WEAPON";
+		break;
+		
+		case 13:
+			it.name = "Claws";
+			it.value = 9;
+			it.weight = 5;
+			it.natural = true;
+			it.hands = 1;
+			it.skill = 2;
+			it.level = 1000;
+			it.role = "WEAPON";
+		break;
+		
+		case 14:
+			it.name = "Iron Bow";
+			it.value = 12;
+			it.weight = 7;
+			it.hands = 2;
+			it.sneak = 3;
+			it.skill = 0;
+			it.level = 1;
+			it.role = "WEAPON";
+		break;
+		
+		case 15:
+			it.name = "Nordic Bow";
+			it.value = 16;
+			it.weight = 10;
+			it.hands = 2;
+			it.sneak = 3;
+			it.skill = 0;
+			it.level = 5;
+			it.role = "WEAPON";
+		break;
+		
+		case 16:
+			it.name = "Ghostly Touch";
+			it.value = 5;
+			it.type = 1;
+			it.weight = 5;
+			it.natural = true;
+			it.hands = 1;
+			it.skill = 6;
+			it.level = 1000;
+			it.role = "WEAPON";
+		break;
+		
+		case 17:
+			it.name = "Ancient Ghostly Touch";
+			it.value = 10;
+			it.type = 1;
+			it.weight = 5;
+			it.natural = true;
+			it.hands = 1;
+			it.skill = 6;
+			it.level = 1000;
+			it.role = "WEAPON";
+		break;
+		
+		case 18:
+			it.name = "Vile Blade";
+			it.value = 8;
+			it.type = 4;
+			it.sneak = 2;
+			it.weight = 8;
+			it.skill = 2;
+			it.level = 1000;
+			it.role = "WEAPON";
+		break;
+		
+		case 19:
+			it.name = "Fiery Touch";
+			it.value = 10;
+			it.type = 0;
+			it.weight = 5;
+			it.natural = true;
+			it.hands = 1;
+			it.skill = 6;
+			it.level = 1000;
+			it.role = "WEAPON";
+		break;
+		
+		case 20:
+			it.name = "Staff of Flames";
+			it.value = 15;
+			it.weight = 5;
+			it.type = 0;
+			it.sneak = 1;
+			it.skill = 6;
+			it.hands = 2;
+			it.level = 5;
+			it.role = "WEAPON";
+		break;
+		
+		case 21:
+			it.name = "Staff of Frostbite";
+			it.value = 15;
+			it.weight = 5;
+			it.type = 1;
+			it.sneak = 1;
+			it.skill = 6;
+			it.hands = 2;
+			it.level = 5;
+			it.role = "WEAPON";
+		break;
+		
+		case 22:
+			it.name = "Staff of Sparks";
+			it.value = 15;
+			it.weight = 5;
+			it.type = 2;
+			it.sneak = 1;
+			it.skill = 6;
+			it.hands = 2;
+			it.level = 5;
+			it.role = "WEAPON";
+		break;
+		
+		case 23:
+			it.name = "Wolf Bite";
+			it.value = 7;
+			it.type = 5;
+			it.weight = 10;
+			it.natural = true;
+			it.hands = 1;
+			it.skill = 2;
+			it.level = 1000;
+			it.role = "WEAPON";
+		break;
+		
+		case 24:
+			it.name = "Frost Spear";
+			it.value = 12;
+			it.type = 1;
+			it.weight = 15;
+			it.natural = true;
+			it.hands = 1;
+			it.skill = 2;
+			it.level = 1000;
+			it.role = "WEAPON";
+		break;
+		
+		case 25:
+			it.name = "Elven Sword";
+			it.value = 12;
+			it.weight = 7;
+			it.skill = 2;
+			it.level = 10;
+			it.role = "WEAPON";
+		break;
+		
+		case 26:
+			it.name = "Elven Dagger";
+			it.value = 6;
+			it.sneak = 6;
+			it.weight = 4;
+			it.skill = 2;
+			it.level = 10;
+			it.role = "WEAPON";
+		break;
+		
+		case 27:
+			it.name = "Elven Bow";
+			it.value = 18;
+			it.weight = 6;
+			it.hands = 2;
+			it.sneak = 3;
+			it.skill = 0;
+			it.level = 10;
+			it.role = "WEAPON";
+		break;
+		
+		
+		case 28:
+			it.name = "Skyforge Sword";
+			it.value = 13;
+			it.weight = 10;
+			it.skill = 2;
+			it.level = 10;
+			it.role = "WEAPON";
+		break;
+		
+		case 29:
+			it.name = "Skyforge War Axe";
+			it.value = 14;
+			it.weight = 11;
+			it.skill = 2;
+			it.level = 10;
+			it.role = "WEAPON";
+		break;
+		
+		case 30:
+			it.name = "Skyforge Greatsword";
+			it.value = 22;
+			it.weight = 16;
+			it.hands = 2;
+			it.skill = 2;
+			it.level = 15;
+			it.role = "WEAPON";
+		break;
+		
+		case 31:
+			it.name = "Skyforge Battleaxe";
+			it.value = 24;
+			it.weight = 20;
+			it.hands = 2;
+			it.skill = 2;
+			it.level = 15;
+			it.role = "WEAPON";
+		break;
+		
+		case 32:
+			it.name = "Silver Sword";
+			it.value = 8;
+			it.weight = 10;
+			it.skill = 2;
+			it.level = 5;
+			it.type = 3;
+			it.role = "WEAPON";
+		break;
+		
+		case 33:
+			it.name = "Silver Bow";
+			it.value = 14;
+			it.weight = 8;
+			it.hands = 2;
+			it.sneak = 3;
+			it.skill = 0;
+			it.level = 5;
+			it.type = 3;
+			it.role = "WEAPON";
+		break;
+		
+		case 34:
+			it.name = "Spider Bite";
+			it.value = 10;
+			it.type = 4;
+			it.weight = 10;
+			it.natural = true;
+			it.hands = 1;
+			it.skill = 2;
+			it.level = 1000;
+			it.role = "WEAPON";
+		break;
+		
+		case 35:
+			it.name = "Ebony Sword";
+			it.value = 15;
+			it.weight = 10;
+			it.skill = 2;
+			it.level = 20;
+			it.role = "WEAPON";
+		break;
+		
+		case 36:
+			it.name = "Ebony War Axe";
+			it.value = 16;
+			it.weight = 12;
+			it.skill = 2;
+			it.level = 20;
+			it.role = "WEAPON";
+		break;
+		
+		case 37:
+			it.name = "Ebony Bow";
+			it.value = 22;
+			it.weight = 12;
+			it.hands = 2;
+			it.sneak = 3;
+			it.skill = 0;
+			it.level = 20;
+			it.role = "WEAPON";
+		break;
+		
+		case 38:
+			it.name = "Ebony Greatsword";
+			it.value = 26;
+			it.weight = 16;
+			it.hands = 2;
+			it.skill = 2;
+			it.level = 25;
+			it.role = "WEAPON";
+		break;
+		
+		case 39:
+			it.name = "Ebony Battleaxe";
+			it.value = 28;
+			it.weight = 20;
+			it.hands = 2;
+			it.skill = 2;
+			it.level = 25;
+			it.role = "WEAPON";
+		break;
+		
+		case 40:
+			it.name = "Dwarven Blade";
+			it.value = 14;
+			it.weight = 14;
+			it.skill = 2;
+			it.level = 1000;
+			it.role = "WEAPON";
+		break;
+		
+		case 41:
+			it.name = "Dwarven Ballista";
+			it.value = 18;
+			it.weight = 20;
+			it.hands = 2;
+			it.sneak = 3;
+			it.skill = 0;
+			it.natural = true;
+			it.level = 1000;
+			it.role = "WEAPON";
+		break;
+		
+		case 42:
+			it.name = "Dwarven Hammer";
+			it.value = 25;
+			it.weight = 30;
+			it.skill = 2;
+			it.natural = true;
+			it.level = 1000;
+			it.role = "WEAPON";
+		break;
+		
+		case 43:
+			it.name = "Staff of Firebolt";
+			it.value = 25;
+			it.weight = 5;
+			it.type = 0;
+			it.sneak = 1;
+			it.skill = 6;
+			it.hands = 2;
+			it.level = 20;
+			it.role = "WEAPON";
+		break;
+		
+		case 44:
+			it.name = "Staff of Ice Spear";
+			it.value = 25;
+			it.weight = 5;
+			it.type = 1;
+			it.sneak = 1;
+			it.skill = 6;
+			it.hands = 2;
+			it.level = 20;
+			it.role = "WEAPON";
+		break;
+		
+		case 45:
+			it.name = "Staff of Lightning";
+			it.value = 25;
+			it.weight = 5;
+			it.type = 2;
+			it.sneak = 1;
+			it.skill = 6;
+			it.hands = 2;
+			it.level = 20;
+			it.role = "WEAPON";
+		break;
+		
+		case 46:
+			it.name = "Blade of the Pale";
+			it.value = 15;
+			it.type = 1;
+			it.weight = 10;
+			it.skill = 2;
+			it.level = 1000;
+			it.role = "WEAPON";
+		break;
+		
+		case 47:
+			it.name = "Ebony Dagger";
+			it.value = 8;
+			it.sneak = 6;
+			it.weight = 6;
+			it.skill = 2;
+			it.level = 20;
+			it.role = "WEAPON";
+		break;
+			
+		case 48:
+			it.name = "Horns";
+			it.value = 3;
+			it.type = 1;
+			it.weight = 5;
+			it.natural = true;
+			it.hands = 1;
+			it.skill = 2;
+			it.level = 1000;
+			it.role = "WEAPON";
+		break;
+			
+		case 49:
+			it.name = "Wrath of Kaan";
+			it.value = 22;
+			it.type = 3;
+			it.weight = 14;
+			it.hands = 2;
+			it.skill = 2;
+			it.level = 1000;
+			it.role = "WEAPON";
+		break;
+			
+		case 50:
+			it.name = "Fang of Uderfrykte";
+			it.value = 12;
+			it.type = 4;
+			it.sneak = 8;
+			it.weight = 7;
+			it.skill = 2;
+			it.level = 1000;
+			it.role = "WEAPON";
+		break;
+			
+		case 51:
+			it.name = "Whalebone Club";
+			it.value = 12;
+			it.weight = 12;
+			it.skill = 2;
+			it.level = 1000;
+			it.role = "WEAPON";
+		break;
+			
+		case 52:
+			it.name = "Whalebone Bow";
+			it.value = 18;
+			it.weight = 12;
+			it.hands = 2;
+			it.sneak = 3;
+			it.skill = 0;
+			it.level = 1000;
+			it.role = "WEAPON";
+		break;
+			
+		case 53:
+			it.name = "Dragonbone Bow";
+			it.value = 28;
+			it.weight = 20;
+			it.hands = 2;
+			it.sneak = 3;
+			it.skill = 0;
+			it.level = 35;
+			it.role = "WEAPON";
+		break;
+			
+		case 54:
+			it.name = "Dragonbone Dagger";
+			it.value = 10;
+			it.sneak = 6;
+			it.weight = 7;
+			it.skill = 2;
+			it.level = 35;
+			it.role = "WEAPON";
+		break;
+			
+		case 55:
+			it.name = "Dragonbone Sword";
+			it.value = 19;
+			it.weight = 12;
+			it.skill = 2;
+			it.level = 35;
+			it.role = "WEAPON";
+		break;
+			
+		case 56:
+			it.name = "Dragonbone Axe";
+			it.value = 21;
+			it.weight = 15;
+			it.skill = 2;
+			it.level = 35;
+			it.role = "WEAPON";
+		break;
+		
+		case 57:
+			it.name = "Dragonbone Greatsword";
+			it.value = 32;
+			it.weight = 20;
+			it.hands = 2;
+			it.skill = 2;
+			it.level = 35;
+			it.role = "WEAPON";
+		break;
+			
+		case 58:
+			it.name = "Dragonbone Battleaxe";
+			it.value = 34;
+			it.weight = 24;
+			it.hands = 2;
+			it.skill = 2;
+			it.level = 35;
+			it.role = "WEAPON";
+		break;
+			
+		case 59:
+			it.name = "Large Chicken Talon";
+			it.value = 3;
+			it.weight = 4;
+			it.hands = 1;
+			it.skill = 2;
+			it.level = 1000;
+			it.role = "WEAPON";
+		break;
+			
+		case 60:
+			it.name = "Torch";
+			it.value = 2;
+			it.weight = 2;
+			it.skill = 2;
+			it.level = 1000;
+			it.role = "WEAPON";
+		break;
+			
+		case 61:
+			it.name = "Steel Crossbow";
+			it.value = 20;
+			it.weight = 16;
+			it.hands = 2;
+			it.sneak = 4;
+			it.skill = 0;
+			it.level = 25;
+			it.role = "WEAPON";
+		break;
+			
+		case 62:
+			it.name = "Dragonbone Crossbow";
+			it.value = 26;
+			it.weight = 24;
+			it.hands = 2;
+			it.sneak = 4;
+			it.skill = 0;
+			it.level = 35;
+			it.role = "WEAPON";
+		break;
+			
+	}
+	
+	return it;
+}
+
+function generateArmorById(id){
+	var it = new Item(id);
+	
+	switch(id){
+		
+		case 0:
+			it.name = "Hide Armor";
+			it.value = 30;
+			it.weight = 5;
+			it.skill = 1;
+			it.level = 1;
+			it.role = "ARMOR";
+		break;
+
+		case 1:
+			it.name = "Iron Armor";
+			it.value = 50;
+			it.weight = 25;
+			it.skill = 1;
+			it.level = 1;
+			it.role = "ARMOR";
+		break;
+		
+		case 2:
+			it.name = "Leather Armor";
+			it.value = 40;
+			it.weight = 6;
+			it.skill = 1;
+			it.level = 5;
+			it.role = "ARMOR";
+		break;
+		
+		case 3:
+			it.name = "Nord Armor";
+			it.value = 45;
+			it.weight = 20;
+			it.skill = 1;
+			it.level = 1;
+			it.role = "ARMOR";
+		break;
+		
+		case 4:
+			it.name = "Steel Armor";
+			it.value = 70;
+			it.weight = 40;
+			it.skill = 1;
+			it.level = 10;
+			it.role = "ARMOR";
+		break;
+		
+		case 5:
+			it.name = "Elven Armor";
+			it.value = 50;
+			it.weight = 4;
+			it.skill = 1;
+			it.level = 10;
+			it.role = "ARMOR";
+		break;
+		
+		case 6:
+			it.name = "Orcish Armor";
+			it.value = 65;
+			it.weight = 30;
+			it.skill = 1;
+			it.level = 15;
+			it.role = "ARMOR";
+		break;
+		
+		case 7:
+			it.name = "Dwarven Armor";
+			it.value = 80;
+			it.weight = 50;
+			it.skill = 1;
+			it.level = 15;
+			it.role = "ARMOR";
+		break;
+		
+		case 8:
+			it.name = "Glass Armor";
+			it.value = 70;
+			it.weight = 8;
+			it.skill = 1;
+			it.level = 20;
+			it.role = "ARMOR";
+		break;
+		
+		case 9:
+			it.name = "Ebony Armor";
+			it.value = 90;
+			it.weight = 40;
+			it.skill = 1;
+			it.level = 20;
+			it.role = "ARMOR";
+		break;
+		
+		case 10:
+			it.name = "Stalhrim Armor";
+			it.value = 100;
+			it.weight = 35;
+			it.skill = 1;
+			it.level = 25;
+			it.role = "ARMOR";
+		break;
+		
+		case 11:
+			it.name = "Dragonbone Armor";
+			it.value = 120;
+			it.weight = 60;
+			it.skill = 1;
+			it.level = 30;
+			it.role = "ARMOR";
+		break;
+		
+		case 12:
+			it.name = "Dragonscale Armor";
+			it.value = 100;
+			it.weight = 15;
+			it.skill = 1;
+			it.level = 30;
+			it.role = "ARMOR";
+		break;
+		
+		case 13:
+			it.name = "Daedric Armor";
+			it.value = 110;
+			it.weight = 50;
+			it.skill = 1;
+			it.level = 30;
+			it.role = "ARMOR";
+		break;
+		
+		case 14:
+			it.name = "Cultist Robes";
+			it.value = 20;
+			it.weight = 2;
+			it.skill = 1;
+			it.level = 5;
+			it.role = "ARMOR";
+		break;
+		
+		case 15:
+			it.name = "Exoskeleton";
+			it.value = 40;
+			it.weight = 2;
+			it.skill = 1;
+			it.level = 1000;
+			it.natural = true;
+			it.role = "ARMOR";
+		break;
+		
+		case 16:
+			it.name = "Dwarven Plate";
+			it.value = 80;
+			it.weight = 50;
+			it.skill = 1;
+			it.level = 1000;
+			it.natural = true;
+			it.role = "ARMOR";
+		break;
+		
+		case 17:
+			it.name = "Bahlok";
+			it.value = 40;
+			it.weight = 10;
+			it.skill = 1;
+			it.level = 1000;
+			it.role = "ARMOR";
+		break;
+			
+		case 18:
+			it.name = "Serpentine Cloak";
+			it.value = 30;
+			it.weight = 2;
+			it.skill = 1;
+			it.level = 1000;
+			it.role = "ARMOR";
+		break;
+	}
+	
+	return it;
+}
+
+function generateShieldById(id){
+	var it = new Item(id);
+	
+	switch(id){
+		
+		case 0:
+			it.name = "Hide Shield";
+			it.value = 15;
+			it.weight = 4;
+			it.skill = 1;
+			it.level = 1;
+			it.role = "SHIELD";
+		break;
+		
+		case 1:
+			it.name = "Iron Shield";
+			it.value = 20;
+			it.weight = 12;
+			it.skill = 1;
+			it.level = 1;
+			it.role = "SHIELD";
+		break;
+		
+		case 2:
+			it.name = "Steel Shield";
+			it.value = 25;
+			it.weight = 12;
+			it.skill = 1;
+			it.level = 5;
+			it.role = "SHIELD";
+		break;
+		
+		case 3:
+			it.name = "Elven Shield";
+			it.value = 20;
+			it.weight = 4;
+			it.skill = 1;
+			it.level = 10;
+			it.role = "SHIELD";
+		break;
+		
+		case 4:
+			it.name = "Orcish Shield";
+			it.value = 30;
+			it.weight = 14;
+			it.skill = 1;
+			it.level = 15;
+			it.role = "SHIELD";
+		break;
+		
+		case 5:
+			it.name = "Dwarven Shield";
+			it.value = 30;
+			it.weight = 12;
+			it.skill = 1;
+			it.level = 25;
+			it.role = "SHIELD";
+		break;
+		
+		case 6:
+			it.name = "Glass Shield";
+			it.value = 25;
+			it.weight = 6;
+			it.skill = 1;
+			it.level = 30;
+			it.role = "SHIELD";
+		break;
+		
+		case 7:
+			it.name = "Ebony Shield";
+			it.value = 35;
+			it.weight = 14;
+			it.skill = 1;
+			it.level = 35;
+			it.role = "SHIELD";
+		break;
+		
+		case 8:
+			it.name = "Daedric Shield";
+			it.value = 40;
+			it.weight = 14;
+			it.skill = 1;
+			it.level = 50;
+			it.role = "SHIELD";
+		break;
+			
+		case 9:
+			it.name = "Whalebone Shield";
+			it.value = 24;
+			it.weight = 8;
+			it.skill = 1;
+			it.level = 1000;
+			it.role = "SHIELD";
+		break;
+			
+		case 10:
+			it.name = "Whaleward";
+			it.value = 20;
+			it.weight = 10;
+			it.skill = 1;
+			it.level = 1000;
+			it.role = "SHIELD";
+		break;
+		
+
+	}
+	
+	return it;
+}
+
+function generatePotionById(id){
+	var it = new Item(id);
+	
+	switch(id){
+		
+		case 0:
+			it.name = "Potion of Minor Health";
+			it.value = 25;
+			it.weight = 1;
+			it.type = 0;
+			it.skill = 8;
+			it.level = 1;
+			it.role = "POTION";
+		break;
+		
+		case 1:
+			it.name = "Potion of Minor Stamina";
+			it.value = 25;
+			it.weight = 1;
+			it.type = 1;
+			it.skill = 8;
+			it.level = 1;
+			it.role = "POTION";
+		break;
+		
+		case 2:
+			it.name = "Potion of Minor Magicka";
+			it.value = 25;
+			it.weight = 1;
+			it.type = 2;
+			it.skill = 8;
+			it.level = 1;
+			it.role = "POTION";
+		break;
+		
+		case 3:
+			it.name = "Potion of Health";
+			it.value = 50;
+			it.weight = 1;
+			it.type = 0;
+			it.skill = 8;
+			it.level = 10;
+			it.role = "POTION";
+		break;
+		
+		case 4:
+			it.name = "Potion of Stamina";
+			it.value = 50;
+			it.weight = 1;
+			it.type = 1;
+			it.skill = 8;
+			it.level = 10;
+			it.role = "POTION";
+		break;
+		
+		case 5:
+			it.name = "Potion of Magicka";
+			it.value = 50;
+			it.weight = 1;
+			it.type = 2;
+			it.skill = 8;
+			it.level = 10;
+			it.role = "POTION";
+		break;
+		
+		case 6:
+			it.name = "Potion of Major Health";
+			it.value = 75;
+			it.weight = 1;
+			it.type = 0;
+			it.skill = 8;
+			it.level = 15;
+			it.role = "POTION";
+		break;
+		
+		case 7:
+			it.name = "Potion of Major Stamina";
+			it.value = 75;
+			it.weight = 1;
+			it.type = 1;
+			it.skill = 8;
+			it.level = 15;
+			it.role = "POTION";
+		break;
+		
+		case 8:
+			it.name = "Potion of Major Magicka";
+			it.value = 75;
+			it.weight = 1;
+			it.type = 2;
+			it.skill = 8;
+			it.level = 15;
+			it.role = "POTION";
+		break;
+		
+		case 9:
+			it.name = "Potion of Ultimate Health";
+			it.value = 200;
+			it.weight = 1;
+			it.type = 0;
+			it.skill = 8;
+			it.level = 25;
+			it.role = "POTION";
+		break;
+		
+		case 10:
+			it.name = "Potion of Ultimate Stamina";
+			it.value = 200;
+			it.weight = 1;
+			it.type = 1;
+			it.skill = 8;
+			it.level = 25;
+			it.role = "POTION";
+		break;
+		
+		case 11:
+			it.name = "Potion of Ultimate Magicka";
+			it.value = 200;
+			it.weight = 1;
+			it.type = 2;
+			it.skill = 8;
+			it.level = 25;
+			it.role = "POTION";
+		break;
+
+	}
+	
+	return it;
+}
+
+function generateQuestItemById(id){
+	var it = new Item(id);
+	
+	switch(id){
+		
+		case 0:
+			it.name = "Dragon Claw";
+			it.weight = 0;
+			it.level = 1000;
+			it.role = "QUEST";
+		break;
+
+	}
+	
+	return it;
+}
+
+function generateTomeById(id){
+	var it = new Item(id);
+	var spell = generateSpellById(id);
+	
+	it.name = "Tome of "+spell.name;
+	it.value = id;
+	it.weight = 1;
+	it.type = 0;
+	it.skill = spell.skill;
+	it.level = spell.level;
+	it.role = "TOME";
+	
+	return it;
+}
+
+function getRandomWeapon(level){
+	var itemList = new Array();
+	for(var n = 0; n < 48; n++){
+		var it = generateWeaponById(n);
+		if(it.level <= level){
+			if(Math.random() < .1){
+				var type = Math.floor(Math.random() * 3);
+				if(it.type == 5){ it.type = type; }
+			}
+			itemList.push(it);
+		}
+	}
+	var selectNum = Math.floor(Math.random() * itemList.length);
+	return itemList[selectNum];
+}
+
+function getRandomArmor(level){
+	var itemList = new Array();
+	for(var n = 0; n < 15; n++){
+		var it = generateArmorById(n);
+		if(it.level <= level){
+			itemList.push(it);
+		}
+	}
+	var selectNum = Math.floor(Math.random() * itemList.length);
+	return itemList[selectNum];
+}
+
+function getRandomShield(level){
+	var itemList = new Array();
+	for(var n = 0; n < 9; n++){
+		var it = generateShieldById(n);
+		if(it.level <= level){
+			itemList.push(it);
+		}
+	}
+	var selectNum = Math.floor(Math.random() * itemList.length);
+	return itemList[selectNum];
+}
+
+function getRandomPotion(level){
+	var itemList = new Array();
+	for(var n = 0; n < 12; n++){
+		var it = generatePotionById(n);
+		if(it.level <= level){
+			itemList.push(it);
+		}
+	}
+	var selectNum = Math.floor(Math.random() * itemList.length);
+	return itemList[selectNum];
+}
+
+function getRandomTome(level){
+	var itemList = new Array();
+	for(var n = 0; n < 23; n++){
+		var spell = generateSpellById(n);
+		if(spell.level <= level){
+			itemList.push(spell);
+		}
+	}
+	var selectNum = Math.floor(Math.random() * itemList.length);
+	var tome = generateTomeById(itemList[selectNum].id);
+	return tome;
+}

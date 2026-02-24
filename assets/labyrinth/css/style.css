@@ -1,0 +1,106 @@
+@charset "utf-8";
+/* CSS Document */
+
+#text-container{
+	font-family:'Lucida Console', Monaco, monospace;
+	font-size:13px;
+	height:400px;
+	overflow-y:scroll;
+}
+
+#text-container input{
+	color:#959595;
+	border:none;
+	background: transparent;
+	outline: none; 
+	font-family:'Lucida Console', Monaco, monospace; 
+	font-size:13px;
+}
+
+#ui-div {
+	display:none;
+}
+
+#minimap {
+	float:left;
+}
+#map{
+	width: 200px;
+	height: 200px;
+}
+
+
+#stats{
+	margin-left:205px;
+}
+
+#stats #bar {
+	position:relative;
+	left:-204px;
+	top:-3px;
+	height:17px;
+}
+
+#stats #text {
+	font-family:'Lucida Console', Monaco, monospace; 
+	font-size:16px;
+	position:relative;
+	top:-27px;
+	left:30px;
+	text-shadow: 2px 2px #222222;
+}
+
+#stat_0 { color:#ffc7c7; }
+#stat_1 { color:#c7ffc7; }
+#stat_2 { color:#c7cbff; }
+
+#equipment{
+	top:-155px;
+	left:250px;
+	position:relative;
+}
+
+#equipment .label{
+	text-align:right;
+	padding-right: 20px;
+}
+#skills {
+	position:relative;
+	top: -75px;
+}
+#skills table{
+	text-align:center;
+	width:100%;
+}
+#skills .bar{
+	position:absolute;
+	top:69px;
+	left:0px;
+	height:17px;
+	
+}
+#skills #bar_0{ left: 11px; }
+#skills #bar_1{ left: 81px; }
+#skills #bar_2{ left: 150px; }
+#skills #bar_3{ left: 238px; }
+#skills #bar_4{ left: 326px; }
+#skills #bar_5{ left: 396px; }
+#skills #bar_6{ left: 481px; }
+#skills #bar_7{ left: 573px; }
+#skills #bar_8{ left: 665px; }
+.skill_number{
+	font-size: 24px;
+}
+.level_ui{
+	margin-left: 225px;
+	margin-top:-50px;
+}
+#level_header{
+	margin-left: 70px;
+}
+.level_ui #bar{
+	position:relative;
+	left:-204px;
+	top:-3px;
+	height:17px;
+}

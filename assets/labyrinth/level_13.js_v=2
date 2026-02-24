@@ -1,0 +1,285 @@
+// JavaScript Document
+function Level13(){
+	this.enemyNum = 7;
+	this.name = "Briiyolos";
+	this.goal = 54;
+	this.objectiveValue = 0;
+	
+	this.buildLevel = function(){
+		rooms[4] = new Room(false, true, false, false);
+		rooms[9] = new Room(false, true, false, false);
+		rooms[10] = new Room(false, true, false, false);
+		rooms[14] = new Room(true, true, false, false);
+		rooms[19] = new Room(true, true, false, false);
+		rooms[19].locks = new Array(25, 0, 0, 0);
+		rooms[20] = new Room(true, true, false, false);
+		rooms[22] = new Room(false, true, true, false);
+		rooms[23] = new Room(false, false, true, true);
+		rooms[24] = new Room(true, false, true, true);
+		rooms[24].locks = new Array(15, 0, 0, 0);
+		rooms[25] = new Room(false, false, true, true);
+		rooms[26] = new Room(false, true, false, true);
+		rooms[29] = new Room(true, true, false, false);
+		rooms[29].locks = new Array(20, 0, 0, 0);
+		rooms[30] = new Room(true, false, true, false);
+		rooms[31] = new Room(false, true, true, true);
+		rooms[31].locks = new Array(0, 0, 0, 15);
+		rooms[32] = new Room(true, false, false, true);
+		rooms[36] = new Room(true, false, true, false);
+		rooms[37] = new Room(false, true, false, true);
+		rooms[39] = new Room(true, true, false, false);
+		rooms[39].locks = new Array(15, 0, 0, 0);
+		rooms[41] = new Room(true, true, false, false);
+		rooms[44] = new Room(false, true, false, false);
+		rooms[47] = new Room(true, true, false, false);
+		rooms[49] = new Room(true, true, false, false);
+		rooms[49].locks = new Array(10, 0, 0, 0);
+		rooms[51] = new Room(true, true, false, false);
+		rooms[53] = new Room(false, false, true, false);
+		rooms[54] = new Room(true, true, true, true);
+		rooms[55] = new Room(false, false, false, true);
+		rooms[57] = new Room(true, true, true, false);
+		rooms[58] = new Room(false, false, true, true);
+		rooms[59] = new Room(true, false, false, true);
+		rooms[59].locks = new Array(5, 0, 0, 0);
+		rooms[61] = new Room(true, true, false, false);
+		rooms[64] = new Room(true, true, false, false);
+		rooms[67] = new Room(true, true, false, false);
+		rooms[71] = new Room(true, false, true, false);
+		rooms[72] = new Room(false, true, false, true);
+		rooms[74] = new Room(true, true, false, false);
+		rooms[76] = new Room(false, true, true, false);
+		rooms[77] = new Room(true, true, false, true);
+		rooms[79] = new Room(false, true, false, false);
+		rooms[82] = new Room(true, false, true, false);
+		rooms[83] = new Room(false, false, true, true);
+		rooms[84] = new Room(false, true, true, true);
+		rooms[85] = new Room(false, false, true, true);
+		rooms[86] = new Room(true, false, true, true);
+		rooms[87] = new Room(true, false, true, true);
+		rooms[87].locks = new Array(0, 0, 15, 0);
+		rooms[88] = new Room(false, false, true, true);
+		rooms[89] = new Room(true, false, false, true);
+		rooms[94] = new Room(true, false, false, false);
+
+		player.location = 94;
+		rooms[94].visited = true;
+		player.goal = 54;
+		
+		var feature = new Feature();
+		feature.description = "Moth wings, etched in stone, encompass the room. Words are carved in their shadow: REK WO AAK DII SIZAAN SONAAKKE WAH KUN FENT OFAAL KOGAANI"
+		feature.active = false;
+		rooms[94].features.push(feature);
+		
+		rooms[4].enemies.push(this.generateEnemyById(8));
+		rooms[10].enemies.push(this.generateEnemyById(8));
+		rooms[79].enemies.push(this.generateEnemyById(8));
+		
+		rooms[4].enemies.push(this.generateEnemyById(7));
+		rooms[10].enemies.push(this.generateEnemyById(7));
+		rooms[79].enemies.push(this.generateEnemyById(7));
+		
+		var feature = generateFeatureByType("PORTCULLIS");
+		feature.description = "A portcullis is lowered to BROM.";
+		rooms[84].features.push(feature);
+		
+		var feature = generateFeatureByType("LOTAH");
+		feature.value = 84;
+		feature.effect = 0;
+		rooms[9].features.push(feature);
+		
+		var feature = generateFeatureByType("MIIRAAD");
+		rooms[54].features.push(feature);
+		
+		var feature = generateFeatureByType("QAHD");
+		feature.value = 20;
+		rooms[53].features.push(feature);
+		
+		var feature = generateFeatureByType("QAHD");
+		feature.value = 20;
+		rooms[55].features.push(feature);
+		
+		var feature = generateFeatureByType("QAHD");
+		feature.value = 25;
+		rooms[9].features.push(feature);
+		
+		var feature = generateFeatureByType("QETHSEGOL");
+		feature.value = 8;
+		rooms[4].features.push(feature);
+		
+		var feature = generateFeatureByType("QETHSEGOL");
+		feature.value = 8;
+		rooms[44].features.push(feature);
+		
+		var feature = generateFeatureByType("QETHSEGOL");
+		feature.value = 8;
+		rooms[9].features.push(feature);
+		
+		rooms[4].features.push(generateFeatureByType("OIL"));
+		rooms[9].features.push(generateFeatureByType("OIL"));
+		rooms[10].features.push(generateFeatureByType("OIL"));
+		rooms[14].features.push(generateFeatureByType("OIL"));
+		rooms[19].features.push(generateFeatureByType("OIL"));
+		rooms[20].features.push(generateFeatureByType("OIL"));
+		rooms[22].features.push(generateFeatureByType("OIL"));
+		rooms[23].features.push(generateFeatureByType("OIL"));
+		rooms[24].features.push(generateFeatureByType("OIL"));
+		rooms[25].features.push(generateFeatureByType("OIL"));
+		rooms[26].features.push(generateFeatureByType("OIL"));
+		rooms[30].features.push(generateFeatureByType("OIL"));
+		rooms[31].features.push(generateFeatureByType("OIL"));
+		rooms[44].features.push(generateFeatureByType("OIL"));
+		rooms[51].features.push(generateFeatureByType("OIL"));
+		rooms[64].features.push(generateFeatureByType("OIL"));
+		rooms[74].features.push(generateFeatureByType("OIL"));
+		rooms[79].features.push(generateFeatureByType("OIL"));
+		rooms[88].features.push(generateFeatureByType("OIL"));
+		rooms[89].features.push(generateFeatureByType("OIL"));
+		rooms[76].features.push(generateFeatureByType("OIL"));
+		
+		rooms[41].features.push(generateFeatureByType("POISON"));
+		rooms[51].features.push(generateFeatureByType("POISON"));
+		rooms[61].features.push(generateFeatureByType("POISON"));
+		
+		rooms[54].features.push(generateFeatureByType("YOLOS"));
+		
+		rooms[84].inventory.push(generateWeaponById(60));
+		rooms[13].inventory.push(generateWeaponById(60));
+		rooms[24].inventory.push(generateWeaponById(60));
+		rooms[54].inventory.push(generateWeaponById(60));
+		rooms[54].inventory.push(generateWeaponById(60));
+		rooms[67].inventory.push(generateWeaponById(60));
+		rooms[72].inventory.push(generateWeaponById(60));
+		
+		populateLevel();
+	}
+	
+	this.generateEnemyById = function(id){
+		var enemy = new Enemy(id);
+		
+		switch(id){
+			
+			case 0:
+				enemy.name = "Skeleton Champion";
+				enemy.baseStats = new Array(80, 100, 0);
+				enemy.skills = new Array(15,50,50, 15,25,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(28);
+				enemy.equipped[1] = generateShieldById(2);
+				enemy.equipped[2] = generateArmorById(4);
+				enemy.resist[0] = -.25;
+				enemy.resist[1] = .25;
+				enemy.resist[4] = 1;
+				enemy.level = 15;
+			break;
+			
+			case 1:
+				enemy.name = "Draugr Wight";
+				enemy.baseStats = new Array(60, 60, 40);
+				enemy.skills = new Array(15,30,30, 15,15,15, 30,15,15);
+				enemy.equipped[0] = generateWeaponById(7);
+				enemy.equipped[2] = generateArmorById(3);
+				enemy.equipped[3] = generateSpellById(1);
+				enemy.resist[0] = -.5;
+				enemy.resist[1] = .5;
+				enemy.resist[4] = 1;
+				enemy.level = 5;
+			break;
+			
+			case 2:
+				enemy.name = "Draugr Lord";
+				enemy.baseStats = new Array(100, 100, 0);
+				enemy.skills = new Array(15,30,30, 15,15,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(9);
+				enemy.equipped[2] = generateArmorById(3);
+				enemy.shouts.push(generateShoutById(0));
+				enemy.shouts[0].level = 0;
+				enemy.resist[0] = -.5;
+				enemy.resist[1] = .5;
+				enemy.resist[4] = 1;
+				enemy.level = 10;
+			break;
+			
+			case 3:
+				enemy.name = "Draugr Death Lord";
+				enemy.baseStats = new Array(160, 120, 0);
+				enemy.skills = new Array(15,50,50, 15,20,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(7);
+				enemy.equipped[1] = generateShieldById(1);
+				enemy.equipped[2] = generateArmorById(3);
+				enemy.shouts.push(generateShoutById(2));
+				enemy.shouts[0].level = 2;
+				enemy.resist[0] = -.5;
+				enemy.resist[1] = .5;
+				enemy.resist[4] = 1;
+				enemy.level = 20;
+			break;
+			
+			case 4:
+				enemy.name = "Ancient Ghost";
+				enemy.baseStats = new Array(40, 20, 60);
+				enemy.skills = new Array(15,15,15, 15,25,15, 30,15,15);
+				enemy.equipped[0] = generateWeaponById(17);
+				enemy.equipped[3] = generateSpellById(4);
+				enemy.resist[1] = .5;
+				enemy.resist[4] = 1;
+				enemy.resist[5] = 1;
+				enemy.level = 5;
+			break;
+			
+			case 5:
+				enemy.name = "Skeleton Champion Archer";
+				enemy.baseStats = new Array(80, 100, 0);
+				enemy.skills = new Array(50,50,50, 15,25,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(15);
+				enemy.equipped[2] = generateArmorById(4);
+				enemy.resist[0] = -.25;
+				enemy.resist[1] = .25;
+				enemy.resist[4] = 1;
+				enemy.level = 15;
+			break;
+				
+			case 6:
+				enemy.name = "Skeleton";
+				enemy.baseStats = new Array(20, 80, 0);
+				enemy.skills = new Array(15,20,20, 15,15,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(1);
+				enemy.equipped[1] = generateShieldById(1);
+				enemy.equipped[2] = generateArmorById(1);
+				enemy.resist[0] = -.25;
+				enemy.resist[1] = .25;
+				enemy.resist[4] = 1;
+				enemy.level = 1;
+			break;
+				
+			case 7:
+				enemy.name = "Moth Guardian";
+				enemy.baseStats = new Array(140, 160, 40);
+				enemy.skills = new Array(15,50,50, 15,20,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(30);
+				enemy.equipped[2] = generateArmorById(3);
+				enemy.shouts.push(generateShoutById(8));
+				enemy.resist[1] = .5;
+				enemy.resist[3] = .5
+				enemy.level = 20;
+			break;
+				
+			case 8:
+				enemy.name = "Moth Priestess";
+				enemy.baseStats = new Array(10, 10, 150);
+				enemy.skills = new Array(15,50,50, 15,20,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(32);
+				enemy.equipped[2] = generateArmorById(14);
+				enemy.equipped[3] = generateSpellById(29);
+				enemy.resist[1] = .5;
+				enemy.resist[3] = .5;
+				enemy.level = 20;
+			break;
+			
+		}
+		
+		enemy.setStats();
+		
+		return enemy;
+
+	}
+}

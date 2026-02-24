@@ -1,0 +1,992 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+    				<title>Thuum.org - The Dragon Language Dictionary</title>
+                <link rel="stylesheet" href="assets/style5.min.css%3Fv=4.css"  />
+        <link rel="stylesheet" href="assets/jquery-ui.css"  />
+        <meta http-equiv="Content-Type" content="text/html" charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="mobile-web-app-capable" content="yes">
+                	<meta name="description" content="Browse and learn the dragon language of Skyrim, with translator and search tool, and detailed dictionary entries.">
+                <meta property="og:image" content="https://www.thuum.org/assets/images/og.jpg" />
+        			<meta property="og:description" content="Browse and learn the dragon language of Skyrim, with translator and search tool, and detailed dictionary entries." />
+        		<link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:700' rel='stylesheet' type='text/css'>
+
+	</head>
+    
+        
+    <body>
+   <script type="text/javascript" 
+   src="assets/jquery-1.10.2.min.js"></script>
+	<script src="assets/jquery-ui.js"></script>
+<script type="text/javascript">
+$(function() {
+    $( document ).tooltip();
+});
+
+	<!-- Google Analytics -->
+	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+	
+	ga('create', 'UA-37351553-1', 'auto');
+	
+		
+	ga('send', 'pageview');
+	<!-- End Google Analytics -->
+
+
+</script>
+
+
+
+ <div class="container">
+ <div class="mobilenav">
+        	<div class="dropdown">
+            	<img id="nav-dropdown" src="assets/images/mobile-nav-icon.png" />
+            </div>
+            <div id="nav-main" class="nav-list">
+            	<a href="index.php.html">
+                    <div class="nav-item"><p>Home</p></div>
+                </a>
+                
+				                
+                <div class="nav-item up"><p>Language</p></div>
+                <div class="nav-list">
+                    <div class="nav-item up"><p>Dictionary</p></div>
+                    <div class="nav-list">
+                        <a href="dictionary.php%3Fletter=A.html">
+                            <div class="nav-item"><p>Dragon-English</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=english.html">
+                            <div class="nav-item"><p>English-Dragon</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;lang=deutsch.html">
+                            <div class="nav-item"><p>Drachen-Deutsch</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=deutsch.html">
+                            <div class="nav-item"><p>Drachen-Deutsch</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;lang=francais.html">
+                            <div class="nav-item"><p>Dragon-Français</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=francais.html">
+                            <div class="nav-item"><p>Français-Dragon</p></div>
+                        </a>
+                    </div>
+                    <div class="nav-item up"><p>Legacy Dictionary</p></div>
+                    <div class="nav-list">
+                        <a href="dictionary-legacy.php%3Fletter=A.html">
+                            <div class="nav-item"><p>Dragon-English</p></div>
+                        </a>
+                  		<a href="dictionary-legacy.php%3Fletter=A&amp;mode=english.html">
+                            <div class="nav-item"><p>English-Dragon</p></div>
+                        </a>
+                  		<a href="translate-legacy.php.html">
+                            <div class="nav-item"><p>Legacy Translator</p></div>
+                        </a>
+                  		<a href="search-legacy.php.html">
+                            <div class="nav-item"><p>Legacy Search</p></div>
+                        </a>
+                    </div>
+                    <a href="lesson1.php.html">
+                        <div class="nav-item"><p>Alphabet</p></div>
+                    </a>
+                    <a href="translate.php.html">
+                        <div class="nav-item"><p>Translator</p></div>
+                    </a>
+                    <a href="lesson1.php.html#3">
+                        <div class="nav-item"><p>Transcriber</p></div>
+                    </a>
+                    <a href="search.php.html">
+                        <div class="nav-item"><p>Search</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>Learn</p></div>
+                <div class="nav-list">
+                    <a href="lessons.php.html">
+                        <div class="nav-item"><p>Lessons</p></div>
+                    </a>
+                    <a href="library.php.html">
+                        <div class="nav-item"><p>Library</p></div>
+                    </a>
+                    <a href="https://www.memrise.com/course/183924/dovahzul-canon/">
+                        <div class="nav-item"><p>Memrise Course</p></div>
+                    </a>
+                    <a href="sikaav/index.html">
+                        <div class="nav-item"><p>Sikaav</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>Community</p></div>
+                <div class="nav-list">
+                    <a href="forums.php.html">
+                        <div class="nav-item"><p>Forums</p></div>
+                    </a>
+                    <a href="questions.php.html">
+                        <div class="nav-item"><p>Question Board</p></div>
+                    </a>
+					                    <a href="viewthread.php%3Fthread=390.html">
+                        <div class="nav-item"><p>Pel Pals</p></div>
+                    </a>
+                    <a href="memberslist.php.html">
+                        <div class="nav-item"><p>Members List</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>About</p></div>
+                <div class="nav-list">
+                    <a href="about.php.html">
+                        <div class="nav-item"><p>About Thuum.org</p></div>
+                    </a>
+                    <a href="faq.php.html">
+                        <div class="nav-item"><p>FAQ</p></div>
+                    </a>
+                </div>
+                <a href="library.php.html">
+                    <div class="nav-item"><p>Library</p></div>
+                </a>
+                <a href="sitemap.php.html">
+                    <div class="nav-item"><p>Site Map</p></div>
+                </a>
+                                <a href="login.php.html">
+                    <div class="nav-item"><p>Login</p></div>
+                </a>
+                            </div>
+        </div>
+        
+        <div class="headingbar">
+        	<a href="message.php%3Fto=1.html" class="heading-content">
+            	<div class="square square-large square-t"></div>
+        		<h1>Thuum.org</h1>
+                <p>A community for the dragon language of <em>The Elder Scrolls V: Skyrim</em></p>
+            </a>
+        </div>
+        
+        <div class="mobile-header">
+        	<h1>Thuum.org</h1>
+            <p>A community for the dragon language of <em>The Elder Scrolls V: Skyrim</em></p>
+        </div>
+  <div class="content">
+<ul class="topnav">
+    <li><a href="index.php.html">Home</a></li>
+    <li>
+        <a href="dictionary.php%3Fletter=A.html">Language</a>
+        <ul class="subnav">
+            <li><a href="dictionary.php%3Fletter=A.html">Dictionary
+            <img src="assets/images/subscribed.png" style="position:relative; left:52px; top: 3px; border:0px;"/>
+            </a>
+                <ul class="subsubnav">
+                    <li><a href="dictionary.php%3Fletter=A.html">Dragon-English</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=english.html">English-Dragon</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;lang=deutsch.html">Drachen-Deutsch</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=deutsch.html">Deutsch-Drachen</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;lang=francais.html">Dragon-Français</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=francais.html">Français-Dragon</a></li>
+                </ul>
+            </li>
+            <li><a href="dictionary-legacy.php%3Fletter=A.html">Legacy Dictionary
+            <img src="assets/images/subscribed.png" style="position:relative; left:5px; top: 3px; border:0px;"/>
+            </a>
+                <ul class="subsubnav">
+                    <li><a href="dictionary-legacy.php%3Fletter=A.html">Dragon-English</a></li>
+                    <li><a href="dictionary-legacy.php%3Fletter=A&amp;mode=english.html">English-Dragon</a></li>
+                    <li><a href="translate-legacy.php.html">Legacy Translator</a></li>
+                    <li><a href="search-legacy.php.html">Legacy Search</a></li>
+                </ul>
+            </li>
+            <li><a href="lesson1.php.html">Alphabet</a></li>
+            <li><a href="translate.php.html">Translator</a></li>
+            <li><a href="lesson1.php.html#3">Transcriber</a></li>
+            <li><a href="search.php.html">Search</a></li>
+        </ul>
+    </li>
+    <li>
+        <a href="lessons.php.html">Learn</a>
+        <ul class="subnav">
+            <li><a href="lessons.php.html">Lessons</a></li>
+            <li><a href="library.php.html">Library</a></li>
+            <li><a href="postsbyauthor.php%3Fauthor=2018.html#">Games
+            <img src="assets/images/subscribed.png" style="position:relative; left:40px; top: 3px; border:0px;"/></a>
+            	<ul class="subsubnav">
+                	<li><a href="sikaav/index.html">Sikaav</a></li>
+                	<li><a href="forelnaar/index.html">Forelnaar</a></li>
+                    <li><a href="labyrinth.php.html">The Labyrinth</a></li>
+                </ul>
+            </li>
+            <li><a href="https://www.memrise.com/course/183924/dovahzul-canon/">Memrise Course</a></li>
+    	</ul>
+    </li>
+    <li>
+        <a href="forums.php.html">Community</a>
+        <ul class="subnav">
+            <li><a href="forums.php.html">Forums
+				<img src="assets/images/subscribed.png" style="position:relative; left:50px; top: 3px; border:0px;"/></a>
+                    <ul class="subsubnav">
+                        <li><a href="viewforum.php%3Fforum=2.html">Rules, FAQ & Help</a></li>
+                        <li><a href="viewforum.php%3Fforum=3.html">Site Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=4.html">Dragon Language Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=5.html">The Elder Scrolls General Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=10.html">International Translation Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=14.html">Roleplay Forum</a></li>
+                        <li><a href="viewforum.php%3Fforum=6.html">The Hearth</a></li>
+                    </ul>
+                </li>
+            <li><a href="questions.php.html">Question Board</a></li>
+                            <li><a href="viewthread.php%3Fthread=390.html">Pel Pals</a></li>
+            <li><a href="memberslist.php.html">Members List</a></li>
+        </ul>
+    </li>
+    <li>
+    	<a href="about.php.html">About</a>
+        <ul class="subnav">
+            <li><a href="about.php.html">About Thuum.org</a></li>
+            <li><a href="faq.php.html">FAQ</a></li>
+        </ul>
+    </li>
+    <li>
+    	<a href="sitemap.php.html">Site Map</a>
+    </li>
+       
+              
+    	<li><a href="login.php%3Ferror=0.html">Login</a></li>  
+            </ul>
+    <div id="maincolumn">
+<script type="text/javascript">
+
+$(document).ready(function(){	
+	$("ul.topnav li ").mouseover(function() { //When trigger is clicked...
+		
+		//Following events are applied to the subnav itself (moving subnav up and down)
+		$(this).find("ul.subnav").show(); //Drop down the subnav on click
+
+		$(this).hover(function() {
+		}, function(){	
+			$(this).parent().find("ul.subnav").hide(); //When the mouse hovers out of the subnav, move it back up
+		});
+
+		//Following events are applied to the trigger (Hover events for the trigger)
+		}).hover(function() { 
+			$(this).addClass("subhover"); //On hover over, add class "subhover"
+		}, function(){	//On Hover Out
+			$(this).removeClass("subhover"); //On hover out, remove class "subhover"
+	});
+	
+	$(".subnav li ").mouseover(function() { //When trigger is clicked...
+		
+		//Following events are applied to the subnav itself (moving subnav up and down)
+		$(this).find("ul.subsubnav").show(); //Drop down the subnav on click
+
+		$(this).hover(function() {
+		}, function(){	
+			$(this).parent().find("ul.subsubnav").hide(); //When the mouse hovers out of the subnav, move it back up
+		});
+
+		//Following events are applied to the trigger (Hover events for the trigger)
+		}).hover(function() { 
+			$(this).addClass("subhover"); //On hover over, add class "subhover"
+		}, function(){	//On Hover Out
+			$(this).removeClass("subhover"); //On hover out, remove class "subhover"
+	});
+	
+	$("#nav-dropdown").click(function(){
+		if($("#nav-main").css("display") == "none"){
+			$("#nav-main").slideDown(250);
+		} else{
+			$("#nav-main").slideUp(250);
+		}
+	});
+	
+	$(".nav-item").click(function(){
+		$list = $(this).next();
+		if($list.attr("class") == "nav-list"){
+			if($list.css("display") == "none"){
+				$(this).removeClass("up");
+				$(this).addClass("down");
+				$list.slideDown(250);
+			} else{
+				$(this).removeClass("down");
+				$(this).addClass("up");
+				$list.slideUp(250);
+			}
+		}
+	});
+	
+	$(".notification-link").click(function(e){
+		e.preventDefault();
+		
+		$('<div id="modal"></div>').appendTo('body')
+			.html('<div id="content"><div id="msg-form"><p>Getting notifications...</p></div></div>')
+			.dialog({
+				modal: true, title: '', zIndex: 10000, autoOpen: true,
+				width: '480', resizable: false,
+				close: function (event, ui) {
+					$(this).remove();
+				}
+			});
+		
+		$.ajax({
+		   type: "POST",
+		   url: "ajax/get-notifications.php",
+		   success: function(data)
+		   {
+				$("#modal").dialog("close");
+				$('<div id="modal"></div>').appendTo('body')
+					.html('<div id="content"><div id="msg-form">'+data+'</div></div>')
+					.dialog({
+						modal: true, title: '', zIndex: 10000, autoOpen: true,
+						width: '480', resizable: false,
+						close: function (event, ui) {
+							$(this).remove();
+						}
+					});
+					
+				var notes = $(".ui-front #msg-form .notification").length;
+				
+				$(".total-notifications").each(function(){
+					var count = parseInt($(this).html());
+					count -= notes;
+					$(this).html(count);
+				});
+				
+				document.activeElement.blur();
+		   },
+		   error: function(){
+			   $(".ui-front #msg-form").html("An error occured while getting notifications. Please refresh and try again.");
+		   }
+		});
+		
+	});
+
+});
+</script>
+
+    <h3>All posts by <a href="viewuser.php%3Fauthor=2018.html">Nivzahkun</a></h3>
+    <div>
+    <table class="forumtable" cellpadding="6">
+    	<tr class="forumitem" style="background-color:#151515;">
+        	<td>Date Posted</td>
+            <td>Post</td>
+            <td>Thread</td>
+        </tr>
+                        <tr class="forumitem">
+                    <td style="width:150px">September 22, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=91&amp;thread=424.html#8285">valromarOOOOKKKKAAAAYYYYY!!!!!11111HHHHHHHHHH CHICKEN BUT&nbsp;what about chicken but?...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 19, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=590.html#8216">&quot;Sunder is in morrowind, in the ruin on the western border, in the mts., it is called khazlam. ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=590.html"><b>[T] [SD] Return of the Dwemer</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 2, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=590.html#7913">&quot;we must find sunder or we will never win. im going to the hall to dig up info.&quot;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=590.html"><b>[T] [SD] Return of the Dwemer</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 2, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=590.html#7912">&quot;we must find sunder or we will never win.&quot; im going to the hall to dig up info.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=590.html"><b>[T] [SD] Return of the Dwemer</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 2, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=504.html#7911">in theroy the dovah and dwemer existed at the same time but the interaction may have been limited du...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=504.html"><b>Dwemer/Dovah lore confusion</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 2, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=605.html#7910">Blood Moonhmmm, so its just after AiN?no, more like by the time rotd is over ain will be just before...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=605.html"><b>Time and event issues</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 29, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=89&amp;thread=424.html#7818">{HI FOR ANYONE ON THIS THREAD MY THREAD THE RETURN OF THE DWEMER IS OPEN TO ALL OF YOU AND HAPPENS I...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 29, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=605.html#7817">the Return of the dwemer thread is going to happen after the current events of ain so when rotd is o...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=605.html"><b>Time and event issues</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 29, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=605.html#7816">the thread i made is a little off in timeing</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=605.html"><b>Time and event issues</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 29, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=89&amp;thread=424.html#7815">there is&nbsp;a great flash, and Beowulf walks into view, &quot;Norcon, there is something you must ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 28, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=88&amp;thread=424.html#7777">&quot;Yes, i have to find him, there is something he needs to know!&quot; he&nbsp; yelled the follow...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 28, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=596.html#7775">I SEE NO PROBLEM AS LONG AS IT IS FAIR AN NOT TOO HARD TO KEEP TRACK OF.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=596.html"><b>multi-character argument</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 28, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=88&amp;thread=424.html#7772">&quot;WHERE? DAMN YOU, WHERE? I HAVE NO TIME TO BRANDY WORDS WITH A CUTPURSE UNTIL THE LIGHTING FALL...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 28, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=590.html#7771">&quot;ONE WHO WAS CONSUMED BY POWER, NO MZARK WAS LONG DEAD BY THE BATTLE OF RED MT. THIS IS SOMEO.....</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=590.html"><b>[T] [SD] Return of the Dwemer</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 28, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=598.html#7769">hiithIt&#39;s all about the direction he was traveling, I guess.yes but he also flew over riverwood,...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=598.html"><b>who is older?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 28, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=88&amp;thread=424.html#7768">(for future reference when Beowulf is acting crazy ill us all caps)</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 28, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=88&amp;thread=424.html#7764">&quot;That was who i was talking to, WAS I LOOKING AT OTHER PEOPLE WHEN I TALK? I HATE WHEN I DO THA...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 28, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=88&amp;thread=424.html#7760">&quot;OH, I see so you are an extintion of him, my mind can seldom tell the differance. so you are h...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 28, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=598.html#7756">hiithNivzahkunOne thing i always wondered was why did alduin attack helgen? of all the towns and cit...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=598.html"><b>who is older?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 28, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=437.html#7754">ToxikyleNivzahkunGallantBlade475It seems that the Dwemer automatons run on soul gems. Pretty much ev...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=437.html"><b>Elder scrolls lore</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 28, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=87&amp;thread=424.html#7752">&quot;How do people keep hearing about me? i skulk in old ruins and use false names! HAS THE MAD GOD...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 28, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=590.html#7750">YES, YES. down deep, below the dark. WHO IS THERE?&quot;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=590.html"><b>[T] [SD] Return of the Dwemer</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 28, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=87&amp;thread=424.html#7746">&quot;Huh, well my eyes must be playin tricks, not a good escort are you? a tall armored man threate...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 28, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=87&amp;thread=424.html#7738">&quot;Says a man who was just pointing a bow at me.&quot; he shifted the blade to his right hand onl...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 28, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=590.html#7736">&quot;Not dead, just gone, and now they are returning, we must stop this or all of nirn will be cons...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=590.html"><b>[T] [SD] Return of the Dwemer</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 28, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=87&amp;thread=424.html#7735">&quot;Norcon? What in Kynes&#39; name&nbsp; is going on here?&quot; then his voice grew harsh as sto...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 28, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=87&amp;thread=424.html#7732">&quot;What?&quot; a look of age and befuddlement crosses his face, &quot;maybe, but that is moot, wh...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 28, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=598.html#7728">One thing i always wondered was why did alduin attack helgen? of all the towns and cities he attacks...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=598.html"><b>who is older?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 28, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=86&amp;thread=424.html#7727">Beowulf lept with alarming speed, useing a tree branch to swing over the argonian and lands behind h...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 28, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=86&amp;thread=424.html#7725">Beowulf was wandering the widerness wondering what in shors&#39; name had drawn him out here. he had...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 28, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=590.html#7721">DEEP WITHIN THE HEART OF THE GRAND VAULT AN ANCIENT SARCOPHAGUS OPENS AND FROM IT A ARMORED FIGURE S...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=590.html"><b>[T] [SD] Return of the Dwemer</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 28, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=86&amp;thread=424.html#7720">(I leave to go kill some Dwemer and come back to find the whole world has gone mad! I like it.)...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 21, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=590.html#7393">My character is Beowulf Stormhammer, he is the last of his clan and over 200 years old. He was curse...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=590.html"><b>[T] [SD] Return of the Dwemer</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 21, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=590.html#7392">SUNDER IS LOST AND MUST BE FOUND, WHO WILL SEEK THE MANTEL OF A GOD?...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=590.html"><b>[T] [SD] Return of the Dwemer</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 21, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=590.html#7391">RULES:1. no aedra or dragonborn2. max of five shouts per character3. you must intro your character b...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=590.html"><b>[T] [SD] Return of the Dwemer</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=66&amp;thread=424.html#7118">&quot;HELL YESSSS!&quot;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=66&amp;thread=424.html#7116">A great light shone from the circle and wraithguard morphed and changed, it grew across his body bec...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=66&amp;thread=424.html#7115">Beowulf walked into the circile in front of the throne on the left, puting on wraithguard as he did ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=66&amp;thread=424.html#7113">&quot;Well I hope you are satisfied.&quot;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=65&amp;thread=424.html#7112">A great light shot from the circle and Keening begain to morph and became longer, and sharper. the l...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=65&amp;thread=424.html#7110">&quot;Fool, step in to the circile in front of the middle throne.&quot;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=65&amp;thread=424.html#7108">&quot;DO YOU UNDERSTAND NOTHING? THIS IS THE END OF LIFE AS WE KNOW IT! WE MUST RISE TO THE CHALANGE...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=65&amp;thread=424.html#7106">&quot;This is older than him, older than me, as old as the dunmer. The return of the Dwemer.&quot;...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=65&amp;thread=424.html#7104">&quot;You have no idea, here lets see where this goes.&quot;he steped on the circile and spoke a wor...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=65&amp;thread=424.html#7101">&quot;That is keening, anther of the profane tools of Kagrenac, used to pirce the heart of a god.&qu...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=557.html#7097">the creeper is a spy!</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=557.html"><b>FUS RO DA</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=65&amp;thread=424.html#7096">&quot;The past and the future.&quot;he pulled a strange gauntlet from the chest.&quot;This is Wraith...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=565.html#7093">Yes, that would be a sight to see, what era would it be in? how would the gamplay work?</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=565.html"><b>strategy based games</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=65&amp;thread=424.html#7091">&quot;Could you grab that and bring it over here?&quot; he steped over to the chest.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=270.html#7089">valromari would have to say Serana, she is the best when it come to magic, she will also where Daedr...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=270.html"><b>Favourite Skyrim NPC?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=64&amp;thread=424.html#7087">&quot;yes, well he always did have trouble remembering his keys.&quot;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=559.html#7086">This is a recorded thing, check out youtube.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=559.html"><b>Skyrim Glitch</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=64&amp;thread=424.html#7083">&quot;ah, well good luck with that, I would look over there.&quot; and he points over to a jar labbe...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=64&amp;thread=424.html#7080">&quot;I dout you could read them, not only are they written in deadric runes but thay are in dwemer,...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=378.html#7078">BanditNationIt means only use questions, nothing else, okay?Is there a reson for this? Or do you jus...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=378.html"><b>Questions Only Thread</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=64&amp;thread=424.html#7076">&quot;NO! YOU FOOL! THESE BOOK CAN NOT BE BURNED! lookat them, they are made of metal.&quot;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=112.html#7075">VenriilokI think that those trained in the Way of the Voice will hear the words, while those who hav...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=112.html"><b>What do people hear when you use your Thu&#39;um?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=64&amp;thread=424.html#7073">Boewulf walked over to the door and lay his hand upon it and spoke a word of command and the door op...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=556.html#7069">paarthurnaxIt&#39;s important to differentiate between gameplay and lore. For example, Shouts don&#3...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=556.html"><b>why doesnt alduin have other shouts to use </b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=349.html#7067">valromarPhelan1019IrkbaanDinokVenMagic would be interesting because a lot of things we have invented...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=349.html"><b>Alduin, meet America</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=349.html#7066">Phelan1019IrkbaanDinokVenMagic would be interesting because a lot of things we have invented wouldn&...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=349.html"><b>Alduin, meet America</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=423.html#7063">MahlaansaviikI believe he is a god because the Daedra&nbsp;recognize him as such. His blood is capab...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=423.html"><b>Is Talos a &#34;god&#34; or not?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=64&amp;thread=424.html#7061">&quot;I did not mean to be harsh, come i could use your help.&quot;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 12, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=64&amp;thread=424.html#7059">&quot;A great many things, none that concern you.&quot;&nbsp;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 11, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=63&amp;thread=424.html#7043">&quot;The stuff i need is in there.&quot; he pointed at a odd door sticking out of the gold it was m...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 11, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=63&amp;thread=424.html#7041">&quot;Maybe, it said somthing about &quot;the snow tower&quot; the throat of the world.&quot;beowulf...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 11, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=63&amp;thread=424.html#7039">&quot;yes.&quot; said beowulf following him. &quot;It also said somthing about a place called &quot;...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 11, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=63&amp;thread=424.html#7037">beowulf hit the troll that triped him and cut off its head. &quot;Well that was different, lets keep...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 11, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=63&amp;thread=424.html#7035">&quot;yes, maybe we ca...&quot; the troll norcon killed got up and kept chargeing at him the one beo...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 11, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=63&amp;thread=424.html#7033">&quot;This way, in here!&quot; beowulf ran to the back of the cave, then two trolls lept from the sh...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 11, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=63&amp;thread=424.html#7031">The ward shudderd and colapsed, the voice spoke &quot;haav&quot;.Beowulf entered the cave....</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 11, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=63&amp;thread=424.html#7029">&quot;Hmm..... Death?&quot;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 11, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=62&amp;thread=424.html#7027">&quot;Well any ideas?&quot;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 11, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=62&amp;thread=424.html#7025">The voice spoke once more:&quot;Nahlon ol genil graad, ol lingrah ol fil los gut, daan tol pah muz s...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 11, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=62&amp;thread=424.html#7023">&quot;Stand back! I will dispell this ward!&quot; he shot a strange light spell at the ward, after a...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 11, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=62&amp;thread=424.html#7021">&quot;Don&#39;t you fool!&quot; Beowulf shouted, as he did so a flaming ward appered over the door....</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 11, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=62&amp;thread=424.html#7019">&quot;There are more things in heven and earth than even the god can see.&quot; Beowulf pointed to a...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 11, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=62&amp;thread=424.html#7017">&quot;You will find strange and dangerous things in the &quot;Lost Vault&quot; you may get your wish...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 11, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=62&amp;thread=424.html#7015">Beowulf sat, sharpening his blade, mumbleing spells under his breath.the cart went on towards it des...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 11, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=61&amp;thread=424.html#7013">&quot;yes, because i can think over the screching chorus of the black book, no matter, i must prepar...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 11, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=61&amp;thread=424.html#7011">&quot;Well i don&#39;t sleep, so i mostly just lie down and think.&quot;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 11, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=61&amp;thread=424.html#7009">&quot;He most likely didn&#39;t care, He was always a strange that way, we should get some rest, we ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 11, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=61&amp;thread=424.html#7007">&quot;Yes, well he wasn&#39;t always truthful about his things, anyway didn&#39;t you him, from befo...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 11, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=61&amp;thread=424.html#7005">&quot;yes, well the cave is just a shell, a lie.&quot;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 11, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=61&amp;thread=424.html#7003">&quot;Down to the great forest, north of Falkreath near the lake. the entrance is a cave.&quot;...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 29, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=60&amp;thread=424.html#6689">&quot;Lets go.&quot;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 29, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=60&amp;thread=424.html#6687">&quot;I have a cart waiting to take us the the cave, come to the stables when your ready to set out....</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 29, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=60&amp;thread=424.html#6685">&quot;Double? No, far more, a valt larger than the the caves of blackreach.&quot;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 29, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=60&amp;thread=424.html#6684">This post has been deleted.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 29, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=60&amp;thread=424.html#6682">&quot;I promise nothing, exept that you will find riches beyond your wildest dreams and more danger ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 29, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=532.html#6680">This would be swag!</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=532.html"><b>Skyrim monopoly</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 29, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=60&amp;thread=424.html#6678">&quot;I want your help, Tiberius left a lot of arcane artifacts and you can have a cut of what we fi...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 29, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=60&amp;thread=424.html#6675">&quot;I used a span-land-and-time spell, got here just after we met in the crypt.&quot;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 29, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=59&amp;thread=424.html#6673">&quot;yet i somehow got here two weeks ago and you just got here.&quot;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 29, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=59&amp;thread=424.html#6671">&quot;Waiting for you, you took your sweet time getting here.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 29, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=349.html#6669">FoduiizikaramWHY AMERICA?! I know must of you guys are from America, but what about THE REST &nbsp;O...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=349.html"><b>Alduin, meet America</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 29, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=485.html#6668">YolaghokoronGreybeards, because blades are stupidexplain?...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=485.html"><b>Greybeards or The Blades?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 29, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=59&amp;thread=424.html#6667">Beowulf sat in candlehearth hall drinking a mug of nord mead, a hooded figure walked in and sat next...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 25, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=51&amp;thread=424.html#6430">&quot;had one, he is gone, so it is anyones really.&quot;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 25, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=51&amp;thread=424.html#6428">&quot;Black book? koob kcalb? herma mora? see the sounds of thought in the currents of fate?&quot;...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 25, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=50&amp;thread=424.html#6426">&quot;yes, i hear black magic, what have you found here?&quot;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 25, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=50&amp;thread=424.html#6424">&quot;For kyne, for shor, for atmora of old.&quot;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 25, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=50&amp;thread=424.html#6422">&quot;no too much bone, not to be rude.&quot;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 25, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=50&amp;thread=424.html#6420">Beowulf turns to Norcon and says &quot;such fun! death and slaugter, burned flesh!&quot;he knellt do...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 25, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=50&amp;thread=424.html#6418">Beowulf strikes the nearest draugr with his blade the undead man fell dead once more, weilding the g...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 25, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=50&amp;thread=424.html#6416">This post has been deleted.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 25, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=50&amp;thread=424.html#6414">looks at norcon and says; &quot;I.. wait,&nbsp; who are you? are you nobody too? then theres a pair ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 25, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=49&amp;thread=424.html#6412">Beowulf looks around confused and says; &quot;How did i get here anyway? Where are we? huh what? oh ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 25, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=437.html#6409">GallantBlade475It seems that the Dwemer automatons run on soul gems. Pretty much every automaton has...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=437.html"><b>Elder scrolls lore</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 25, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=49&amp;thread=424.html#6407">ikaram(Maybe try to make it a bit better mate.)he was secretly followin you th whole way....</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 25, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=485.html#6404">I agree with the greybeards the blades have lost thir way and have become paranoid and hateful, devo...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=485.html"><b>Greybeards or The Blades?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 25, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=439.html#6403">I afraid i lost my password and can no longer host this rp, my new profile will create a new one....</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=439.html"><b>The Forsaken One</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 25, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=49&amp;thread=424.html#6402">NivzahkunA nord in walks by and spots Tiberius an rushes to him and hands him a strange horn, he blo...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 25, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=49&amp;thread=424.html#6401">A nord in walks by and spots Tiberius an rushes to him and hands him a strange horn, he blows it and...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=424.html"><b>Adventures in Nirn</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 25, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=10&amp;thread=9.html#6399">Hi, im just going to do a lot of rp.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=9.html"><b>Introductions</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 25, 2014</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=528.html#6398">i just made a new acount because i lost my password, because i have not been on in a month, has this...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=528.html"><b>Passwords</b></a></td>
+                </tr>
+                    </table>
+        </div>
+<br style="clear:both" />
+
+</div>
+</div>
+<div class="footer-new">
+	<div class="footer-tile">
+    	<h3>Language</h3>
+        <ul>
+        	<li><a href="dictionary.php%3Fletter=A.html">Dictionary</a></li>
+            <li><a href="lesson1.php.html">Alphabet</a></li>
+            <li><a href="library.php.html">Library</a></li>
+            <li><a href="lessons.php.html">Learn</a></li>
+        </ul>
+    </div>
+	<div class="footer-tile tile-middle">
+    	<h3>Community</h3>
+        <ul>
+        	<li><a href="forums.php.html">Forums</a></li>
+            <li><a href="questions.php.html">Question Board</a></li>
+            <li><a href="memberslist.php.html">Members List</a></li>
+			<li><a href="privacy-policy.php.html">Privacy Policy</a></li>
+            <li><a href="useraccount.php%3Ferror=0.html">Sign up</a></li>
+        </ul>
+    </div>
+	<div class="footer-tile">
+		<h3>Social</h3>
+		<div class="footer-social"><a href="https://www.facebook.com/Thuumorg"><img src="assets/images/facebook.png" height="32" width="32" /></a>
+        </div>
+		<div class="footer-social"><a href="https://diaryofadragonborn.tumblr.com"><img src="assets/images/tumblr.png" height="32" width="32" /></a>
+        </div>
+		<div class="footer-social"><a href="https://twitter.com/thuumorg"><img src="assets/images/twitter.png" height="32" width="32" /></a>
+        </div>
+    </div>
+    <p>This is an independent site and is not affiliated with Bethesda Softworks, LLC<br/>Background art by <a href="https://www.videogamesartwork.com/games/elder-scrolls-v-skyrim/barrow-entrance" target="_blank">Adam Adamowicz</a></p>
+    </div>
+</div>
+</body>
+
+</html>

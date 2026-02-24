@@ -1,0 +1,239 @@
+// JavaScript Document
+function Level5(){
+	this.enemyNum = 8;
+	this.name = "Nzungichel";
+	this.goal = 19;
+	this.objectiveValue = 0;
+	
+	this.buildLevel = function(){
+		rooms[0] = new Room(false, true, false, false);
+		rooms[7] = new Room(false, true, false, false);
+		rooms[10] = new Room(true, true, true, false);
+		rooms[11] = new Room(false, false, true, true);
+		rooms[12] = new Room(false, false, true, true);
+		rooms[13] = new Room(false, false, true, true);
+		rooms[14] = new Room(false, false, true, true);
+		rooms[15] = new Room(false, false, true, true);
+		rooms[16] = new Room(false, false, true, true);
+		rooms[17] = new Room(true, true, false, true);
+		rooms[19] = new Room(false, true, false, false);
+		rooms[20] = new Room(true, true, false, false);
+		rooms[27] = new Room(true, true, false, false);
+		rooms[29] = new Room(true, true, false, false);
+		rooms[30] = new Room(true, false, true, false);
+		rooms[31] = new Room(false, false, true, true);
+		rooms[32] = new Room(false, false, true, true);
+		rooms[33] = new Room(false, false, true, true);
+		rooms[34] = new Room(false, false, true, true);
+		rooms[35] = new Room(false, true, false, true);
+		rooms[37] = new Room(true, true, false, false);
+		rooms[39] = new Room(true, true, false, false);
+		rooms[45] = new Room(true, true, false, false);
+		rooms[47] = new Room(true, true, false, false);
+		rooms[49] = new Room(true, true, false, false);
+		rooms[51] = new Room(false, true, true, false);
+		rooms[52] = new Room(false, false, true, true);
+		rooms[53] = new Room(false, true, false, true);
+		rooms[55] = new Room(true, true, false, false);
+		rooms[57] = new Room(true, true, false, false);
+		rooms[59] = new Room(true, true, false, false);
+		rooms[60] = new Room(false, false, true, false);
+		rooms[61] = new Room(true, true, false, true);
+		rooms[63] = new Room(true, true, false, false);
+		rooms[65] = new Room(true, true, false, false);
+		rooms[67] = new Room(true, true, false, false);
+		rooms[69] = new Room(true, true, false, false);
+		rooms[71] = new Room(true, true, false, false);
+		rooms[73] = new Room(true, true, false, false);
+		rooms[75] = new Room(true, true, false, false);
+		rooms[77] = new Room(true, false, true, false);
+		rooms[78] = new Room(false, false, true, true);
+		rooms[79] = new Room(true, true, false, true);
+		rooms[81] = new Room(true, false, false, false);
+		rooms[83] = new Room(true, true, false, false);
+		rooms[85] = new Room(true, true, true, false);
+		rooms[86] = new Room(false, true, false, true);
+		rooms[89] = new Room(true, true, false, false);
+		rooms[93] = new Room(true, false, true, false);
+		rooms[94] = new Room(false, false, true, true);
+		rooms[95] = new Room(true, false, true, true);
+		rooms[96] = new Room(true, false, false, true);
+		rooms[99] = new Room(true, false, false, false);
+		
+		player.location = 81;
+		rooms[81].visited = true;
+		player.goal = 19;
+		
+		rooms[19].enemies.push(this.generateEnemyById(6));
+		rooms[19].features.push(generateFeatureByType("MIIRAAD"));
+		rooms[19].features.push(generateFeatureByType("OIL"));
+		rooms[19].features.push(generateFeatureByType("POISON"));
+		
+		rooms[10].features.push(generateFeatureByType("OIL"));
+		rooms[10].features.push(generateFeatureByType("POISON"));
+		
+		rooms[17].features.push(generateFeatureByType("POISON"));
+		
+		rooms[29].features.push(generateFeatureByType("OIL"));
+		rooms[35].features.push(generateFeatureByType("OIL"));
+		rooms[39].features.push(generateFeatureByType("OIL"));
+		rooms[51].features.push(generateFeatureByType("OIL"));
+		rooms[77].features.push(generateFeatureByType("OIL"));
+		rooms[99].features.push(generateFeatureByType("OIL"));
+		
+		rooms[60].features.push(generateFeatureByType("POISON"));
+		rooms[79].features.push(generateFeatureByType("POISON"));
+		
+		rooms[85].features.push(generateFeatureByType("POISON"));
+		rooms[95].features.push(generateFeatureByType("POISON"));
+		rooms[96].features.push(generateFeatureByType("POISON"));
+		
+		var feature = generateFeatureByType("QETHSEGOL");
+		feature.value = 1;
+		rooms[86].features.push(feature);
+		rooms[86].features.push(generateFeatureByType("POISON"));
+
+		var feature = generateFeatureByType("QAHD");
+		feature.value = 20;
+		rooms[0].features.push(feature);
+		
+		var feature = generateFeatureByType("QAHD");
+		feature.value = 20;
+		rooms[7].features.push(feature);
+		
+		var feature = generateFeatureByType("QAHD");
+		feature.value = 20;
+		rooms[60].features.push(feature);
+		
+		var feature = generateFeatureByType("QAHD");
+		feature.value = 20;
+		rooms[99].features.push(feature);
+		
+		populateLevel();
+	}
+	
+	this.generateEnemyById = function(id){
+		var enemy = new Enemy(id);
+		
+		switch(id){
+			
+			case 0:
+				enemy.name = "Dwarven Spider";
+				enemy.baseStats = new Array(40, 40, 50);
+				enemy.skills = new Array(50,50,50, 15,25,15, 75,15,15);
+				enemy.equipped[0] = generateWeaponById(11);
+				enemy.equipped[2] = generateArmorById(16);
+				enemy.equipped[3] = generateSpellById(2);
+				enemy.resist[1] = 1;
+				enemy.resist[2] = -.25;
+				enemy.resist[3] = .25;
+				enemy.resist[4] = 1;
+				enemy.statuses.push(generateStatusByName("AUTOMATON"));
+				enemy.level = 10;
+			break;
+			
+			case 1:
+				enemy.name = "Dwarven Sphere";
+				enemy.baseStats = new Array(100, 100, 20);
+				enemy.skills = new Array(50,50,50, 15,20,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(40);
+				enemy.equipped[2] = generateArmorById(16);
+				enemy.resist[1] = 1;
+				enemy.resist[2] = -.25;
+				enemy.resist[3] = .25;
+				enemy.resist[4] = 1;
+				enemy.statuses.push(generateStatusByName("AUTOMATON"));
+				enemy.level = 15;
+			break;
+			
+			case 2:
+				enemy.name = "Dwarven Ballista";
+				enemy.baseStats = new Array(150, 200, 20);
+				enemy.skills = new Array(50,50,50, 15,20,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(41);
+				enemy.equipped[2] = generateArmorById(16);
+				enemy.resist[1] = 1;
+				enemy.resist[2] = -.25;
+				enemy.resist[3] = .25;
+				enemy.resist[4] = 1;
+				enemy.statuses.push(generateStatusByName("AUTOMATON"));
+				enemy.level = 20;
+			break;
+			
+			case 3:
+				enemy.name = "Dwarven Spider Welder";
+				enemy.baseStats = new Array(60, 40, 50);
+				enemy.skills = new Array(50,50,50, 15,25,15, 75,15,15);
+				enemy.equipped[0] = generateWeaponById(11);
+				enemy.equipped[2] = generateArmorById(16);
+				enemy.equipped[3] = generateSpellById(5);
+				enemy.resist[1] = 1;
+				enemy.resist[2] = -.25;
+				enemy.resist[3] = .25;
+				enemy.resist[4] = 1;
+				enemy.statuses.push(generateStatusByName("AUTOMATON"));
+				enemy.level = 20;
+			break;
+			
+			case 4:
+				enemy.name = "Frostbite Spider";
+				enemy.baseStats = new Array(60, 40, 20);
+				enemy.skills = new Array(15,15,40, 15,25,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(34);
+				enemy.equipped[2] = generateArmorById(15);
+				enemy.resist[0] = -.5;
+				enemy.resist[1] = .5;
+				enemy.level = 5;
+				enemy.isAnimal = true;
+			break;
+			
+			case 5:
+				enemy.name = "Giant Frostbite Spider";
+				enemy.baseStats = new Array(140, 100, 20);
+				enemy.skills = new Array(15,15,50, 15,20,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(34);
+				enemy.equipped[2] = generateArmorById(15);
+				enemy.resist[0] = -.5;
+				enemy.resist[1] = .5;
+				enemy.level = 15;
+				enemy.isAnimal = true;
+			break;
+			
+			case 6:
+				enemy.name = "Dwarven Centurion";
+				enemy.baseStats = new Array(300, 200, 200);
+				enemy.skills = new Array(50,50,50, 15,25,15, 50,15,15);
+				enemy.equipped[0] = generateWeaponById(42);
+				enemy.equipped[2] = generateArmorById(16);
+				enemy.equipped[3] = generateSpellById(27);
+				enemy.resist[1] = 1;
+				enemy.resist[2] = -.25;
+				enemy.resist[3] = .25;
+				enemy.resist[4] = 1;
+				enemy.shoutRecharge = 3;
+				enemy.statuses.push(generateStatusByName("AUTOMATON"));
+				enemy.level = 40;
+			break;
+			
+			case 7:
+				enemy.name = "Draugr Lord";
+				enemy.baseStats = new Array(100, 100, 0);
+				enemy.skills = new Array(15,30,30, 15,15,15, 15,15,15);
+				enemy.equipped[0] = generateWeaponById(9);
+				enemy.equipped[2] = generateArmorById(3);
+				enemy.shouts.push(generateShoutById(0));
+				enemy.shouts[0].level = 0;
+				enemy.resist[0] = -.5;
+				enemy.resist[1] = .5;
+				enemy.resist[4] = 1;
+				enemy.level = 10;
+			break;
+			
+		}
+		
+		enemy.setStats();
+		
+		return enemy;
+
+	}
+}

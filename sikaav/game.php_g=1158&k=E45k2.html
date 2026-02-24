@@ -1,0 +1,732 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+	<title>Game #1158 | Thuum.org Sikaav</title>
+
+<meta name="description" content="Play Sikaav, a crossword game based on Scrabble® for Dovahzul, the dragon language of Skyrim! Play for free in competitive or cooperative matches with 1-4 players.">
+
+<meta property="og:description" content="Play Sikaav, a crossword game for Dovahzul, the dragon language of Skyrim! Play for free in competitive or cooperative matches with 1-4 players." />
+
+<meta property="og:image" content="https://www.thuum.org/sikaav/img/og_2.jpg" />
+
+<link rel="icon" type="image/png" href="favicon.png" />
+
+<link rel="stylesheet" type="text/css" href="css/style.min.css%3Fv=5.css" />
+<link rel="stylesheet" type="text/css" href="css/jquery-ui.css" />
+<link rel="stylesheet" type="text/css" href="css/magnific-popup.css" />
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+<script src="js/libs/magnific-popup.min.js"></script>
+<script src="js/script.js"></script>
+</head>
+
+
+
+
+<body>
+
+<script type="text/javascript">
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-37351553-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+	ga.src = 'https://stats.g.doubleclick.net/dc.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+
+
+<div class="content">
+	<header>
+    	<a class="sikaav" href="index.html">Sikaav</a>
+        <a class="browse desktop" href="browse.php.html">Browse</a>
+        <a class="leaderboard desktop" href="leaderboard.php.html">Leaderboard</a>
+        <a class="rules desktop" href="rules.php.html">Rules</a>
+    	<a class="thuum" href="../message.php%3Fto=1.html">Thuum.org</a>
+        <div id="panel" class="desktop">
+        	        		<a href="game.php%3Fg=1158&amp;k=E45k2.html#login" class="login-btn">Log In</a>
+                    </div>
+        <div id="panel" class="mobile">
+        	<a href="game.php%3Fg=1158&amp;k=E45k2.html#" class="hamburger"></a>
+        </div>
+    </header>
+    
+    <div class="mobile-nav">
+    	<a class="browse" href="browse.php.html">Browse</a>
+    	<a class="leaderboard" href="leaderboard.php.html">Leaderboard</a>
+        <a class="rules" href="rules.php.html">Rules</a>
+        
+                	<a href="game.php%3Fg=1158&amp;k=E45k2.html#login" class="login-btn">Log In</a>
+            </div>
+    
+    <div class="frame center"><a href="../viewnews.php%3Fthread=217.html" style="color:#fff;">Sikaav Tournament 2018</a></div>
+    
+	<div class="mfp-hide" id="login">
+    <h2>Member Login</h2>
+    <p>Use your Thuum.org account to sign in. Don't have one yet? <a href="http://thuum.org/useraccount.php" target="_blank">Sign up!</a></p>
+    <form name="login" id="login-form" action="../message.php%3Fto=1.html" method="post">
+        <input id="email" type="text" class="input" name="email" maxlength="255" value="" placeholder="Email" />
+        <input id="password" type="password" class="input" name="password" maxlength="50" placeholder="Password" />
+        <div class="checkbox"><input type="checkbox" name="remember" >Remember Me</div>
+    <input id="submit" type="submit" class="submit button" name="action" value="Log In" />
+    <div class="feedback">Please enter your email and password.</div>
+    </form>        
+</div>
+    
+<script type="text/javascript">
+
+	$(document).ready(function(){
+		$('.login-btn').magnificPopup({
+		  type:'inline',
+		  midClick: true
+		});
+		
+		$('.login-btn').click(function(e){
+			$(".mfp-content #login-form").submit(function(e) {
+				e.preventDefault();
+				
+				$(".mfp-content .feedback").hide();
+				
+				if(($("#login #email").val() == "") || ($("#login #password").val() == "")){
+					$(".mfp-content .feedback").html("Please enter your email and password.");
+					$(".mfp-content .feedback").show();
+				
+					return false;
+				}
+				
+				$.ajax({
+					   type: "POST",
+					   url: "ajax/login.php",
+					   data: $(".mfp-content #login-form").serialize(),
+					   beforeSend: function(){
+						   $(".mfp-content #submit").attr("value", "Logging in...");
+						   $(".mfp-content #submit").attr("enabled", "false");
+					   },
+					   success: function(data)
+					   {
+						   console.log(data);	   
+							var result = parseInt(data);
+							
+							switch(result){
+								case 0:
+								window.location.reload(true); 
+								break;
+								
+								case 1:
+								$(".mfp-content .feedback").html("Your email or password are incorrect. Forgot your password? Contact admin@thuum.org.");
+								break;
+								
+								case 2:
+								$(".mfp-content .feedback").html("This account hasn't been activated yet.  Please check your email for instructions on how to activate your account.");
+								break;
+								
+								case 3:
+								$(".mfp-content .feedback").html("This account has been temporarily banned.  An email will be sent to you regarding further notice when the ban expires.");
+								break;
+								
+								case 4:
+								$(".mfp-content .feedback").html("An error occurred. Check your email and password and try again.");
+								break;
+								
+								case 5:
+								$(".mfp-content .feedback").html("This account has been locked due to too many failed logins. Please conact admin@thuum.org for further assistance.");
+								break;
+							}
+							
+							if(isNaN(result)){
+								$(".mfp-content .feedback").html("An error occurred. Please try again or contact admin@thuum.org if you continue to experience this error.");
+							}
+							
+							if(result != 0){
+								$("#login #password").val("");
+								$(".mfp-content .feedback").show();
+								$(".mfp-content #submit").attr("value", "Log In");
+								$(".mfp-content #submit").attr("enabled", "true");
+							}
+							
+					   },
+					   error: function(){
+						   $(".feedback").html("An error occured while logging in. Check your connection and try again.");
+						   $(".feedback").show();
+						   $(".mfp-content #submit").attr("value", "Log In");
+						   $(".mfp-content #submit").attr("enabled", "true");
+					   }
+				});
+			});		
+		});
+		
+		
+	});
+
+</script>
+	    
+        
+    	    
+        
+        	
+        <div class="container game center">
+            
+                        
+			            
+            <div class="board-window">
+            	<div class="board">
+            		<div class="board-container">
+                        
+                        <div id="board-0" class="board-tile tile word-3x" x="0" y="0" bonus="3" bonus-type="word" value="0" letter=""></div><div id="board-1" class="board-tile tile " x="1" y="0" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-2" class="board-tile tile " x="2" y="0" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-3" class="board-tile tile letter-2x" x="3" y="0" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-4" class="board-tile tile " x="4" y="0" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-5" class="board-tile tile " x="5" y="0" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-6" class="board-tile tile " x="6" y="0" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-7" class="board-tile tile word-3x" x="7" y="0" bonus="3" bonus-type="word" value="0" letter=""></div><div id="board-8" class="board-tile tile " x="8" y="0" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-9" class="board-tile tile " x="9" y="0" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-10" class="board-tile tile " x="10" y="0" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-11" class="board-tile tile letter-2x" x="11" y="0" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-12" class="board-tile tile " x="12" y="0" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-13" class="board-tile tile " x="13" y="0" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-14" class="board-tile tile word-3x" x="14" y="0" bonus="3" bonus-type="word" value="0" letter=""></div><div id="board-15" class="board-tile tile " x="0" y="1" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-16" class="board-tile tile word-2x" x="1" y="1" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-17" class="board-tile tile " x="2" y="1" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-18" class="board-tile tile " x="3" y="1" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-19" class="board-tile tile " x="4" y="1" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-20" class="board-tile tile letter-3x" x="5" y="1" bonus="3" bonus-type="letter" value="0" letter=""></div><div id="board-21" class="board-tile tile " x="6" y="1" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-22" class="board-tile tile " x="7" y="1" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-23" class="board-tile tile " x="8" y="1" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-24" class="board-tile tile letter-3x" x="9" y="1" bonus="3" bonus-type="letter" value="0" letter=""></div><div id="board-25" class="board-tile tile " x="10" y="1" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-26" class="board-tile tile " x="11" y="1" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-27" class="board-tile tile " x="12" y="1" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-28" class="board-tile tile word-2x" x="13" y="1" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-29" class="board-tile tile " x="14" y="1" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-30" class="board-tile tile " x="0" y="2" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-31" class="board-tile tile " x="1" y="2" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-32" class="board-tile tile word-2x" x="2" y="2" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-33" class="board-tile tile " x="3" y="2" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-34" class="board-tile tile " x="4" y="2" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-35" class="board-tile tile " x="5" y="2" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-36" class="board-tile tile letter-2x" x="6" y="2" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-37" class="board-tile tile " x="7" y="2" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-38" class="board-tile tile letter-2x" x="8" y="2" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-39" class="board-tile tile " x="9" y="2" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-40" class="board-tile tile " x="10" y="2" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-41" class="board-tile tile " x="11" y="2" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-42" class="board-tile tile word-2x" x="12" y="2" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-43" class="board-tile tile " x="13" y="2" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-44" class="board-tile tile " x="14" y="2" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-45" class="board-tile tile letter-2x" x="0" y="3" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-46" class="board-tile tile " x="1" y="3" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-47" class="board-tile tile " x="2" y="3" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-48" class="board-tile tile word-2x" x="3" y="3" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-49" class="board-tile tile " x="4" y="3" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-50" class="board-tile tile " x="5" y="3" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-51" class="board-tile tile " x="6" y="3" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-52" class="board-tile tile letter-2x" x="7" y="3" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-53" class="board-tile tile " x="8" y="3" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-54" class="board-tile tile " x="9" y="3" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-55" class="board-tile tile " x="10" y="3" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-56" class="board-tile tile word-2x" x="11" y="3" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-57" class="board-tile tile " x="12" y="3" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-58" class="board-tile tile " x="13" y="3" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-59" class="board-tile tile letter-2x" x="14" y="3" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-60" class="board-tile tile " x="0" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-61" class="board-tile tile " x="1" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-62" class="board-tile tile " x="2" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-63" class="board-tile tile " x="3" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-64" class="board-tile tile word-2x" x="4" y="4" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-65" class="board-tile tile " x="5" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-66" class="board-tile tile " x="6" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-67" class="board-tile tile " x="7" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-68" class="board-tile tile " x="8" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-69" class="board-tile tile " x="9" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-70" class="board-tile tile word-2x" x="10" y="4" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-71" class="board-tile tile " x="11" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-72" class="board-tile tile " x="12" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-73" class="board-tile tile " x="13" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-74" class="board-tile tile " x="14" y="4" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-75" class="board-tile tile " x="0" y="5" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-76" class="board-tile tile letter-3x" x="1" y="5" bonus="3" bonus-type="letter" value="0" letter=""></div><div id="board-77" class="board-tile tile " x="2" y="5" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-78" class="board-tile tile " x="3" y="5" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-79" class="board-tile tile " x="4" y="5" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-80" class="board-tile tile letter-3x" x="5" y="5" bonus="3" bonus-type="letter" value="0" letter=""></div><div id="board-81" class="board-tile tile " x="6" y="5" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-82" class="board-tile tile " x="7" y="5" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-83" class="board-tile tile " x="8" y="5" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-84" class="board-tile tile letter-3x" x="9" y="5" bonus="3" bonus-type="letter" value="0" letter=""></div><div id="board-85" class="board-tile tile " x="10" y="5" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-86" class="board-tile tile " x="11" y="5" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-87" class="board-tile tile " x="12" y="5" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-88" class="board-tile tile letter-3x" x="13" y="5" bonus="3" bonus-type="letter" value="0" letter=""></div><div id="board-89" class="board-tile tile " x="14" y="5" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-90" class="board-tile tile " x="0" y="6" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-91" class="board-tile tile " x="1" y="6" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-92" class="board-tile tile letter-2x" x="2" y="6" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-93" class="board-tile tile " x="3" y="6" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-94" class="board-tile tile " x="4" y="6" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-95" class="board-tile tile " x="5" y="6" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-96" class="board-tile tile letter-2x" x="6" y="6" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-97" class="board-tile tile " x="7" y="6" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-98" class="board-tile tile letter-2x" x="8" y="6" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-99" class="board-tile tile " x="9" y="6" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-100" class="board-tile tile " x="10" y="6" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-101" class="board-tile tile " x="11" y="6" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-102" class="board-tile tile letter-2x" x="12" y="6" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-103" class="board-tile tile " x="13" y="6" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-104" class="board-tile tile " x="14" y="6" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-105" class="board-tile tile word-3x" x="0" y="7" bonus="3" bonus-type="word" value="0" letter=""></div><div id="board-106" class="board-tile tile " x="1" y="7" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-107" class="board-tile tile " x="2" y="7" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-108" class="board-tile tile letter-2x" x="3" y="7" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-109" class="board-tile tile " x="4" y="7" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-110" class="board-tile tile " x="5" y="7" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-111" class="board-tile tile " x="6" y="7" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-112" class="board-tile tile letter latin" x="7" y="7" letter="n" value="1"><div>n</div><span>1</span></div><div id="board-113" class="board-tile tile letter latin" x="8" y="7" letter="3" value="1"><div>3</div><span>1</span></div><div id="board-114" class="board-tile tile " x="9" y="7" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-115" class="board-tile tile " x="10" y="7" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-116" class="board-tile tile letter-2x" x="11" y="7" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-117" class="board-tile tile " x="12" y="7" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-118" class="board-tile tile " x="13" y="7" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-119" class="board-tile tile word-3x" x="14" y="7" bonus="3" bonus-type="word" value="0" letter=""></div><div id="board-120" class="board-tile tile " x="0" y="8" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-121" class="board-tile tile " x="1" y="8" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-122" class="board-tile tile letter-2x" x="2" y="8" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-123" class="board-tile tile " x="3" y="8" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-124" class="board-tile tile " x="4" y="8" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-125" class="board-tile tile " x="5" y="8" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-126" class="board-tile tile letter latin" x="6" y="8" letter="d" value="1"><div>d</div><span>1</span></div><div id="board-127" class="board-tile tile letter latin" x="7" y="8" letter="4" value="1"><div>4</div><span>1</span></div><div id="board-128" class="board-tile tile letter-2x" x="8" y="8" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-129" class="board-tile tile " x="9" y="8" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-130" class="board-tile tile " x="10" y="8" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-131" class="board-tile tile " x="11" y="8" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-132" class="board-tile tile letter-2x" x="12" y="8" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-133" class="board-tile tile " x="13" y="8" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-134" class="board-tile tile " x="14" y="8" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-135" class="board-tile tile " x="0" y="9" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-136" class="board-tile tile letter-3x" x="1" y="9" bonus="3" bonus-type="letter" value="0" letter=""></div><div id="board-137" class="board-tile tile " x="2" y="9" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-138" class="board-tile tile " x="3" y="9" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-139" class="board-tile tile " x="4" y="9" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-140" class="board-tile tile letter-3x" x="5" y="9" bonus="3" bonus-type="letter" value="0" letter=""></div><div id="board-141" class="board-tile tile " x="6" y="9" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-142" class="board-tile tile letter latin" x="7" y="9" letter="l" value="1"><div>l</div><span>1</span></div><div id="board-143" class="board-tile tile letter latin" x="8" y="9" letter="o" value="1"><div>o</div><span>1</span></div><div id="board-144" class="board-tile tile letter-3x" x="9" y="9" bonus="3" bonus-type="letter" value="0" letter=""></div><div id="board-145" class="board-tile tile " x="10" y="9" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-146" class="board-tile tile " x="11" y="9" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-147" class="board-tile tile " x="12" y="9" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-148" class="board-tile tile letter-3x" x="13" y="9" bonus="3" bonus-type="letter" value="0" letter=""></div><div id="board-149" class="board-tile tile " x="14" y="9" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-150" class="board-tile tile " x="0" y="10" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-151" class="board-tile tile " x="1" y="10" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-152" class="board-tile tile " x="2" y="10" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-153" class="board-tile tile " x="3" y="10" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-154" class="board-tile tile word-2x" x="4" y="10" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-155" class="board-tile tile " x="5" y="10" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-156" class="board-tile tile letter latin" x="6" y="10" letter="k" value="1"><div>k</div><span>1</span></div><div id="board-157" class="board-tile tile letter latin" x="7" y="10" letter="o" value="1"><div>o</div><span>1</span></div><div id="board-158" class="board-tile tile " x="8" y="10" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-159" class="board-tile tile " x="9" y="10" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-160" class="board-tile tile word-2x" x="10" y="10" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-161" class="board-tile tile " x="11" y="10" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-162" class="board-tile tile " x="12" y="10" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-163" class="board-tile tile " x="13" y="10" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-164" class="board-tile tile " x="14" y="10" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-165" class="board-tile tile letter-2x" x="0" y="11" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-166" class="board-tile tile " x="1" y="11" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-167" class="board-tile tile " x="2" y="11" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-168" class="board-tile tile word-2x" x="3" y="11" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-169" class="board-tile tile " x="4" y="11" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-170" class="board-tile tile " x="5" y="11" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-171" class="board-tile tile " x="6" y="11" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-172" class="board-tile tile letter latin" x="7" y="11" letter="t" value="0"><div>t</div><span>0</span></div><div id="board-173" class="board-tile tile letter latin" x="8" y="11" letter="h" value="0"><div>h</div><span>0</span></div><div id="board-174" class="board-tile tile letter latin" x="9" y="11" letter="5" value="5"><div>5</div><span>5</span></div><div id="board-175" class="board-tile tile letter latin" x="10" y="11" letter="m" value="2"><div>m</div><span>2</span></div><div id="board-176" class="board-tile tile word-2x" x="11" y="11" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-177" class="board-tile tile " x="12" y="11" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-178" class="board-tile tile " x="13" y="11" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-179" class="board-tile tile letter-2x" x="14" y="11" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-180" class="board-tile tile " x="0" y="12" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-181" class="board-tile tile " x="1" y="12" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-182" class="board-tile tile word-2x" x="2" y="12" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-183" class="board-tile tile " x="3" y="12" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-184" class="board-tile tile " x="4" y="12" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-185" class="board-tile tile " x="5" y="12" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-186" class="board-tile tile letter-2x" x="6" y="12" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-187" class="board-tile tile " x="7" y="12" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-188" class="board-tile tile letter-2x" x="8" y="12" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-189" class="board-tile tile " x="9" y="12" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-190" class="board-tile tile letter latin" x="10" y="12" letter="4" value="1"><div>4</div><span>1</span></div><div id="board-191" class="board-tile tile " x="11" y="12" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-192" class="board-tile tile word-2x" x="12" y="12" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-193" class="board-tile tile " x="13" y="12" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-194" class="board-tile tile " x="14" y="12" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-195" class="board-tile tile " x="0" y="13" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-196" class="board-tile tile word-2x" x="1" y="13" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-197" class="board-tile tile " x="2" y="13" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-198" class="board-tile tile " x="3" y="13" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-199" class="board-tile tile " x="4" y="13" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-200" class="board-tile tile letter-3x" x="5" y="13" bonus="3" bonus-type="letter" value="0" letter=""></div><div id="board-201" class="board-tile tile " x="6" y="13" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-202" class="board-tile tile " x="7" y="13" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-203" class="board-tile tile " x="8" y="13" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-204" class="board-tile tile letter-3x" x="9" y="13" bonus="3" bonus-type="letter" value="0" letter=""></div><div id="board-205" class="board-tile tile " x="10" y="13" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-206" class="board-tile tile " x="11" y="13" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-207" class="board-tile tile " x="12" y="13" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-208" class="board-tile tile word-2x" x="13" y="13" bonus="2" bonus-type="word" value="0" letter=""></div><div id="board-209" class="board-tile tile " x="14" y="13" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-210" class="board-tile tile word-3x" x="0" y="14" bonus="3" bonus-type="word" value="0" letter=""></div><div id="board-211" class="board-tile tile " x="1" y="14" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-212" class="board-tile tile " x="2" y="14" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-213" class="board-tile tile letter-2x" x="3" y="14" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-214" class="board-tile tile " x="4" y="14" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-215" class="board-tile tile " x="5" y="14" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-216" class="board-tile tile " x="6" y="14" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-217" class="board-tile tile word-3x" x="7" y="14" bonus="3" bonus-type="word" value="0" letter=""></div><div id="board-218" class="board-tile tile " x="8" y="14" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-219" class="board-tile tile " x="9" y="14" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-220" class="board-tile tile " x="10" y="14" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-221" class="board-tile tile letter-2x" x="11" y="14" bonus="2" bonus-type="letter" value="0" letter=""></div><div id="board-222" class="board-tile tile " x="12" y="14" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-223" class="board-tile tile " x="13" y="14" bonus="1" bonus-type="none" value="0" letter=""></div><div id="board-224" class="board-tile tile word-3x" x="14" y="14" bonus="3" bonus-type="word" value="0" letter=""></div>                    
+                        <div class="clear"></div>
+                    </div>
+                
+                                
+                <div class="bag-container">
+                    <div class="bag">
+                        <div class="number">82</div>
+                    </div>
+                    <div class="label">tiles remaining</div>
+                    <div class="clear"></div>
+                </div>
+            </div><!--end board-->
+            </div>
+            
+            <div class="sidebar">
+                <div class="turn-message mobile">
+					               
+                </div>
+                
+                <div class="players">
+                	
+                                            
+                         
+                           
+                            <div class="player  " user-id="9539">
+                                <a href="stats.php%3Fu=9539.html">
+                                    <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                    <span class="online" ></span>
+                                    <div>Vuldovyol</div>
+                                </a>
+                                <div class="current-turn score">18</div>
+                                
+                                                                                            </div>
+                            
+                                                
+                        <div class="game-border"></div>
+                        
+                                    
+                      
+                
+					                </div><!--end players-->
+                
+                                
+                <div class="turn-score desktop"></div>
+                <div class="turn-message desktop">
+					               
+                </div>
+                
+                                
+                <a id="turn-toggle" class="button toggle open" href="https://www.thuum.org/sikaav/.turns">Turns (<span class="turn-count">31</span>/-)<span class="arrow"></span></a>
+                <div class="turns"  >
+					                        
+                        	<div class="turn " turn-id="14567" spaces="113,112">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">1. Vuldovyol</span>&nbsp;
+                                        made <span class="dragon" title="Nii">n3</span> for 4 points.                                    </div>
+                                    <div class="date">Feb 7, 2018 10:09 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14568" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">2. Vuldovyol</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Feb 7, 2018 10:10 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14569" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">3. Vuldovyol</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Feb 7, 2018 10:10 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14570" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">4. Vuldovyol</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Feb 7, 2018 10:10 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14571" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">5. Vuldovyol</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Feb 7, 2018 10:10 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14572" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">6. Vuldovyol</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Feb 7, 2018 10:10 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14573" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">7. Vuldovyol</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Feb 7, 2018 10:10 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14574" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">8. Vuldovyol</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Feb 7, 2018 10:11 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14575" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">9. Vuldovyol</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Feb 7, 2018 10:11 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14576" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">10. Vuldovyol</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Feb 7, 2018 10:11 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14577" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">11. Vuldovyol</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Feb 7, 2018 10:11 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14578" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">12. Vuldovyol</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Feb 7, 2018 10:11 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14579" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">13. Vuldovyol</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Feb 7, 2018 10:11 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14580" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">14. Vuldovyol</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Feb 7, 2018 10:11 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14581" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">15. Vuldovyol</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Feb 7, 2018 10:11 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14582" spaces="157,127,142,172">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">16. Vuldovyol</span>&nbsp;
+                                        made <span class="dragon" title="Nahlot">n4lot</span> for 4 points.                                    </div>
+                                    <div class="date">Feb 7, 2018 10:12 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14583" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">17. Vuldovyol</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Feb 7, 2018 10:12 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14584" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">18. Vuldovyol</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Feb 7, 2018 10:12 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14585" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">19. Vuldovyol</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Feb 7, 2018 10:12 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14586" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">20. Vuldovyol</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Feb 7, 2018 10:12 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14587" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">21. Vuldovyol</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Feb 9, 2018 8:38 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14588" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">22. Vuldovyol</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Feb 9, 2018 8:38 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14589" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">23. Vuldovyol</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Feb 9, 2018 8:38 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14590" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">24. Vuldovyol</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Feb 9, 2018 8:38 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14591" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">25. Vuldovyol</span>&nbsp;
+                                        exchanged tiles.                                    </div>
+                                    <div class="date">Feb 9, 2018 8:39 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14592" spaces="174,173,175">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">26. Vuldovyol</span>&nbsp;
+                                        made <span class="dragon" title="Thu'um">th5m</span> for 7 points.                                    </div>
+                                    <div class="date">Feb 9, 2018 8:39 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14593" spaces="143">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">27. Vuldovyol</span>&nbsp;
+                                        made <span class="dragon" title="Lo">lo</span> for 2 points.                                    </div>
+                                    <div class="date">Feb 9, 2018 8:39 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14594" spaces="156">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">28. Vuldovyol</span>&nbsp;
+                                        made <span class="dragon" title="Ko">ko</span> for 2 points.                                    </div>
+                                    <div class="date">Feb 9, 2018 8:39 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14595" spaces="126">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">29. Vuldovyol</span>&nbsp;
+                                        made <span class="dragon" title="Dah">d4</span> for 3 points.                                    </div>
+                                    <div class="date">Feb 9, 2018 8:40 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14596" spaces="190">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">30. Vuldovyol</span>&nbsp;
+                                        made <span class="dragon" title="Mah">m4</span> for 3 points.                                    </div>
+                                    <div class="date">Feb 9, 2018 8:40 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                                
+                        	<div class="turn " turn-id="14597" spaces="">
+                            	<div class="content">
+                                    <div class="label">
+                                        <div class="img-container">
+                                            <img src="../assets/images/avatars/avatar-hold-dawnstar.jpg" />
+                                        </div>
+                                        <span class="name">31. Vuldovyol</span>&nbsp;
+                                        skipped their turn.                                    </div>
+                                    <div class="date">Feb 9, 2018 8:41 am</div>
+                                </div>
+                                <div class="game-border"></div>
+                            </div>
+                        
+                        	                                        </div>
+                
+                                
+                                
+                <a href="game.php%3Fg=1158&amp;k=E45k2.html#" id="letter-mode" class="option "><span></span>Show Runes</a>
+                <div id="share" class="option"><span></span><input type="text" class="input" value="https://www.thuum.org/sikaav/game.php?g=1158&k=E45k2" readonly="readonly" /></div>
+                
+                <p class="small">Have a problem to report? Share bugs <a href="../viewthread.php%3Fpage=1&amp;thread=1590.html" target="_blank">here</a>.</p>
+                
+            </div><!--end sidebar-->
+            
+            <div class="clear"></div>
+
+        </div><!--end game-->
+
+		
+		  
+        
+        	            
+            <div class="mfp-hide" id="game-over">
+                <h2>Game Over!</h2>
+                <div class="players">
+											<div class="player">
+                        	<img src="../assets/images/avatars/avatar-hold-dawnstar.jpg"  />
+                            <div class="name">1. Vuldovyol</div>
+                            <div class="score">18</div>
+                            <div class="clear"></div>
+                        </div>
+                        
+                    	                                    </div>
+                            	<a class="button" href="game.php%3Fg=1158&amp;k=E45k2.html#">OK</a>
+            </div>
+            
+                        
+            <script>
+			$(document).ready(function(){
+				$.magnificPopup.open({
+				  items: {
+					src: $("#game-over"),
+					type: 'inline'
+				  }
+				});
+				
+				$(".mfp-content a.button").click(function(){
+					$.magnificPopup.close();
+				});
+			});			
+			</script>
+            
+
+                
+		<script src="js/libs/jquery-ui.min.js"></script>
+        <script src="js/libs/jquery.ui.touch-punch.min.js"></script>
+		<script src="js/game.js%3Fv=4"></script>
+        
+                
+                
+    
+</div>
+
+
+</div>
+</body>
+</html>
+

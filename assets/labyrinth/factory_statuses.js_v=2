@@ -1,0 +1,155 @@
+
+function generateStatusByName(name){
+	var status = new Status();
+	
+	switch(name){
+		
+		case "FIRE":
+			status.name = "FIRE";
+			status.description = "set on fire";
+			status.value = 5;
+			status.duration = 3;
+			status.increment = -1;
+		break;
+		
+		case "POISON":
+			status.name = "POISON";
+			status.description = "poisoned";
+			status.value = 5;
+			status.duration = 4;
+			status.increment = -1;
+		break;
+		
+		case "STAGGERED":
+			status.name = "STAGGERED";
+			status.description = "staggered";
+			status.value = 0;
+			status.duration = 1;
+			status.increment = -1;
+		break;
+		
+		case "PRONE":
+			status.name = "PRONE";
+			status.description = "prone";
+			status.value = 0;
+			status.duration = 1;
+			status.increment = 1;
+		break;
+		
+		case "SILENCE":
+			status.name = "SILENCE";
+			status.description = "silenced";
+			status.value = 0;
+			status.duration = 3;
+			status.increment = -1;
+		break;
+		
+		case "WARD":
+			status.name = "WARD";
+			status.description = "warded";
+			status.value = 0;
+			status.duration = 1;
+			status.increment = 0;
+		break;
+		
+		case "PARALYSIS":
+			status.name = "PARALYSIS";
+			status.description = "paralyzed";
+			status.value = 0;
+			status.duration = 3;
+			status.increment = -1;
+		break;
+		
+		case "ARMOR":
+			status.name = "ARMOR";
+			status.description = "magically armored";
+			status.value = 0;
+			status.duration = 9;
+			status.increment = -1;
+		break;
+		
+		case "ETHEREAL":
+			status.name = "ETHEREAL";
+			status.description = "ethereal";
+			status.value = 0;
+			status.duration = 3;
+			status.increment = -1;
+		break;
+		
+		case "AURA WHISPER":
+			status.name = "AURA WHISPER";
+			status.description = "aura-sighted";
+			status.value = 0;
+			status.duration = 4;
+			status.increment = -1;
+		break;
+		
+		case "AUTOMATON":
+			status.name = "AUTOMATON";
+			status.description = "an automoton";
+			status.value = 0;
+			status.duration = 2;
+			status.increment = 0;
+		break;
+		
+		case "FROZEN":
+			status.name = "FROZEN";
+			status.description = "frozen";
+			status.value = 0;
+			status.duration = 5;
+			status.increment = -1;
+		break;
+		
+		case "THAWED":
+			status.name = "THAWED";
+			status.description = "thawed";
+			status.value = 0;
+			status.duration = 4;
+			status.increment = -1;
+		break;
+		
+		case "ETERNITY BIND":
+			status.name = "ETERNITY BIND";
+			status.description = "bound to the Void";
+			status.value = 0;
+			status.duration = 6;
+			status.increment = -1;
+		break;
+			
+		case "KYNE'S PEACE":
+			status.name = "KYNE'S PEACE";
+			status.description = "calm and peaceful";
+			status.value = 0;
+			status.duration = 3;
+			status.increment = -1;
+		break;
+			
+		case "ELEMENTAL FURY":
+			status.name = "ELEMENTAL FURY";
+			status.description = "enveloped in graceful light";
+			status.value = 1;
+			status.duration = 5;
+			status.increment = -1;
+		break;
+			
+		case "INVISIBILITY":
+			status.name = "INVISIBILITY";
+			status.description = "invisible";
+			status.value = 0;
+			status.duration = 6;
+			status.increment = -1;
+		break;
+			
+		case "VULNERABLE":
+			status.name = "VULNERABLE";
+			status.description = "dazed and vulnerable to damage";
+			status.value = 1.5;
+			status.duration = 3;
+			status.increment = -1;
+		break;
+			
+			
+	}
+	
+	return status;
+}

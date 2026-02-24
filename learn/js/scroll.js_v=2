@@ -1,0 +1,63 @@
+
+$(document).ready(function(){
+	var offsets = new Array();
+	
+	$(document).find('h2').each(function() {
+        offsets.push($(this).offset().top);
+    });
+	
+	$("#list_0").attr("class", "item-selected");
+	
+	var interval = setInterval(function() {
+		
+		offsets = new Array();
+		
+		$(document).find('h2').each(function() {
+			offsets.push($(this).offset().top);
+		});
+		var num = 0;
+		for(var i = 0; i < offsets.length; i++){
+			if ($(window).scrollTop()+200 >= offsets[i]) {
+				for(var n = 0; n < i; n++){
+					$("#list_"+n).attr("class", "item");
+				}
+				$("#list_"+i).attr("class", "item-selected");
+				num++;
+			} else{
+				$("#list_"+i).attr("class", "item");
+			}
+		}
+		if(num == 0){
+			$("#list_0").attr("class", "item-selected");
+		}
+
+	}, 250);
+	
+    var $window = $(window).on('resize', function(){
+       var height = $(this).height();
+       $("#sidebar1-content").height(height-50);
+	   $("#sidebar2-content").height(height-50);
+    }).trigger('resize');
+	
+	$(".see").click(function() {
+		if($(this).html() == 'See answer'){
+			$(this).parent().parent().find('#answer').first().show();
+			$(this).html('Hide answer');
+		} else{
+			$(this).parent().parent().find('#answer').first().hide();
+			$(this).html('See answer');
+		}
+	});
+	
+	
+	$("#sidebar1-content").niceScroll();
+	$("#sidebar2-content").niceScroll();
+	
+	// Mobile nav click
+	
+	$("#sidebar1 #hamburger").click(function(e){
+		e.preventDefault();
+		
+		$("#sidebar1").toggleClass("active");
+	});
+});

@@ -1,0 +1,104 @@
+// JavaScript Document
+
+function populateLevel(){
+	for(var i = 0; i < rooms.length; i++){
+		if((i != player.location) && (i != player.goal)){
+			if((rooms[i].paths[0] == true) || (rooms[i].paths[1] == true) || (rooms[i].paths[2] == true) || (rooms[i].paths[3] == true)){
+				if(Math.random() < .5){
+					addEnemiesToRoom(rooms[i]);
+				}
+				if(Math.random() < .4){
+					addItemsToRoom(rooms[i]);
+				}
+			}
+		}
+	}	
+}
+
+function addEnemiesToRoom(room){
+	var numRand = Math.random();
+	var levelRand = Math.random();
+	var enemyNum = 0;
+	var levelNum = 1;
+	
+	if(numRand < .6){
+		enemyNum = 1;
+	} else if((numRand >= .6) && (numRand < .85)){
+		enemyNum = 2;
+	} else if((numRand >= .85) && (numRand < .95)){
+		enemyNum = 3;
+	} else if(numRand >= .95){
+		enemyNum = 4;
+	}
+	
+	for(var i = 0; i < enemyNum; i++){
+		var enemyList = new Array();
+		var levelNum = 1;
+		var levelRand = Math.random();
+		if(numRand < .85){
+			levelNum = player.level;
+		} else if((numRand >= .85) && (numRand < .95)){
+			levelNum = player.level + 5;
+		} else if(numRand >= .95){
+			levelNum = player.level + 10;
+		}
+		if(levelNum < 1){ levelNum = 1; }
+		
+		for(var n = 0; n < level.enemyNum; n++){
+			var enemy = level.generateEnemyById(n);
+			if(enemy.level <= levelNum){
+				enemyList.push(enemy);
+			}
+		}
+		
+		var selectNum = Math.floor(Math.random() * enemyList.length);
+		room.enemies.push(enemyList[selectNum]);
+	}	
+}
+
+function addItemsToRoom(room){
+	var numRand = Math.random();
+	var levelRand = Math.random();
+	var itemNum = 0;
+	var levelNum = 1;
+	
+	if(numRand < .5){
+		itemNum = 1;
+	} else if((numRand >= .5) && (numRand < .75)){
+		itemNum = 2;
+	} else if((numRand >= .75) && (numRand < .9)){
+		itemNum = 3;
+	} else if(numRand >= .9){
+		itemNum = 4;
+	}
+	
+	for(var i = 0; i < itemNum; i++){
+		var itemList = new Array();
+		var levelNum = 1;
+		var levelRand = Math.random();
+		if(numRand < .5){
+			levelNum = player.level;
+		} else if((numRand >= .5) && (numRand < .75)){
+			levelNum = player.level - 5;
+		} else if((numRand >= .75) && (numRand < .95)){
+			levelNum = player.level + 5;
+		} else if(numRand >= .95){
+			levelNum = player.level + 10;
+		}
+		if(levelNum < 1){ levelNum = 1; }
+		
+		var typeNum = Math.random();
+		
+		if(typeNum < .3){
+			room.inventory.push(getRandomWeapon(levelNum));
+		} else if((typeNum >= .3) && (typeNum < .55)){
+			room.inventory.push(getRandomArmor(levelNum));
+		} else if((typeNum >= .55) && (typeNum < .65)){
+			room.inventory.push(getRandomShield(levelNum));
+		} else if((typeNum >= .65) && (typeNum < .85)){
+			room.inventory.push(getRandomPotion(levelNum));
+		} else if(typeNum >= .85){
+			room.inventory.push(getRandomTome(levelNum));
+		}
+	}
+}

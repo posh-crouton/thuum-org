@@ -1,0 +1,671 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+    	        	<title>Forum Enhancement, naangein? | Thuum.org - The Dragon Language Dictionary</title>
+                <link rel="stylesheet" href="assets/style5.min.css%3Fv=4.css"  />
+        <link rel="stylesheet" href="assets/jquery-ui.css"  />
+        <meta http-equiv="Content-Type" content="text/html" charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="mobile-web-app-capable" content="yes">
+                	<meta name="description" content="Just an idea how to streamline the forums to mobile devices! (no advertisement intended just advice!)
+@Paarthunax">
+                <meta property="og:image" content="https://www.thuum.org/assets/images/og.jpg" />
+        			<meta property="og:description" content="Just an idea how to streamline the forums to mobile devices! (no advertisement intended just advice!)
+@Paarthunax" />
+        		<link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:700' rel='stylesheet' type='text/css'>
+
+	</head>
+    
+        
+    <body>
+   <script type="text/javascript" 
+   src="assets/jquery-1.10.2.min.js"></script>
+	<script src="assets/jquery-ui.js"></script>
+<script type="text/javascript">
+$(function() {
+    $( document ).tooltip();
+});
+
+	<!-- Google Analytics -->
+	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+	
+	ga('create', 'UA-37351553-1', 'auto');
+	
+		
+	ga('send', 'pageview');
+	<!-- End Google Analytics -->
+
+
+</script>
+
+
+
+ <div class="container">
+ <div class="mobilenav">
+        	<div class="dropdown">
+            	<img id="nav-dropdown" src="assets/images/mobile-nav-icon.png" />
+            </div>
+            <div id="nav-main" class="nav-list">
+            	<a href="index.php.html">
+                    <div class="nav-item"><p>Home</p></div>
+                </a>
+                
+				                
+                <div class="nav-item up"><p>Language</p></div>
+                <div class="nav-list">
+                    <div class="nav-item up"><p>Dictionary</p></div>
+                    <div class="nav-list">
+                        <a href="dictionary.php%3Fletter=A.html">
+                            <div class="nav-item"><p>Dragon-English</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=english.html">
+                            <div class="nav-item"><p>English-Dragon</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;lang=deutsch.html">
+                            <div class="nav-item"><p>Drachen-Deutsch</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=deutsch.html">
+                            <div class="nav-item"><p>Drachen-Deutsch</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;lang=francais.html">
+                            <div class="nav-item"><p>Dragon-Français</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=francais.html">
+                            <div class="nav-item"><p>Français-Dragon</p></div>
+                        </a>
+                    </div>
+                    <div class="nav-item up"><p>Legacy Dictionary</p></div>
+                    <div class="nav-list">
+                        <a href="dictionary-legacy.php%3Fletter=A.html">
+                            <div class="nav-item"><p>Dragon-English</p></div>
+                        </a>
+                  		<a href="dictionary-legacy.php%3Fletter=A&amp;mode=english.html">
+                            <div class="nav-item"><p>English-Dragon</p></div>
+                        </a>
+                  		<a href="translate-legacy.php.html">
+                            <div class="nav-item"><p>Legacy Translator</p></div>
+                        </a>
+                  		<a href="search-legacy.php.html">
+                            <div class="nav-item"><p>Legacy Search</p></div>
+                        </a>
+                    </div>
+                    <a href="lesson1.php.html">
+                        <div class="nav-item"><p>Alphabet</p></div>
+                    </a>
+                    <a href="translate.php.html">
+                        <div class="nav-item"><p>Translator</p></div>
+                    </a>
+                    <a href="lesson1.php.html#3">
+                        <div class="nav-item"><p>Transcriber</p></div>
+                    </a>
+                    <a href="search.php.html">
+                        <div class="nav-item"><p>Search</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>Learn</p></div>
+                <div class="nav-list">
+                    <a href="lessons.php.html">
+                        <div class="nav-item"><p>Lessons</p></div>
+                    </a>
+                    <a href="library.php.html">
+                        <div class="nav-item"><p>Library</p></div>
+                    </a>
+                    <a href="https://www.memrise.com/course/183924/dovahzul-canon/">
+                        <div class="nav-item"><p>Memrise Course</p></div>
+                    </a>
+                    <a href="sikaav/index.html">
+                        <div class="nav-item"><p>Sikaav</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>Community</p></div>
+                <div class="nav-list">
+                    <a href="forums.php.html">
+                        <div class="nav-item"><p>Forums</p></div>
+                    </a>
+                    <a href="questions.php.html">
+                        <div class="nav-item"><p>Question Board</p></div>
+                    </a>
+					                    <a href="viewthread.php%3Fthread=390.html">
+                        <div class="nav-item"><p>Pel Pals</p></div>
+                    </a>
+                    <a href="memberslist.php.html">
+                        <div class="nav-item"><p>Members List</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>About</p></div>
+                <div class="nav-list">
+                    <a href="about.php.html">
+                        <div class="nav-item"><p>About Thuum.org</p></div>
+                    </a>
+                    <a href="faq.php.html">
+                        <div class="nav-item"><p>FAQ</p></div>
+                    </a>
+                </div>
+                <a href="library.php.html">
+                    <div class="nav-item"><p>Library</p></div>
+                </a>
+                <a href="sitemap.php.html">
+                    <div class="nav-item"><p>Site Map</p></div>
+                </a>
+                                <a href="login.php.html">
+                    <div class="nav-item"><p>Login</p></div>
+                </a>
+                            </div>
+        </div>
+        
+        <div class="headingbar">
+        	<a href="message.php%3Fto=1.html" class="heading-content">
+            	<div class="square square-large square-t"></div>
+        		<h1>Thuum.org</h1>
+                <p>A community for the dragon language of <em>The Elder Scrolls V: Skyrim</em></p>
+            </a>
+        </div>
+        
+        <div class="mobile-header">
+        	<h1>Thuum.org</h1>
+            <p>A community for the dragon language of <em>The Elder Scrolls V: Skyrim</em></p>
+        </div>
+  <div class="content">
+<ul class="topnav">
+    <li><a href="index.php.html">Home</a></li>
+    <li>
+        <a href="dictionary.php%3Fletter=A.html">Language</a>
+        <ul class="subnav">
+            <li><a href="dictionary.php%3Fletter=A.html">Dictionary
+            <img src="assets/images/subscribed.png" style="position:relative; left:52px; top: 3px; border:0px;"/>
+            </a>
+                <ul class="subsubnav">
+                    <li><a href="dictionary.php%3Fletter=A.html">Dragon-English</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=english.html">English-Dragon</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;lang=deutsch.html">Drachen-Deutsch</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=deutsch.html">Deutsch-Drachen</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;lang=francais.html">Dragon-Français</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=francais.html">Français-Dragon</a></li>
+                </ul>
+            </li>
+            <li><a href="dictionary-legacy.php%3Fletter=A.html">Legacy Dictionary
+            <img src="assets/images/subscribed.png" style="position:relative; left:5px; top: 3px; border:0px;"/>
+            </a>
+                <ul class="subsubnav">
+                    <li><a href="dictionary-legacy.php%3Fletter=A.html">Dragon-English</a></li>
+                    <li><a href="dictionary-legacy.php%3Fletter=A&amp;mode=english.html">English-Dragon</a></li>
+                    <li><a href="translate-legacy.php.html">Legacy Translator</a></li>
+                    <li><a href="search-legacy.php.html">Legacy Search</a></li>
+                </ul>
+            </li>
+            <li><a href="lesson1.php.html">Alphabet</a></li>
+            <li><a href="translate.php.html">Translator</a></li>
+            <li><a href="lesson1.php.html#3">Transcriber</a></li>
+            <li><a href="search.php.html">Search</a></li>
+        </ul>
+    </li>
+    <li>
+        <a href="lessons.php.html">Learn</a>
+        <ul class="subnav">
+            <li><a href="lessons.php.html">Lessons</a></li>
+            <li><a href="library.php.html">Library</a></li>
+            <li><a href="viewthread.php%3Fpage=1&amp;thread=680.html#">Games
+            <img src="assets/images/subscribed.png" style="position:relative; left:40px; top: 3px; border:0px;"/></a>
+            	<ul class="subsubnav">
+                	<li><a href="sikaav/index.html">Sikaav</a></li>
+                	<li><a href="forelnaar/index.html">Forelnaar</a></li>
+                    <li><a href="labyrinth.php.html">The Labyrinth</a></li>
+                </ul>
+            </li>
+            <li><a href="https://www.memrise.com/course/183924/dovahzul-canon/">Memrise Course</a></li>
+    	</ul>
+    </li>
+    <li>
+        <a href="forums.php.html">Community</a>
+        <ul class="subnav">
+            <li><a href="forums.php.html">Forums
+				<img src="assets/images/subscribed.png" style="position:relative; left:50px; top: 3px; border:0px;"/></a>
+                    <ul class="subsubnav">
+                        <li><a href="viewforum.php%3Fforum=2.html">Rules, FAQ & Help</a></li>
+                        <li><a href="viewforum.php%3Fforum=3.html">Site Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=4.html">Dragon Language Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=5.html">The Elder Scrolls General Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=10.html">International Translation Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=14.html">Roleplay Forum</a></li>
+                        <li><a href="viewforum.php%3Fforum=6.html">The Hearth</a></li>
+                    </ul>
+                </li>
+            <li><a href="questions.php.html">Question Board</a></li>
+                            <li><a href="viewthread.php%3Fthread=390.html">Pel Pals</a></li>
+            <li><a href="memberslist.php.html">Members List</a></li>
+        </ul>
+    </li>
+    <li>
+    	<a href="about.php.html">About</a>
+        <ul class="subnav">
+            <li><a href="about.php.html">About Thuum.org</a></li>
+            <li><a href="faq.php.html">FAQ</a></li>
+        </ul>
+    </li>
+    <li>
+    	<a href="sitemap.php.html">Site Map</a>
+    </li>
+       
+              
+    	<li><a href="login.php%3Ferror=0.html">Login</a></li>  
+            </ul>
+    <div id="maincolumn">
+<script type="text/javascript">
+
+$(document).ready(function(){	
+	$("ul.topnav li ").mouseover(function() { //When trigger is clicked...
+		
+		//Following events are applied to the subnav itself (moving subnav up and down)
+		$(this).find("ul.subnav").show(); //Drop down the subnav on click
+
+		$(this).hover(function() {
+		}, function(){	
+			$(this).parent().find("ul.subnav").hide(); //When the mouse hovers out of the subnav, move it back up
+		});
+
+		//Following events are applied to the trigger (Hover events for the trigger)
+		}).hover(function() { 
+			$(this).addClass("subhover"); //On hover over, add class "subhover"
+		}, function(){	//On Hover Out
+			$(this).removeClass("subhover"); //On hover out, remove class "subhover"
+	});
+	
+	$(".subnav li ").mouseover(function() { //When trigger is clicked...
+		
+		//Following events are applied to the subnav itself (moving subnav up and down)
+		$(this).find("ul.subsubnav").show(); //Drop down the subnav on click
+
+		$(this).hover(function() {
+		}, function(){	
+			$(this).parent().find("ul.subsubnav").hide(); //When the mouse hovers out of the subnav, move it back up
+		});
+
+		//Following events are applied to the trigger (Hover events for the trigger)
+		}).hover(function() { 
+			$(this).addClass("subhover"); //On hover over, add class "subhover"
+		}, function(){	//On Hover Out
+			$(this).removeClass("subhover"); //On hover out, remove class "subhover"
+	});
+	
+	$("#nav-dropdown").click(function(){
+		if($("#nav-main").css("display") == "none"){
+			$("#nav-main").slideDown(250);
+		} else{
+			$("#nav-main").slideUp(250);
+		}
+	});
+	
+	$(".nav-item").click(function(){
+		$list = $(this).next();
+		if($list.attr("class") == "nav-list"){
+			if($list.css("display") == "none"){
+				$(this).removeClass("up");
+				$(this).addClass("down");
+				$list.slideDown(250);
+			} else{
+				$(this).removeClass("down");
+				$(this).addClass("up");
+				$list.slideUp(250);
+			}
+		}
+	});
+	
+	$(".notification-link").click(function(e){
+		e.preventDefault();
+		
+		$('<div id="modal"></div>').appendTo('body')
+			.html('<div id="content"><div id="msg-form"><p>Getting notifications...</p></div></div>')
+			.dialog({
+				modal: true, title: '', zIndex: 10000, autoOpen: true,
+				width: '480', resizable: false,
+				close: function (event, ui) {
+					$(this).remove();
+				}
+			});
+		
+		$.ajax({
+		   type: "POST",
+		   url: "ajax/get-notifications.php",
+		   success: function(data)
+		   {
+				$("#modal").dialog("close");
+				$('<div id="modal"></div>').appendTo('body')
+					.html('<div id="content"><div id="msg-form">'+data+'</div></div>')
+					.dialog({
+						modal: true, title: '', zIndex: 10000, autoOpen: true,
+						width: '480', resizable: false,
+						close: function (event, ui) {
+							$(this).remove();
+						}
+					});
+					
+				var notes = $(".ui-front #msg-form .notification").length;
+				
+				$(".total-notifications").each(function(){
+					var count = parseInt($(this).html());
+					count -= notes;
+					$(this).html(count);
+				});
+				
+				document.activeElement.blur();
+		   },
+		   error: function(){
+			   $(".ui-front #msg-form").html("An error occured while getting notifications. Please refresh and try again.");
+		   }
+		});
+		
+	});
+
+});
+</script>
+
+	<h1>Forum Enhancement, naangein?</h1>
+
+<div class="forumtable">
+    	<div class="forumitem">
+            <a href="forums.php.html">Forums</a> >
+            <a href="viewforum.php%3Fforum=3.html">Site Discussion</a> ><a href="viewthread.php%3Fthread=680.html" > Forum Enhancement, naangein?</a>        </div>
+</div>
+<div class="forumtable">
+    <div class="forumitem">
+    	<div style="text-align:right">
+        &nbsp;<span style="font-weight:bold; padding:5px; color:#111; background:#ccc;">1</span>&nbsp;        </div>
+    </div>
+</div>
+		<a name="10166"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/ZiRz30H.jpg" width="100" height="100"  /><br />
+                        <span id="postname10166" style="display: none"><a href="viewuser.php%3Fauthor=2355.html">In Sil Ah</a></span>
+                        <span id="postbody10166" style="display:none"><p>I am thinking Tapatalk. Why?</p><p>Positives:</p><ul><li>Tapatalk helps Forum Owners by providing a simple and free plug-in for all the leading forum platforms, eliminating the need for Admins to develop a standalone app or mobile friendly website.<ul><li>Q: What is Tapatalk?<ul><li>A: Tapatalk is an app built for interacting with discussion forums on mobile devices. It differs from a forum&rsquo;s mobile web skin in that it offers the speed of a native app and a streamlined unified interface for every forum a user subscribes to. Tapatalk also creates a unique eco-system that allows forums to be searched and discovered by millions of Tapatalk users which in turn promotes content, new memberships, and interactions.</li></ul></li><li><strong>Q: I have a no ad policy on my forum. Do I have to include ads on Tapatalk?</strong><ul><li><strong>A: In a word, No. We fully believe that when it comes to your forum, only you should decide if you want to display ads and earn revenue from Tapatalk. If you do not want to display any ads, with one click in Tapatalk&rsquo;s Forum Owner Dashboard you can choose to turn them off completely across your entire forum.</strong></li></ul></li><li>Q: How much does it cost?<ul><li>A: Activating Tapatalk on your forum is completely free and there is no obligation to remain on the service or to display ads. We also offer a Branded (Build Your Own) App Program starting at just $69/month.</li></ul></li><li>Q: Which forum system does it currently support?<ul><li>A:We support all the most popular platforms such as:phpBB3, vBulletin, xenForo, IPBoard, Simple Machine, MyBB, bbPress, Kunena , Vanilla and Drupal . In addition to these platforms we are fully integrated with free forum hosting services like ProBoards, Yuku.com, Lefora.com, Forumatic, and FreeForum.org. Tapatalk may also work on other forum systems not listed here with plugins developed by third party developers using the Tapatalk API.</li></ul></li><li>Q: How do I activate Tapatalk on my forum?<ul><li>A: Please start from the Activate Tapatalk page on our homepage to download and install Tapatalk Plugin for your forum. There we offer step by step guides for each major forum platform complete with screenshots of the installation process.</li></ul></li><li>Q: I have already installed Tapatalk, what is the best way to get the word out?<ul><li>A: Creating a sticky or announcement thread in your forum is a great way to get the word out to existing users. But for new visitors we do the heavy lifting for you, when members access your forum from a mobile browser, a Smart Banner will be shown at the top of your forum pages informing visitors that your forum is now available on Tapatalk. If a visitor already has Tapatalk installed tapping on our Smart Banner will also launch the Tapatalk and direct them to your forum within the app.</li></ul></li><li>Q: Why does a pop-up display when visiting my forum from a mobile browser?<ul><li>A: Once Tapatalk is installed, a one-time introduction page will be shown to mobile web visitors the first time they visit your forum to notify them of the option to use the forum in Tapatalk. If a user clears their browser cache or cookies they may see the page again. While you are free to remove it during installation, this is an important tool for us so to keep this service sustainable and free of charge for forum owners.</li></ul></li><li>Q: Can I install Tapatalk on multiple forums that I own?<ul><li>A: Yes, there is no limit to the number of forums you can publish onto Tapatalk. Whether you own 1 or 100 forums, you can run Tapatalk on all of them all for free.</li></ul></li><li>Q: What&#39;s the point of this app if my members can access my site with mobile skin at no cost?<ul><li>A: While mobile web versions of the most popular forums are very functional, none offer the UI, design, and speed of a native app. Devices and skins are indeed getting faster but not all members of a forum have access to a top-of-the-line handset. Also for all your members that have multiple hobbies and interests, Tapatalk offers them a great tool that lets them access their forums in one consistent experience that also enables them to participate and produce content like sharing photos much faster than fumbling with multiple mobile web bookmarks. Tapatalk co-exists with any other solution you have in place and our goal is to grow and delight your audience by providing them the best features at no cost to you.</li></ul></li><li>Q: How does the Tapatalk Plug-in work with my forum system security?<ul><li>A: The Tapatalk plug-in is designed to inherit all the security policies from your existing forum system. For example, if you have a specific sub-forum that is restricts access to only certain members of your community, the Tapatalk app will respect those rules you have put in place and only grant access to members with the appropriate credentials.</li></ul></li><li>Q: Is this service compatible with all other third party modifications that I have installed on my forum system?<ul><li>A: Unfortunately, with the overwhelming variety of mods out there, we cannot guarantee compatibility with all of them. The Tapatalk plug-in will co-exist with all your existing modifications and not affect your website in any way when viewed in a desktop browser. We have tested many forums with varying degrees of modifications and a vast majority of them can coexist with Tapatalk, even when they are not supported by the app. Special support for highly modified forums is on case by case basis, depending on trends we observe in the forum owner community. We cannot provide refunds or extensive troubleshooting if it&rsquo;s discovered that a modification causes the Tapatalk plug-in from working as designed.</li></ul></li><li>Q: Can I build my own forum app using Tapatalk?<ul><li>A: Yes! Please visit our Build Your Own page for more information. Our branded app program starts at just $69/month.</li></ul></li><li>Q: My organization also developed a proprietary forum system. Can I make it compatible and viewable on Tapatalk?<ul><li>A: You may access our Tapatalk API with full documentation on on how to bridge your forum system with Tapatalk app support.<br />&nbsp;</li></ul></li></ul></li></ul><p>Just saying it might be worth it</p></span>
+                        <a href="viewuser.php%3Fauthor=2355.html">In Sil Ah</a>
+							<br/><span style="font-size:12px;">October 28, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>I am thinking Tapatalk. Why?</p><p>Positives:</p><ul><li>Tapatalk helps Forum Owners by providing a simple and free plug-in for all the leading forum platforms, eliminating the need for Admins to develop a standalone app or mobile friendly website.<ul><li>Q: What is Tapatalk?<ul><li>A: Tapatalk is an app built for interacting with discussion forums on mobile devices. It differs from a forum&rsquo;s mobile web skin in that it offers the speed of a native app and a streamlined unified interface for every forum a user subscribes to. Tapatalk also creates a unique eco-system that allows forums to be searched and discovered by millions of Tapatalk users which in turn promotes content, new memberships, and interactions.</li></ul></li><li><strong>Q: I have a no ad policy on my forum. Do I have to include ads on Tapatalk?</strong><ul><li><strong>A: In a word, No. We fully believe that when it comes to your forum, only you should decide if you want to display ads and earn revenue from Tapatalk. If you do not want to display any ads, with one click in Tapatalk&rsquo;s Forum Owner Dashboard you can choose to turn them off completely across your entire forum.</strong></li></ul></li><li>Q: How much does it cost?<ul><li>A: Activating Tapatalk on your forum is completely free and there is no obligation to remain on the service or to display ads. We also offer a Branded (Build Your Own) App Program starting at just $69/month.</li></ul></li><li>Q: Which forum system does it currently support?<ul><li>A:We support all the most popular platforms such as:phpBB3, vBulletin, xenForo, IPBoard, Simple Machine, MyBB, bbPress, Kunena , Vanilla and Drupal . In addition to these platforms we are fully integrated with free forum hosting services like ProBoards, Yuku.com, Lefora.com, Forumatic, and FreeForum.org. Tapatalk may also work on other forum systems not listed here with plugins developed by third party developers using the Tapatalk API.</li></ul></li><li>Q: How do I activate Tapatalk on my forum?<ul><li>A: Please start from the Activate Tapatalk page on our homepage to download and install Tapatalk Plugin for your forum. There we offer step by step guides for each major forum platform complete with screenshots of the installation process.</li></ul></li><li>Q: I have already installed Tapatalk, what is the best way to get the word out?<ul><li>A: Creating a sticky or announcement thread in your forum is a great way to get the word out to existing users. But for new visitors we do the heavy lifting for you, when members access your forum from a mobile browser, a Smart Banner will be shown at the top of your forum pages informing visitors that your forum is now available on Tapatalk. If a visitor already has Tapatalk installed tapping on our Smart Banner will also launch the Tapatalk and direct them to your forum within the app.</li></ul></li><li>Q: Why does a pop-up display when visiting my forum from a mobile browser?<ul><li>A: Once Tapatalk is installed, a one-time introduction page will be shown to mobile web visitors the first time they visit your forum to notify them of the option to use the forum in Tapatalk. If a user clears their browser cache or cookies they may see the page again. While you are free to remove it during installation, this is an important tool for us so to keep this service sustainable and free of charge for forum owners.</li></ul></li><li>Q: Can I install Tapatalk on multiple forums that I own?<ul><li>A: Yes, there is no limit to the number of forums you can publish onto Tapatalk. Whether you own 1 or 100 forums, you can run Tapatalk on all of them all for free.</li></ul></li><li>Q: What&#39;s the point of this app if my members can access my site with mobile skin at no cost?<ul><li>A: While mobile web versions of the most popular forums are very functional, none offer the UI, design, and speed of a native app. Devices and skins are indeed getting faster but not all members of a forum have access to a top-of-the-line handset. Also for all your members that have multiple hobbies and interests, Tapatalk offers them a great tool that lets them access their forums in one consistent experience that also enables them to participate and produce content like sharing photos much faster than fumbling with multiple mobile web bookmarks. Tapatalk co-exists with any other solution you have in place and our goal is to grow and delight your audience by providing them the best features at no cost to you.</li></ul></li><li>Q: How does the Tapatalk Plug-in work with my forum system security?<ul><li>A: The Tapatalk plug-in is designed to inherit all the security policies from your existing forum system. For example, if you have a specific sub-forum that is restricts access to only certain members of your community, the Tapatalk app will respect those rules you have put in place and only grant access to members with the appropriate credentials.</li></ul></li><li>Q: Is this service compatible with all other third party modifications that I have installed on my forum system?<ul><li>A: Unfortunately, with the overwhelming variety of mods out there, we cannot guarantee compatibility with all of them. The Tapatalk plug-in will co-exist with all your existing modifications and not affect your website in any way when viewed in a desktop browser. We have tested many forums with varying degrees of modifications and a vast majority of them can coexist with Tapatalk, even when they are not supported by the app. Special support for highly modified forums is on case by case basis, depending on trends we observe in the forum owner community. We cannot provide refunds or extensive troubleshooting if it&rsquo;s discovered that a modification causes the Tapatalk plug-in from working as designed.</li></ul></li><li>Q: Can I build my own forum app using Tapatalk?<ul><li>A: Yes! Please visit our Build Your Own page for more information. Our branded app program starts at just $69/month.</li></ul></li><li>Q: My organization also developed a proprietary forum system. Can I make it compatible and viewable on Tapatalk?<ul><li>A: You may access our Tapatalk API with full documentation on on how to bridge your forum system with Tapatalk app support.<br />&nbsp;</li></ul></li></ul></li></ul><p>Just saying it might be worth it</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=2355.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/ZiRz30H.jpg" />
+                            <div>by In Sil Ah</div>
+                        </a>
+                        <div>October 28, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>I am thinking Tapatalk. Why?</p><p>Positives:</p><ul><li>Tapatalk helps Forum Owners by providing a simple and free plug-in for all the leading forum platforms, eliminating the need for Admins to develop a standalone app or mobile friendly website.<ul><li>Q: What is Tapatalk?<ul><li>A: Tapatalk is an app built for interacting with discussion forums on mobile devices. It differs from a forum&rsquo;s mobile web skin in that it offers the speed of a native app and a streamlined unified interface for every forum a user subscribes to. Tapatalk also creates a unique eco-system that allows forums to be searched and discovered by millions of Tapatalk users which in turn promotes content, new memberships, and interactions.</li></ul></li><li><strong>Q: I have a no ad policy on my forum. Do I have to include ads on Tapatalk?</strong><ul><li><strong>A: In a word, No. We fully believe that when it comes to your forum, only you should decide if you want to display ads and earn revenue from Tapatalk. If you do not want to display any ads, with one click in Tapatalk&rsquo;s Forum Owner Dashboard you can choose to turn them off completely across your entire forum.</strong></li></ul></li><li>Q: How much does it cost?<ul><li>A: Activating Tapatalk on your forum is completely free and there is no obligation to remain on the service or to display ads. We also offer a Branded (Build Your Own) App Program starting at just $69/month.</li></ul></li><li>Q: Which forum system does it currently support?<ul><li>A:We support all the most popular platforms such as:phpBB3, vBulletin, xenForo, IPBoard, Simple Machine, MyBB, bbPress, Kunena , Vanilla and Drupal . In addition to these platforms we are fully integrated with free forum hosting services like ProBoards, Yuku.com, Lefora.com, Forumatic, and FreeForum.org. Tapatalk may also work on other forum systems not listed here with plugins developed by third party developers using the Tapatalk API.</li></ul></li><li>Q: How do I activate Tapatalk on my forum?<ul><li>A: Please start from the Activate Tapatalk page on our homepage to download and install Tapatalk Plugin for your forum. There we offer step by step guides for each major forum platform complete with screenshots of the installation process.</li></ul></li><li>Q: I have already installed Tapatalk, what is the best way to get the word out?<ul><li>A: Creating a sticky or announcement thread in your forum is a great way to get the word out to existing users. But for new visitors we do the heavy lifting for you, when members access your forum from a mobile browser, a Smart Banner will be shown at the top of your forum pages informing visitors that your forum is now available on Tapatalk. If a visitor already has Tapatalk installed tapping on our Smart Banner will also launch the Tapatalk and direct them to your forum within the app.</li></ul></li><li>Q: Why does a pop-up display when visiting my forum from a mobile browser?<ul><li>A: Once Tapatalk is installed, a one-time introduction page will be shown to mobile web visitors the first time they visit your forum to notify them of the option to use the forum in Tapatalk. If a user clears their browser cache or cookies they may see the page again. While you are free to remove it during installation, this is an important tool for us so to keep this service sustainable and free of charge for forum owners.</li></ul></li><li>Q: Can I install Tapatalk on multiple forums that I own?<ul><li>A: Yes, there is no limit to the number of forums you can publish onto Tapatalk. Whether you own 1 or 100 forums, you can run Tapatalk on all of them all for free.</li></ul></li><li>Q: What&#39;s the point of this app if my members can access my site with mobile skin at no cost?<ul><li>A: While mobile web versions of the most popular forums are very functional, none offer the UI, design, and speed of a native app. Devices and skins are indeed getting faster but not all members of a forum have access to a top-of-the-line handset. Also for all your members that have multiple hobbies and interests, Tapatalk offers them a great tool that lets them access their forums in one consistent experience that also enables them to participate and produce content like sharing photos much faster than fumbling with multiple mobile web bookmarks. Tapatalk co-exists with any other solution you have in place and our goal is to grow and delight your audience by providing them the best features at no cost to you.</li></ul></li><li>Q: How does the Tapatalk Plug-in work with my forum system security?<ul><li>A: The Tapatalk plug-in is designed to inherit all the security policies from your existing forum system. For example, if you have a specific sub-forum that is restricts access to only certain members of your community, the Tapatalk app will respect those rules you have put in place and only grant access to members with the appropriate credentials.</li></ul></li><li>Q: Is this service compatible with all other third party modifications that I have installed on my forum system?<ul><li>A: Unfortunately, with the overwhelming variety of mods out there, we cannot guarantee compatibility with all of them. The Tapatalk plug-in will co-exist with all your existing modifications and not affect your website in any way when viewed in a desktop browser. We have tested many forums with varying degrees of modifications and a vast majority of them can coexist with Tapatalk, even when they are not supported by the app. Special support for highly modified forums is on case by case basis, depending on trends we observe in the forum owner community. We cannot provide refunds or extensive troubleshooting if it&rsquo;s discovered that a modification causes the Tapatalk plug-in from working as designed.</li></ul></li><li>Q: Can I build my own forum app using Tapatalk?<ul><li>A: Yes! Please visit our Build Your Own page for more information. Our branded app program starts at just $69/month.</li></ul></li><li>Q: My organization also developed a proprietary forum system. Can I make it compatible and viewable on Tapatalk?<ul><li>A: You may access our Tapatalk API with full documentation on on how to bridge your forum system with Tapatalk app support.<br />&nbsp;</li></ul></li></ul></li></ul><p>Just saying it might be worth it</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="10318"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="assets/images/avatars/avatar-2.jpg" width="100" height="100"  /><br />
+                        <span id="postname10318" style="display: none"><a href="viewuser.php%3Fauthor=2033.html">Zauniglom</a></span>
+                        <span id="postbody10318" style="display:none"><p>I don&#39;t think Tapatalk is nessecary, as the Forums are fine.</p><blockquote><p><a href="http://www.phrases.org.uk/meanings/if-it-aint-broke-dont-fix-it.html">Nation&#39;s Business</a></p><p>&quot;If it ain&#39;t broke, don&#39;t fix it.&quot;</p></blockquote></span>
+                        <a href="viewuser.php%3Fauthor=2033.html">Zauniglom</a>
+							<br/><span style="font-size:12px;">October 29, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>I don&#39;t think Tapatalk is nessecary, as the Forums are fine.</p><blockquote><p><a href="http://www.phrases.org.uk/meanings/if-it-aint-broke-dont-fix-it.html">Nation&#39;s Business</a></p><p>&quot;If it ain&#39;t broke, don&#39;t fix it.&quot;</p></blockquote>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=2033.html">
+                            <img class="thread-preview-img" src="assets/images/avatars/avatar-2.jpg" />
+                            <div>by Zauniglom</div>
+                        </a>
+                        <div>October 29, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>I don&#39;t think Tapatalk is nessecary, as the Forums are fine.</p><blockquote><p><a href="http://www.phrases.org.uk/meanings/if-it-aint-broke-dont-fix-it.html">Nation&#39;s Business</a></p><p>&quot;If it ain&#39;t broke, don&#39;t fix it.&quot;</p></blockquote>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="10329"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/ZiRz30H.jpg" width="100" height="100"  /><br />
+                        <span id="postname10329" style="display: none"><a href="viewuser.php%3Fauthor=2355.html">In Sil Ah</a></span>
+                        <span id="postbody10329" style="display:none"><p>no fixing just enhancing</p><p>&nbsp;</p></span>
+                        <a href="viewuser.php%3Fauthor=2355.html">In Sil Ah</a>
+							<br/><span style="font-size:12px;">October 29, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>no fixing just enhancing</p><p>&nbsp;</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=2355.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/ZiRz30H.jpg" />
+                            <div>by In Sil Ah</div>
+                        </a>
+                        <div>October 29, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>no fixing just enhancing</p><p>&nbsp;</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="10689"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/34y6IN2.png" width="100" height="100"  /><br />
+                        <span id="postname10689" style="display: none"><a href="viewuser.php%3Fauthor=1453.html">Foduiiz</a></span>
+                        <span id="postbody10689" style="display:none"><p>I&#39;m sure Paarth would rather develop the site further himself, being a web developer and all. I agree the forums in particular could use some tweaks. Oh and the navigation bar uses Javascript for the dropdowns&nbsp;when it could easily be done with CSS. Little things like that.&nbsp;</p><p>Which reminds me, I made a thread a while back suggesting Markdown be used for forum posts. Still no answer from the admin himself.&nbsp;</p><p>Seems Paarthy&#39;s been busy with other things lately :C&nbsp;</p></span>
+                        <a href="viewuser.php%3Fauthor=1453.html">Foduiiz</a>
+							<br/><span style="font-size:12px;">November 6, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>I&#39;m sure Paarth would rather develop the site further himself, being a web developer and all. I agree the forums in particular could use some tweaks. Oh and the navigation bar uses Javascript for the dropdowns&nbsp;when it could easily be done with CSS. Little things like that.&nbsp;</p><p>Which reminds me, I made a thread a while back suggesting Markdown be used for forum posts. Still no answer from the admin himself.&nbsp;</p><p>Seems Paarthy&#39;s been busy with other things lately :C&nbsp;</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1453.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/34y6IN2.png" />
+                            <div>by Foduiiz</div>
+                        </a>
+                        <div>November 6, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>I&#39;m sure Paarth would rather develop the site further himself, being a web developer and all. I agree the forums in particular could use some tweaks. Oh and the navigation bar uses Javascript for the dropdowns&nbsp;when it could easily be done with CSS. Little things like that.&nbsp;</p><p>Which reminds me, I made a thread a while back suggesting Markdown be used for forum posts. Still no answer from the admin himself.&nbsp;</p><p>Seems Paarthy&#39;s been busy with other things lately :C&nbsp;</p>                    </div>
+                </div>
+                                </div>
+        </div>
+	<p>This thread is more than 6 months old and is no longer open to new posts. If you have a topic you want to discuss, consider starting a new thread. Contact the administrator for assistance if you are the author of this thread.</p><script type="text/javascript">
+function replyToPost(nameelement, postelement){
+	var namehtml = document.getElementById(nameelement).innerHTML;
+	
+	$("#"+postelement + " blockquote").remove();
+	
+	var $post = $(".forumtable #"+postelement).clone();
+	$post.remove("blockquote");
+	
+	var posthtml = $post.html();
+	location.hash = "";
+	location.hash = "reply";
+
+if($(window).width() > 800){
+	document.getElementById('postspan').innerHTML = '<textarea name="body" id="postreply"><blockquote>' + namehtml + '<br />' + posthtml + '</blockquote><br /></textarea>';
+	CKEDITOR.replace( 'body', {
+		  uiColor : '#0B0B0B'});
+	CKEDITOR.on('instanceReady', function(e) {
+		// First time
+		e.editor.document.getBody().setStyle('background-color', '#0b0b0b');
+		e.editor.document.getBody().setStyle('color', '#a3a3a3');
+		e.editor.document.getBody().setStyle('font', '100%/1.4 "Palatino Linotype", "Book Antiqua", Palatino, serif');
+		// in case the user switches to source and back
+		e.editor.on('contentDom', function() {
+			e.editor.document.getBody().setStyle('background-color', '#0b0b0b');
+			e.editor.document.getBody().setStyle('color', '#a3a3a3');
+			e.editor.document.getBody().setStyle('font', '100%/1.4 "Palatino Linotype", "Book Antiqua", Palatino, serif');
+		});
+	});
+	} else{
+		document.getElementById('postreply').innerHTML = '@' + $(namehtml).html() + ' ';
+	}
+}
+
+function makesureDelete() {
+  if (confirm('Are you sure you want to delete this thread?  This will entirely remove the thread and all associated posts from the database.')) {
+    document.getElementById('editthreadform').action = "transact-thread.php?action=Delete%20Thread"
+    document.getElementById('editthreadform').submit();
+  }
+}
+function validatePost(){
+	var valid = true;
+	var error = "";
+	
+	if(CKEDITOR.instances.postreply){
+		if(CKEDITOR.instances.postreply.getData() == ""){
+			error = "Please enter text for your post";
+			valid = false;
+		}
+	} else{
+		if(document.getElementById("postreply").value == ""){
+			error = "Please enter text for your post";
+			valid = false;
+		}
+	}
+
+	if(! valid){
+		document.getElementById('errorText').innerHTML = '<div class="forumtable"><div class="forumitem">' + error + '</div></div>';
+	}
+	
+	if(valid){
+		window.onbeforeunload = null;
+		document.getElementById('newpost').target = "";
+		document.getElementById('newpost').action = "transact-thread.php?action=Post"
+		document.getElementById('newpost').submit();
+	}
+}
+
+function previewPost(){
+	document.getElementById('newpost').action = "previewpost.php"
+	document.getElementById('newpost').target = "_blank";
+	document.getElementById('newpost').submit();
+}
+
+/* Safety net for posts in progress */
+
+var confirmOnPageExit = function (e) 
+{
+	e = e || window.event;
+	
+	var postInProgress = false;
+	
+	if(CKEDITOR.instances.postreply){
+		if(CKEDITOR.instances.postreply.getData() != ""){
+			postInProgress = true;
+		}
+	} else{
+		if(document.getElementById("postreply").value != ""){
+			postInProgress = true;
+		}
+	}
+	
+	if(postInProgress){
+		var message = "If you leave this page, your post in progress will be lost.";
+		if (e) 
+		{
+			e.returnValue = message;
+		}
+		return message;
+	}
+};
+
+window.onbeforeunload = confirmOnPageExit;
+
+$(document).ready(function(){
+	
+	//Dragonscript conversion
+	$(".post-content").each(function(){
+		var content = $(this).html();
+		
+		content = content.replace(/\[/gi, '<span class="dragonspan" style="font-family:dragonscript">');
+		content = content.replace(/\]/gi, '</span>');
+		
+		$(this).html(content);
+		
+		$(this).find(".dragonspan").each(function(){
+			var text = $(this).html();
+			var dragonText = text.replace("", ""); //set by value
+			
+			dragonText = dragonText.replace(/aa/gi, "1");
+			dragonText = dragonText.replace(/ei/gi, "2");
+			dragonText = dragonText.replace(/ii/gi, "3");
+			dragonText = dragonText.replace(/ah/gi, "4");
+			dragonText = dragonText.replace(/uu/gi, "5");
+			dragonText = dragonText.replace(/u'u/gi, "5");
+			dragonText = dragonText.replace(/ur/gi, "6");
+			dragonText = dragonText.replace(/ir/gi, "7");
+			dragonText = dragonText.replace(/oo/gi, "8");
+			dragonText = dragonText.replace(/ey/gi, "9");
+			
+			$(this).html(dragonText);
+			$(this).attr("title", text);			
+		});
+		
+	});
+	
+});
+</script>
+    <br style="clear:both" />
+
+</div>
+</div>
+<div class="footer-new">
+	<div class="footer-tile">
+    	<h3>Language</h3>
+        <ul>
+        	<li><a href="dictionary.php%3Fletter=A.html">Dictionary</a></li>
+            <li><a href="lesson1.php.html">Alphabet</a></li>
+            <li><a href="library.php.html">Library</a></li>
+            <li><a href="lessons.php.html">Learn</a></li>
+        </ul>
+    </div>
+	<div class="footer-tile tile-middle">
+    	<h3>Community</h3>
+        <ul>
+        	<li><a href="forums.php.html">Forums</a></li>
+            <li><a href="questions.php.html">Question Board</a></li>
+            <li><a href="memberslist.php.html">Members List</a></li>
+			<li><a href="privacy-policy.php.html">Privacy Policy</a></li>
+            <li><a href="useraccount.php%3Ferror=0.html">Sign up</a></li>
+        </ul>
+    </div>
+	<div class="footer-tile">
+		<h3>Social</h3>
+		<div class="footer-social"><a href="https://www.facebook.com/Thuumorg"><img src="assets/images/facebook.png" height="32" width="32" /></a>
+        </div>
+		<div class="footer-social"><a href="https://diaryofadragonborn.tumblr.com"><img src="assets/images/tumblr.png" height="32" width="32" /></a>
+        </div>
+		<div class="footer-social"><a href="https://twitter.com/thuumorg"><img src="assets/images/twitter.png" height="32" width="32" /></a>
+        </div>
+    </div>
+    <p>This is an independent site and is not affiliated with Bethesda Softworks, LLC<br/>Background art by <a href="https://www.videogamesartwork.com/games/elder-scrolls-v-skyrim/barrow-entrance" target="_blank">Adam Adamowicz</a></p>
+    </div>
+</div>
+</body>
+
+</html>

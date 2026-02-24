@@ -1,0 +1,806 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+    				<title>Thuum.org - The Dragon Language Dictionary</title>
+                <link rel="stylesheet" href="assets/style5.min.css%3Fv=4.css"  />
+        <link rel="stylesheet" href="assets/jquery-ui.css"  />
+        <meta http-equiv="Content-Type" content="text/html" charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="mobile-web-app-capable" content="yes">
+                	<meta name="description" content="Browse and learn the dragon language of Skyrim, with translator and search tool, and detailed dictionary entries.">
+                <meta property="og:image" content="https://www.thuum.org/assets/images/og.jpg" />
+        			<meta property="og:description" content="Browse and learn the dragon language of Skyrim, with translator and search tool, and detailed dictionary entries." />
+        		<link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:700' rel='stylesheet' type='text/css'>
+
+	</head>
+    
+        
+    <body>
+   <script type="text/javascript" 
+   src="assets/jquery-1.10.2.min.js"></script>
+	<script src="assets/jquery-ui.js"></script>
+<script type="text/javascript">
+$(function() {
+    $( document ).tooltip();
+});
+
+	<!-- Google Analytics -->
+	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+	
+	ga('create', 'UA-37351553-1', 'auto');
+	
+		
+	ga('send', 'pageview');
+	<!-- End Google Analytics -->
+
+
+</script>
+
+
+
+ <div class="container">
+ <div class="mobilenav">
+        	<div class="dropdown">
+            	<img id="nav-dropdown" src="assets/images/mobile-nav-icon.png" />
+            </div>
+            <div id="nav-main" class="nav-list">
+            	<a href="index.php.html">
+                    <div class="nav-item"><p>Home</p></div>
+                </a>
+                
+				                
+                <div class="nav-item up"><p>Language</p></div>
+                <div class="nav-list">
+                    <div class="nav-item up"><p>Dictionary</p></div>
+                    <div class="nav-list">
+                        <a href="dictionary.php%3Fletter=A.html">
+                            <div class="nav-item"><p>Dragon-English</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=english.html">
+                            <div class="nav-item"><p>English-Dragon</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;lang=deutsch.html">
+                            <div class="nav-item"><p>Drachen-Deutsch</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=deutsch.html">
+                            <div class="nav-item"><p>Drachen-Deutsch</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;lang=francais.html">
+                            <div class="nav-item"><p>Dragon-Français</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=francais.html">
+                            <div class="nav-item"><p>Français-Dragon</p></div>
+                        </a>
+                    </div>
+                    <div class="nav-item up"><p>Legacy Dictionary</p></div>
+                    <div class="nav-list">
+                        <a href="dictionary-legacy.php%3Fletter=A.html">
+                            <div class="nav-item"><p>Dragon-English</p></div>
+                        </a>
+                  		<a href="dictionary-legacy.php%3Fletter=A&amp;mode=english.html">
+                            <div class="nav-item"><p>English-Dragon</p></div>
+                        </a>
+                  		<a href="translate-legacy.php.html">
+                            <div class="nav-item"><p>Legacy Translator</p></div>
+                        </a>
+                  		<a href="search-legacy.php.html">
+                            <div class="nav-item"><p>Legacy Search</p></div>
+                        </a>
+                    </div>
+                    <a href="lesson1.php.html">
+                        <div class="nav-item"><p>Alphabet</p></div>
+                    </a>
+                    <a href="translate.php.html">
+                        <div class="nav-item"><p>Translator</p></div>
+                    </a>
+                    <a href="lesson1.php.html#3">
+                        <div class="nav-item"><p>Transcriber</p></div>
+                    </a>
+                    <a href="search.php.html">
+                        <div class="nav-item"><p>Search</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>Learn</p></div>
+                <div class="nav-list">
+                    <a href="lessons.php.html">
+                        <div class="nav-item"><p>Lessons</p></div>
+                    </a>
+                    <a href="library.php.html">
+                        <div class="nav-item"><p>Library</p></div>
+                    </a>
+                    <a href="https://www.memrise.com/course/183924/dovahzul-canon/">
+                        <div class="nav-item"><p>Memrise Course</p></div>
+                    </a>
+                    <a href="sikaav/index.html">
+                        <div class="nav-item"><p>Sikaav</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>Community</p></div>
+                <div class="nav-list">
+                    <a href="forums.php.html">
+                        <div class="nav-item"><p>Forums</p></div>
+                    </a>
+                    <a href="questions.php.html">
+                        <div class="nav-item"><p>Question Board</p></div>
+                    </a>
+					                    <a href="viewthread.php%3Fthread=390.html">
+                        <div class="nav-item"><p>Pel Pals</p></div>
+                    </a>
+                    <a href="memberslist.php.html">
+                        <div class="nav-item"><p>Members List</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>About</p></div>
+                <div class="nav-list">
+                    <a href="about.php.html">
+                        <div class="nav-item"><p>About Thuum.org</p></div>
+                    </a>
+                    <a href="faq.php.html">
+                        <div class="nav-item"><p>FAQ</p></div>
+                    </a>
+                </div>
+                <a href="library.php.html">
+                    <div class="nav-item"><p>Library</p></div>
+                </a>
+                <a href="sitemap.php.html">
+                    <div class="nav-item"><p>Site Map</p></div>
+                </a>
+                                <a href="login.php.html">
+                    <div class="nav-item"><p>Login</p></div>
+                </a>
+                            </div>
+        </div>
+        
+        <div class="headingbar">
+        	<a href="message.php%3Fto=1.html" class="heading-content">
+            	<div class="square square-large square-t"></div>
+        		<h1>Thuum.org</h1>
+                <p>A community for the dragon language of <em>The Elder Scrolls V: Skyrim</em></p>
+            </a>
+        </div>
+        
+        <div class="mobile-header">
+        	<h1>Thuum.org</h1>
+            <p>A community for the dragon language of <em>The Elder Scrolls V: Skyrim</em></p>
+        </div>
+  <div class="content">
+<ul class="topnav">
+    <li><a href="index.php.html">Home</a></li>
+    <li>
+        <a href="dictionary.php%3Fletter=A.html">Language</a>
+        <ul class="subnav">
+            <li><a href="dictionary.php%3Fletter=A.html">Dictionary
+            <img src="assets/images/subscribed.png" style="position:relative; left:52px; top: 3px; border:0px;"/>
+            </a>
+                <ul class="subsubnav">
+                    <li><a href="dictionary.php%3Fletter=A.html">Dragon-English</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=english.html">English-Dragon</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;lang=deutsch.html">Drachen-Deutsch</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=deutsch.html">Deutsch-Drachen</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;lang=francais.html">Dragon-Français</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=francais.html">Français-Dragon</a></li>
+                </ul>
+            </li>
+            <li><a href="dictionary-legacy.php%3Fletter=A.html">Legacy Dictionary
+            <img src="assets/images/subscribed.png" style="position:relative; left:5px; top: 3px; border:0px;"/>
+            </a>
+                <ul class="subsubnav">
+                    <li><a href="dictionary-legacy.php%3Fletter=A.html">Dragon-English</a></li>
+                    <li><a href="dictionary-legacy.php%3Fletter=A&amp;mode=english.html">English-Dragon</a></li>
+                    <li><a href="translate-legacy.php.html">Legacy Translator</a></li>
+                    <li><a href="search-legacy.php.html">Legacy Search</a></li>
+                </ul>
+            </li>
+            <li><a href="lesson1.php.html">Alphabet</a></li>
+            <li><a href="translate.php.html">Translator</a></li>
+            <li><a href="lesson1.php.html#3">Transcriber</a></li>
+            <li><a href="search.php.html">Search</a></li>
+        </ul>
+    </li>
+    <li>
+        <a href="lessons.php.html">Learn</a>
+        <ul class="subnav">
+            <li><a href="lessons.php.html">Lessons</a></li>
+            <li><a href="library.php.html">Library</a></li>
+            <li><a href="postsbyauthor.php%3Fauthor=394.html#">Games
+            <img src="assets/images/subscribed.png" style="position:relative; left:40px; top: 3px; border:0px;"/></a>
+            	<ul class="subsubnav">
+                	<li><a href="sikaav/index.html">Sikaav</a></li>
+                	<li><a href="forelnaar/index.html">Forelnaar</a></li>
+                    <li><a href="labyrinth.php.html">The Labyrinth</a></li>
+                </ul>
+            </li>
+            <li><a href="https://www.memrise.com/course/183924/dovahzul-canon/">Memrise Course</a></li>
+    	</ul>
+    </li>
+    <li>
+        <a href="forums.php.html">Community</a>
+        <ul class="subnav">
+            <li><a href="forums.php.html">Forums
+				<img src="assets/images/subscribed.png" style="position:relative; left:50px; top: 3px; border:0px;"/></a>
+                    <ul class="subsubnav">
+                        <li><a href="viewforum.php%3Fforum=2.html">Rules, FAQ & Help</a></li>
+                        <li><a href="viewforum.php%3Fforum=3.html">Site Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=4.html">Dragon Language Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=5.html">The Elder Scrolls General Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=10.html">International Translation Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=14.html">Roleplay Forum</a></li>
+                        <li><a href="viewforum.php%3Fforum=6.html">The Hearth</a></li>
+                    </ul>
+                </li>
+            <li><a href="questions.php.html">Question Board</a></li>
+                            <li><a href="viewthread.php%3Fthread=390.html">Pel Pals</a></li>
+            <li><a href="memberslist.php.html">Members List</a></li>
+        </ul>
+    </li>
+    <li>
+    	<a href="about.php.html">About</a>
+        <ul class="subnav">
+            <li><a href="about.php.html">About Thuum.org</a></li>
+            <li><a href="faq.php.html">FAQ</a></li>
+        </ul>
+    </li>
+    <li>
+    	<a href="sitemap.php.html">Site Map</a>
+    </li>
+       
+              
+    	<li><a href="login.php%3Ferror=0.html">Login</a></li>  
+            </ul>
+    <div id="maincolumn">
+<script type="text/javascript">
+
+$(document).ready(function(){	
+	$("ul.topnav li ").mouseover(function() { //When trigger is clicked...
+		
+		//Following events are applied to the subnav itself (moving subnav up and down)
+		$(this).find("ul.subnav").show(); //Drop down the subnav on click
+
+		$(this).hover(function() {
+		}, function(){	
+			$(this).parent().find("ul.subnav").hide(); //When the mouse hovers out of the subnav, move it back up
+		});
+
+		//Following events are applied to the trigger (Hover events for the trigger)
+		}).hover(function() { 
+			$(this).addClass("subhover"); //On hover over, add class "subhover"
+		}, function(){	//On Hover Out
+			$(this).removeClass("subhover"); //On hover out, remove class "subhover"
+	});
+	
+	$(".subnav li ").mouseover(function() { //When trigger is clicked...
+		
+		//Following events are applied to the subnav itself (moving subnav up and down)
+		$(this).find("ul.subsubnav").show(); //Drop down the subnav on click
+
+		$(this).hover(function() {
+		}, function(){	
+			$(this).parent().find("ul.subsubnav").hide(); //When the mouse hovers out of the subnav, move it back up
+		});
+
+		//Following events are applied to the trigger (Hover events for the trigger)
+		}).hover(function() { 
+			$(this).addClass("subhover"); //On hover over, add class "subhover"
+		}, function(){	//On Hover Out
+			$(this).removeClass("subhover"); //On hover out, remove class "subhover"
+	});
+	
+	$("#nav-dropdown").click(function(){
+		if($("#nav-main").css("display") == "none"){
+			$("#nav-main").slideDown(250);
+		} else{
+			$("#nav-main").slideUp(250);
+		}
+	});
+	
+	$(".nav-item").click(function(){
+		$list = $(this).next();
+		if($list.attr("class") == "nav-list"){
+			if($list.css("display") == "none"){
+				$(this).removeClass("up");
+				$(this).addClass("down");
+				$list.slideDown(250);
+			} else{
+				$(this).removeClass("down");
+				$(this).addClass("up");
+				$list.slideUp(250);
+			}
+		}
+	});
+	
+	$(".notification-link").click(function(e){
+		e.preventDefault();
+		
+		$('<div id="modal"></div>').appendTo('body')
+			.html('<div id="content"><div id="msg-form"><p>Getting notifications...</p></div></div>')
+			.dialog({
+				modal: true, title: '', zIndex: 10000, autoOpen: true,
+				width: '480', resizable: false,
+				close: function (event, ui) {
+					$(this).remove();
+				}
+			});
+		
+		$.ajax({
+		   type: "POST",
+		   url: "ajax/get-notifications.php",
+		   success: function(data)
+		   {
+				$("#modal").dialog("close");
+				$('<div id="modal"></div>').appendTo('body')
+					.html('<div id="content"><div id="msg-form">'+data+'</div></div>')
+					.dialog({
+						modal: true, title: '', zIndex: 10000, autoOpen: true,
+						width: '480', resizable: false,
+						close: function (event, ui) {
+							$(this).remove();
+						}
+					});
+					
+				var notes = $(".ui-front #msg-form .notification").length;
+				
+				$(".total-notifications").each(function(){
+					var count = parseInt($(this).html());
+					count -= notes;
+					$(this).html(count);
+				});
+				
+				document.activeElement.blur();
+		   },
+		   error: function(){
+			   $(".ui-front #msg-form").html("An error occured while getting notifications. Please refresh and try again.");
+		   }
+		});
+		
+	});
+
+});
+</script>
+
+    <h3>All posts by <a href="viewuser.php%3Fauthor=394.html">Dzydzilelya</a></h3>
+    <div>
+    <table class="forumtable" cellpadding="6">
+    	<tr class="forumitem" style="background-color:#151515;">
+        	<td>Date Posted</td>
+            <td>Post</td>
+            <td>Thread</td>
+        </tr>
+                        <tr class="forumitem">
+                    <td style="width:150px">October 16, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=7&amp;thread=1736.html#59468">@Unslaad KreinEverything seems in order. I approve with a warning about the violence. It can be viol...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1736.html"><b>Roleplay Request Thread</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">May 16, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1807.html#58704">The sun was setting slowly behind the plains of Whiterun this Morndas. A gentle warm breeze was warm...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1807.html"><b>Authors of Akatosh</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">February 26, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1753.html#57272">The green skinned elf was setting camp inside the tomb, around the antechamber. A few bedrolls were ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1753.html"><b>[Defunct] Svanhidr&#39;s Rest</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">February 15, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=6&amp;thread=1742.html#57041">As per usual, Riften was rather intoxicated on the evening. Even the guards at the gate were a littl...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">February 15, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=6&amp;thread=1742.html#57040">They were to split up. Vokun and Arra to gather food, Kat and Endelle to gather weapons. As the Bret...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">February 7, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=6&amp;thread=1742.html#56904">Conversation felt unnatural, Endelle and Vokun knew it. Kat and Arra were the only ones eager to lea...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">February 7, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=6&amp;thread=1742.html#56903">They ate. Vokun took the bread gratefully, and took minuscule bites out of it from time to time. The...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">February 3, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=6&amp;thread=1742.html#56836">Arra&#39;s story shook Endelle. Every word was making her tremble, the very opposite of what she is....</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">February 3, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=6&amp;thread=1742.html#56835">He stood. Brushing himself off, he stood with a confused grimace on his pale face. For a moment, he ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 30, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=5&amp;thread=1742.html#56721">Endelle watched Kat until she woke up. With further inspection, the Nord noticed how well-rounded he...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 30, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=5&amp;thread=1742.html#56720">Arra had begged to them. Begged to them not to leave her with the Dunmer. And that hurt. Vokun took ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 27, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=5&amp;thread=1742.html#56672">Form an army. Not the smallest of tasks. Funny enough, Endelle was not even surprised. Nothing could...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 27, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=5&amp;thread=1742.html#56671">Dragon blood... Vokun had heard things of burnt mouths and scorched throats from drinking the blood ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 24, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=5&amp;thread=1742.html#56613">The Nord kept trying to stay awake. She hadn&#39;t slept in a while and all the action of the night ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 24, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=5&amp;thread=1742.html#56612">No sleep. Vokun had tried to get some rest, but his eyes always fluttered back open again. Always go...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 22, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=4&amp;thread=1742.html#56540">The Nord woman was thinking. Kat had nothing to lose, at least, objectively speaking. It would also ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 22, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=4&amp;thread=1742.html#56539">Everything happened so fast. Endelle pushed Vokun against a wall and yelled some sort of warning at ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 21, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=4&amp;thread=1742.html#56530">The flight was easier this time. Although, she was in a less comfortable spot, since Romeo and Julie...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 21, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=4&amp;thread=1742.html#56529">She was absolutely amazing. Her face more beautiful than the gold of a- Vokun felt something. Like a...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 21, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=4&amp;thread=1742.html#56525">The wolf inside was raging. Last time it was that strong was when she joined the Circle. Endelle was...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 21, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=4&amp;thread=1742.html#56524">As Vokun helped Arra up, he stared into her deep green eyes. They were most definitely more beautifu...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 20, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=1742.html#56513">Liis threatened to crash down if Endelle continued. Alright, she understood, scales are a precious t...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 20, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=1742.html#56512">As Vokun ate his lunch in the light of the fire, he gazed up at the dark wispy clouds and the moon, ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 18, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=1742.html#56481">Upon getting closer to the dragon to climb on it&#39;s back, Endelle ran her fingers across the beas...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 18, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=1742.html#56480">&quot;Pruzah avond, Klimmek,&quot; The red haired Dunmer approached the old man, relaxing on the sto...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 17, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=1742.html#56443">Upon the arrival of Irileth, the jarl&#39;s right hand and friend, things went south, but that was n...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 16, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=1742.html#56406">The dragon spoke. The very curious stone was a tool used to revive other dragons? That thing was lon...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 15, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=1742.html#56376">Everyone was standing still, waiting for the dragon&#39;s answer. When he (or she?) finally revealed...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 13, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=1742.html#56341">Looking around, the Nord woman saw the mage get swung in the air and hit against a rock. Definitely ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 10, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=1742.html#56325">Makoa rubbed his head, he saw blood splattered on the ground behind him, he lay on his back, incredi...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 10, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=1742.html#56324">Letting a huge sigh out of her mouth, Endelle hid behind the rock. The perfect shot, ruined by a man...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 10, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1742.html#56315">Makoa was frozen with fear, the giant beast stood before him, the spellsword attempting to converse ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 10, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1742.html#56314">Upon receiving the magical shield from the Nord mage, Endelle sneakily sneezed. The foul odor of mag...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 9, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1742.html#56308">Makoa sprinted after the three figures, he hadn&#39;t seen a dragon before, but he heard stories. He...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 9, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1742.html#56307">Endelle looked away when she noticed that the Nord was looking at her. Embarrassed with her behavior...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 9, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1742.html#56298">Makoa yawned as he entered the tavern, almost hitting the stranger beside him as he stretched his ar...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 9, 2018</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1742.html#56297">PremiseAdventurers make their way to the Bannered Mare, Whiterun&#39;s most popular inn. They barely...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1742.html"><b>Two Nords and a Breton walk into a bar...</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">March 2, 2017</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=1532.html#54165">Have a system like Sikaav, where there&#39;s an order (that can be modified by GMs) and make it so t...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1532.html"><b>How to bring back RPGing?  It&#39;s back!</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 26, 2017</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1532.html#53949">That's a good list of new additions that would definitely improve the quality of life.
+
+Let's not ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1532.html"><b>How to bring back RPGing?  It&#39;s back!</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">January 25, 2017</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1597.html#53920">The Orsimer are probably my favorite aesthetically and statistically. They have a nice starting bonu...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1597.html"><b>What is your Favourite Skyrim Race?</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">December 24, 2016</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1571.html#53642">RuvgeinA friend would like ideas for a book. Anything from the people to the places or the adventure...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1571.html"><b>Ruvgein&#39;s Writers Nook</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">October 18, 2016</td>
+                    <td><a href="viewthread.php%3Fpage=148&amp;thread=1262.html#52624">Ruvgein*Latin mumbling*You are banned by the forces of Oblivion!By latin mumbling, you mean this?&nb...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1262.html"><b>The Ban Game!!!</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 28, 2016</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1532.html#52293">Dovahzul Only or nothing. At this point, if we even permit the slightest English writing it goes to ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1532.html"><b>How to bring back RPGing?  It&#39;s back!</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 25, 2016</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1470.html#52275">Got one for you folks. The full name of the protein Titin. Longest word of the english language, wit...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1470.html"><b>Absurdly Long Words</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 21, 2016</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1530.html#52255">&#39;&#39;It is not about making logical words, it&#39;s about sending a spam message.&#39;&#39;...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1530.html"><b>Happy Memouorial Day</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 8, 2016</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1483.html#51250">Endelle Eagle-Eye went hunting with her friend Aela. They haven&#39;t seen eachother in eons, they d...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1483.html"><b>Return of Ruvaakthur: A Roleplay</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 3, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1198.html#41753">&#39;&#39;This Guide is made not to dictate what should be done or not. It is only to serve as a gui...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1198.html"><b>The Grandmaster&#39;s Guide to Roleplaying !</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 2, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1198.html#41363">I usually put interbal thoughts between these *action*
+Dialogue is always in quotation marks.
+I sa...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1198.html"><b>The Grandmaster&#39;s Guide to Roleplaying !</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 1, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1196.html#41210">Found another clue !...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1196.html"><b>The Great Hunt - Day 1</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 1, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1198.html#41168">You should PM your GM about it, since he&#39;s the one leading the story.He&#39;s the one to lead th...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1198.html"><b>The Grandmaster&#39;s Guide to Roleplaying !</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 1, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1198.html#41163">This all depends if the GM thinks that it is balanced enough, it is a complex situation you have the...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1198.html"><b>The Grandmaster&#39;s Guide to Roleplaying !</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 1, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1198.html#41121">Drem Yol Lok Thu'um.org !First of all, I thank anyone who manages to read this and not die. This Gui...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1198.html"><b>The Grandmaster&#39;s Guide to Roleplaying !</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 13, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=727.html#27281">Nice copy/paste Loniiz.I&#39;m not impressed.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=727.html"><b>Mario</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 8, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=27&amp;thread=963.html#26113">geino stop.0</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=963.html"><b>Count as high as possible until staff member posts</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 2, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=26&amp;thread=963.html#25288">STOP HAMMER TIME !0</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=963.html"><b>Count as high as possible until staff member posts</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">September 1, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1061.html#25194">Sadly, Guild Wars 2 is not availabe for Linux. I&#39;m sad that my Callum won&#39;t be able to join ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1061.html"><b>Guild Wars 2 Thuum.org Guild</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 30, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=1061.html#24972">Guys, since Guild Wars 2 is free to play, I created a guild for Thuum.org ! You can add me on the ga...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=1061.html"><b>Guild Wars 2 Thuum.org Guild</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 24, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=24&amp;thread=963.html#24064">ok i&#39;ll stop</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=963.html"><b>Count as high as possible until staff member posts</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 24, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=24&amp;thread=963.html#24015">I was just clarifying things, I didn&#39;t wanted to stop them because I was explaining.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=963.html"><b>Count as high as possible until staff member posts</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 24, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=24&amp;thread=963.html#23968">No hahahaha, play all the games you want on the forum. I know you were playing correctly. I&#39;m so...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=963.html"><b>Count as high as possible until staff member posts</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 23, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=23&amp;thread=963.html#23893">He said &#39;&#39;Stopping what ?&#39;&#39;&nbsp;When I type &#39;&#39;STOP.&#39;&#39; is because I ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=963.html"><b>Count as high as possible until staff member posts</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 23, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=23&amp;thread=963.html#23870">&nbsp;@Tanzyolviing&nbsp;Stop counting, I&#39;m translator xD.Oh and STOP.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=963.html"><b>Count as high as possible until staff member posts</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 23, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=23&amp;thread=963.html#23853">STOP.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=963.html"><b>Count as high as possible until staff member posts</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 23, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=23&amp;thread=963.html#23839">STOP.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=963.html"><b>Count as high as possible until staff member posts</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">August 22, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=22&amp;thread=963.html#23810">Stop right there !Translator powaaa !</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=963.html"><b>Count as high as possible until staff member posts</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 23, 2015</td>
+                    <td><a href="viewthread.php%3Fpage=2&amp;thread=983.html#18914">I&#39;m Logician, I&#39;m quite balancedLOGICIAN&nbsp;(INTP-T)&nbsp;</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=983.html"><b>Personality Test</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">December 5, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=45.html#1382">I bashed a game called Spy vs. Spy, it was on the first xbox.Me and my cousin played this game so mu...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=45.html"><b>Video Game Discussion</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 30, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=194.html#1312">To enter the Shitzmir Clan, you must seduce a woman while smelling like shit.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=194.html"><b>The Shitzmir  Clan</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 30, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=194.html#1309">Official clan location : Shitzpeak</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=194.html"><b>The Shitzmir  Clan</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">November 16, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=6&amp;thread=78.html#1241">Endelle was having a great dream, she was fighting a Dovah with a beautiful golden-plated bow. Then,...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=78.html"><b>[T][SD] A Long Way from the Mead</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 24, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=94.html#804">Hey, I am new here on this website and I also have difficulties with speaking it. It takes practice ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=94.html"><b>Other ways of communications. Via audio.</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 17, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=4&amp;thread=78.html#770">Endelle was really shocked when she heard the words of the the man. Her adventurous side took over. ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=78.html"><b>[T][SD] A Long Way from the Mead</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 16, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=4&amp;thread=78.html#761">Endelle was surprised to see one of them as a werefolf, espescially the Old Man, wich at first look,...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=78.html"><b>[T][SD] A Long Way from the Mead</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 12, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=100.html#736">I know from a good source that the main evil character the story will be directed is Molag Bal, the ...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=100.html"><b>Elder Scrolls: Online Discussion</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 12, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=27.html#730">I&#39;m here for a reason, and this, seems lik a good idea to really start from.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=27.html"><b>Tutor-Student Program</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 12, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=78.html#728">Endelle was barelly sleeping, it&#39;s been four nights since she tried to desert from the bandit ca...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=78.html"><b>[T][SD] A Long Way from the Mead</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 10, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=1&amp;thread=94.html#713">Hello everyone :)I had the idea to talk via skype, like a huge conversation, it could be interesstin...</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=94.html"><b>Other ways of communications. Via audio.</b></a></td>
+                </tr>
+                                <tr class="forumitem">
+                    <td style="width:150px">July 4, 2013</td>
+                    <td><a href="viewthread.php%3Fpage=3&amp;thread=9.html#677">This post has been deleted.</a></td>
+                    <td style="width:200px"><a href="viewthread.php%3Fthread=9.html"><b>Introductions</b></a></td>
+                </tr>
+                    </table>
+        </div>
+<br style="clear:both" />
+
+</div>
+</div>
+<div class="footer-new">
+	<div class="footer-tile">
+    	<h3>Language</h3>
+        <ul>
+        	<li><a href="dictionary.php%3Fletter=A.html">Dictionary</a></li>
+            <li><a href="lesson1.php.html">Alphabet</a></li>
+            <li><a href="library.php.html">Library</a></li>
+            <li><a href="lessons.php.html">Learn</a></li>
+        </ul>
+    </div>
+	<div class="footer-tile tile-middle">
+    	<h3>Community</h3>
+        <ul>
+        	<li><a href="forums.php.html">Forums</a></li>
+            <li><a href="questions.php.html">Question Board</a></li>
+            <li><a href="memberslist.php.html">Members List</a></li>
+			<li><a href="privacy-policy.php.html">Privacy Policy</a></li>
+            <li><a href="useraccount.php%3Ferror=0.html">Sign up</a></li>
+        </ul>
+    </div>
+	<div class="footer-tile">
+		<h3>Social</h3>
+		<div class="footer-social"><a href="https://www.facebook.com/Thuumorg"><img src="assets/images/facebook.png" height="32" width="32" /></a>
+        </div>
+		<div class="footer-social"><a href="https://diaryofadragonborn.tumblr.com"><img src="assets/images/tumblr.png" height="32" width="32" /></a>
+        </div>
+		<div class="footer-social"><a href="https://twitter.com/thuumorg"><img src="assets/images/twitter.png" height="32" width="32" /></a>
+        </div>
+    </div>
+    <p>This is an independent site and is not affiliated with Bethesda Softworks, LLC<br/>Background art by <a href="https://www.videogamesartwork.com/games/elder-scrolls-v-skyrim/barrow-entrance" target="_blank">Adam Adamowicz</a></p>
+    </div>
+</div>
+</body>
+
+</html>

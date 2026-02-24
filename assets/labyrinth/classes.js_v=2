@@ -1,0 +1,482 @@
+// JavaScript Document
+function Player(){  
+    this.name = "";
+	this.race = "";
+	this.level = 1;
+	this.hasLeveledUp = true;
+	this.stats = new Array(100,100,100,0);
+	this.baseStats = new Array(100,100,100,80);
+	/*
+	0 - Health
+	1 - Stamina
+	2 - Magicka
+	3 - Experience
+	
+	*/
+	this.regen = new Array(0,10,10);
+	this.regenFlags = new Array(true, true, true);
+	this.resist = new Array(0,0,0,0,0,0);
+	/*
+	0 - Fire
+	1 - Frost
+	2 - Shock
+	3 - Magic
+	4 - Poison
+	5 - Normal
+	
+	*/
+	this.skills = new Array(15,15,15,15,15,15,15,15,15);
+	this.skillExperience = new Array(0,0,0,0,0,0,0,0,0);
+	/*
+	0 - Archery
+	1 - Armor
+	2 - Melee
+	3 - Lockpicking
+	4 - Sneak
+	5 - Speech
+	6 - Destruction
+	7 - Alteration
+	8 - Restoration
+	
+	*/
+	this.equipped = new Array(null, null, null, null);
+	/*
+	0 - Weapon
+	1 - Shield
+	2 - Armor
+	3 - Spell
+	
+	*/
+	this.armor = 0;
+	this.weight = 0;
+	this.spells = new Array();
+	this.inventory = new Array();
+	this.shouts = new Array();
+	this.statuses = new Array();
+	this.shoutRecharge = 0;
+	this.sneakModifier = 0;
+	this.detected = false;
+	this.location = 0;
+	this.goal = 0;
+	this.godMode = false;
+	this.hitsTaken = 0;
+	
+	this.calculateWeight = function(){
+		this.weight = 0;
+		for(var i = 0; i < this.inventory.length; i++){
+			this.weight += this.inventory[i].weight;
+		}
+		for(var i = 0; i < 3; i++){
+			if(this.equipped[i] != null){
+				if(! this.equipped[i].natural){
+					this.weight += this.equipped[i].weight;
+				}
+			}
+		}
+	}
+	this.calculateReduction = function(){
+		var armor = 0;
+		if(this.equipped[1] != null){ armor += this.equipped[1].value; }
+		if(this.equipped[2] != null){ armor += this.equipped[2].value; }
+		if(this.hasStatus("ARMOR")){ armor += this.getStatus("ARMOR").value; }
+		armor *= 1 + (.5 * (this.skills[1] / 100));
+		
+		var reduction = (20 - (armor * .1 )) / 20;
+		reduction = 1 - reduction;
+		if(reduction > .8){ reduction = .8; }
+		
+		return reduction;
+	}
+	this.giveExperience = function (i, amount){
+		if(this.skills[i] < 100){
+			this.skillExperience[i] += amount;
+		}
+		if((this.skillExperience[i] >= (this.skills[i] * 10)) && (this.skills[i] < 100)){
+			var leftover = this.skillExperience[i] - (this.skills[i] * 10);
+			this.skillExperience[i] = 0;
+			this.skills[i]++;
+			this.stats[3] += this.skills[i];
+			$("#text").append('<p>Your ' + skillToString(i) + ' has increased to ' + this.skills[i] + '.</p>');
+			
+			if(this.stats[3] >= this.baseStats[3]){
+				this.level++;
+				this.hasLeveledUp = false;
+				this.stats[3] = this.stats[3] - this.baseStats[3];
+				this.baseStats[3] = 80 + ( (this.level-1) * 20);
+				$("#text").append('<p>You have reached Level ' + this.level + '!</p>');
+			}
+			
+			/*if(this.skills[i] == 50){
+				switch(i){
+					case 0:
+						$("#text").append('<p>Ranged attacks now cost half as much stamina.</p>');
+					break;
+					
+					case 1:
+						$("#text").append('<p>You now have a small chance of deflecting all damage from a physical attack while wearing armor.</p>');
+					break;
+					
+					case 2:
+						$("#text").append('<p>Power attacks now cost 25% less stamina.</p>');
+					break;
+					
+					case 3:
+						$("#text").append('<p>You will no longer encounter enemies while picking locks.</p>');
+					break;
+					
+					case 4:
+						$("#text").append('<p>You are now half as likely to be detected after making a sneak attack.</p>');
+					break;
+					
+					case 5:
+						$("#text").append('<p>There is now a small chance you will have no recharge time after Shouting.</p>');
+					break;
+					
+					case 6:
+						$("#text").append('<p>Destruction spells now have a small chance of staggering an enemy.</p>');
+					break;
+					
+					case 7:
+						$("#text").append('<p>Alteration spells now last twice as long.</p>');
+					break;
+					
+					case 8:
+						$("#text").append('<p>Restoration spells now restore both health and stamina.</p>');
+					break;
+				}
+			}*/
+			
+			if((leftover > 0) && (this.skills[i] < 100)){ this.giveExperience(i, leftover); }
+		}
+	}
+	this.hasStatus = function (status){
+		for (var i = 0; i < this.statuses.length; i++){
+			if((this.statuses[i].name == status)&&(this.statuses[i].duration>0)){
+				return true;
+			}
+		}
+		return false;
+	}
+	this.getStatus = function (status){
+		for (var i = 0; i < this.statuses.length; i++){
+			if(this.statuses[i].name == status){
+				return this.statuses[i];
+			}
+		}
+	}
+	this.removeStatus = function (status){
+		for (var i = 0; i < this.statuses.length; i++){
+			if(this.statuses[i].name == status){
+				this.statuses.splice(i, 1);
+			}
+		}
+	}
+	this.hasItem = function (id){
+		for (var i = 0; i < this.inventory.length; i++){
+			if((this.inventory[i].id == id)&&(this.inventory[i].role == "QUEST")){
+				return true;
+			}
+		}
+		return false;
+	}
+	this.knowsSpell = function (spell){
+		for (var i = 0; i < this.spells.length; i++){
+			if(this.spells[i].id == spell){
+				return true;
+			}
+		}
+		return false;
+	}
+	this.knowsShout = function (shout){
+		for (var i = 0; i < this.shouts.length; i++){
+			if(this.shouts[i].id == shout){
+				return this.shouts[i].level;
+			}
+		}
+		return -1;
+	}
+	this.getShout = function (shout){
+		for (var i = 0; i < this.shouts.length; i++){
+			if(this.shouts[i].id == shout){
+				return this.shouts[i];
+			}
+		}
+	}
+	this.damage = function (stat, amount, warded){
+		warded = typeof warded !== 'undefined' ? warded : true;
+		
+		amount = Math.round(amount);
+		
+		if((this.godMode) && (amount > 0)){ amount = 0; }
+		if((this.hasStatus("WARD")) && (amount > 0) && (warded==true)){
+			var status = this.getStatus("WARD");
+			if( stat==0 ){ 
+				status.value -= amount;
+				var am = amount;
+				if(status.value <= 0){ am += status.value; }
+				$("#text").append('<p>The ward absorbs ' + am + ' damage to health.</p>');
+				this.giveExperience(8, amount*4);
+			}
+			if( stat==1 ){
+				status.value -= Math.round(amount/2);
+				var am = Math.round(amount/2);
+				$("#text").append('<p>The ward absorbs ' + am + ' damage to stamina.</p>');
+				this.giveExperience(8, amount*2);
+			}
+			if( stat==2 ){
+				status.value -= Math.round(amount/2);
+				var am = Math.round(amount/2);
+				$("#text").append('<p>The ward absorbs ' + am + ' damage to magicka.</p>');
+				this.giveExperience(8, amount*2);
+			}
+			if(status.value <= 0){
+				outputStatusRemoved(status.name, this);
+				this.removeStatus("WARD");
+				this.damage(stat, -status.value);
+			}
+		} else{
+			this.stats[stat] -= amount;
+			if(this.stats[stat] < 0){
+				this.stats[stat] = 0;
+			}
+			if(this.stats[stat] > this.baseStats[stat]){
+				this.stats[stat] = this.baseStats[stat];
+			}
+			if((stat != 0) && (amount > 0)){ this.regenFlags[stat] = false; }
+			if((stat == 0) && (this.hasStatus("FROZEN") && (amount > 0))){
+				outputStatusRemoved("FROZEN", this);
+				this.removeStatus("FROZEN");
+			}
+		}
+	}
+};
+
+function Enemy(id){
+	this.id = id;
+    this.name = "";
+	this.level = 1;
+	this.stats = new Array(100,100,100);
+	this.baseStats = new Array(100,100,100);
+	/*
+	0 - Health
+	1 - Stamina
+	2 - Magicka
+	
+	*/
+	this.regen = new Array(0,10,10);
+	this.regenFlags = new Array(true, true, true);
+	this.resist = new Array(0,0,0,0,0,0);
+	/*
+	0 - Fire
+	1 - Frost
+	2 - Shock
+	3 - Magic
+	4 - Poison
+	5 - Normal
+	
+	*/
+	this.skills = new Array(15,15,15,15,15,15,15,15,15);
+	/*
+	0 - Archery
+	1 - Armor
+	2 - Melee
+	3 - Lockpicking
+	4 - Sneak
+	5 - Speech
+	6 - Destruction
+	7 - Alteration
+	8 - Restoration
+	
+	*/
+	this.equipped = new Array(null, null, null, null);
+	/*
+	0 - Weapon
+	1 - Shield
+	2 - Armor
+	3 - Spell
+	
+	*/
+	this.armor = 0;
+	this.weight = 0;
+	this.spells = new Array();
+	this.inventory = new Array();
+	this.shouts = new Array();
+	this.statuses = new Array();
+	this.shoutRecharge = 0;
+	this.sneakModifier = 0;
+	this.detected = false;
+	this.isAnimal = false;
+	this.hitsTaken = 0;
+	
+	this.setStats = function(){
+		this.stats[0] = this.baseStats[0];
+		this.stats[1] = this.baseStats[1];
+		this.stats[2] = this.baseStats[2];
+	}
+	this.calculateReduction = function(){
+		var armor = 0;
+		if(this.equipped[1] != null){ armor += this.equipped[1].value; }
+		if(this.equipped[2] != null){ armor += this.equipped[2].value; }
+		if(this.hasStatus("ARMOR")){ armor += this.getStatus("ARMOR").value; }
+		armor *= 1 + (.5 * (this.skills[1] / 100));
+		
+		var reduction = (20 - (armor * .1 )) / 20;
+		reduction = 1 - reduction;
+		if(reduction > .8){ reduction = .8; }
+		
+		return reduction;
+	}
+	this.hasStatus = function (status){
+		for (var i = 0; i < this.statuses.length; i++){
+			if((this.statuses[i].name == status)&&(this.statuses[i].duration>0)){
+				return true;
+			}
+		}
+		return false;
+	}
+	this.getStatus = function (status){
+		for (var i = 0; i < this.statuses.length; i++){
+			if(this.statuses[i].name == status){
+				return this.statuses[i];
+			}
+		}
+	}
+	this.removeStatus = function (status){
+		for (var i = 0; i < this.statuses.length; i++){
+			if(this.statuses[i].name == status){
+				this.statuses.splice(i, 1);
+			}
+		}
+	}
+	this.damage = function (stat, amount, warded){
+		warded = typeof warded !== 'undefined' ? warded : true;
+		
+		amount = Math.round(amount);
+		
+		if((this.hasStatus("WARD")) && (amount > 0) && (warded==true)){
+			var status = this.getStatus("WARD");
+			if( stat==0 ){ 
+				status.value -= amount;
+				var am = amount;
+				if(status.value <= 0){ am += status.value; }
+				$("#text").append('<p>The ward absorbs ' + am + ' damage to health.</p>');
+			}
+			if( stat==1 ){
+				status.value -= Math.round(amount/2);
+				var am = Math.round(amount/2);
+				$("#text").append('<p>The ward absorbs ' + am + ' damage to stamina.</p>');
+			}
+			if( stat==2 ){
+				status.value -= Math.round(amount/2);
+				var am = Math.round(amount/2);
+				$("#text").append('<p>The ward absorbs ' + am + ' damage to magicka.</p>');
+			}
+			if(status.value <= 0){
+				outputStatusRemoved(status.name, this);
+				this.removeStatus("WARD");
+				this.damage(stat, -status.value);
+			}
+		} else{
+			this.stats[stat] -= amount;
+			if(this.stats[stat] < 0){
+				this.stats[stat] = 0;
+			}
+			if(this.stats[stat] > this.baseStats[stat]){
+				this.stats[stat] = this.baseStats[stat];
+			}
+			if((stat != 0) && (amount > 0)){ this.regenFlags[stat] = false; }
+			if((stat == 0) && (this.hasStatus("FROZEN") && (amount > 0))){
+				outputStatusRemoved("FROZEN", this);
+				this.removeStatus("FROZEN");
+			}
+		}
+		
+		if(this.hasStatus("KYNE'S PEACE")){
+			this.removeStatus("KYNE'S PEACE");
+		}
+	}
+};
+
+function Item(id){
+	this.id = id; 
+    this.name = "";
+	this.weight = 0;
+	this.value = 0;
+	this.type = 5;
+	this.natural = false;
+	this.hands = 1;
+	this.skill = 0;
+	this.sneak = 2;
+	/*
+	 	2x - swords, axes, maces
+		3x - bows
+		6x - daggers
+	*/
+	this.level = 1;
+	this.role = "";
+}; 
+
+function Status(){
+	this.id = 0; 
+    this.name = "";
+	this.description = "";
+	this.value = 0;
+	this.duration = 0;
+	this.increment = -1;
+}; 
+
+function Room(north, south, east, west){
+	this.visited = false;
+	this.revealed = false;
+    this.paths = new Array(north, south, east, west);
+	this.locks = new Array(0,0,0,0);
+	this.enemies = new Array();
+	this.inventory = new Array();
+	this.features = new Array();
+	this.description = "";
+	this.hasFeature = function (feature){
+		for (var i = 0; i < this.features.length; i++){
+			if(this.features[i].type == feature){
+				return true;
+			}
+		}
+		return false;
+	}
+};
+
+function Feature(){
+	this.type = "";
+	this.active = true;
+	this.value = 0;
+	this.effect = 0;
+	this.inventory = new Array();
+	this.description = "";
+	this.command = "";
+};
+
+function Command(){
+	this.type = "";
+	this.target = "";
+	this.value = 0;
+};
+
+function Spell(id){
+	this.id = id;
+	this.name = "";
+	this.magicka = 0;
+	this.skill = 6;
+	this.value = 0;
+	this.type = 0;
+	this.effect = "DAMAGE";
+	this.area = 0;
+	this.level = 1;
+	this.description = "";
+}
+
+function Shout(id){
+	this.id = id;
+	this.name = "";
+	this.words = new Array();
+	this.recharge = new Array();
+	this.level = 0;
+}

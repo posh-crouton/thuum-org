@@ -1,0 +1,843 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+    	        	<title>Game dialog analysis | Thuum.org - The Dragon Language Dictionary</title>
+                <link rel="stylesheet" href="assets/style5.min.css%3Fv=4.css"  />
+        <link rel="stylesheet" href="assets/jquery-ui.css"  />
+        <meta http-equiv="Content-Type" content="text/html" charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="mobile-web-app-capable" content="yes">
+                	<meta name="description" content="I found some things while researching the language and playing the game.">
+                <meta property="og:image" content="https://www.thuum.org/assets/images/og.jpg" />
+        			<meta property="og:description" content="I found some things while researching the language and playing the game." />
+        		<link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:700' rel='stylesheet' type='text/css'>
+
+	</head>
+    
+        
+    <body>
+   <script type="text/javascript" 
+   src="assets/jquery-1.10.2.min.js"></script>
+	<script src="assets/jquery-ui.js"></script>
+<script type="text/javascript">
+$(function() {
+    $( document ).tooltip();
+});
+
+	<!-- Google Analytics -->
+	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+	
+	ga('create', 'UA-37351553-1', 'auto');
+	
+		
+	ga('send', 'pageview');
+	<!-- End Google Analytics -->
+
+
+</script>
+
+
+
+ <div class="container">
+ <div class="mobilenav">
+        	<div class="dropdown">
+            	<img id="nav-dropdown" src="assets/images/mobile-nav-icon.png" />
+            </div>
+            <div id="nav-main" class="nav-list">
+            	<a href="index.php.html">
+                    <div class="nav-item"><p>Home</p></div>
+                </a>
+                
+				                
+                <div class="nav-item up"><p>Language</p></div>
+                <div class="nav-list">
+                    <div class="nav-item up"><p>Dictionary</p></div>
+                    <div class="nav-list">
+                        <a href="dictionary.php%3Fletter=A.html">
+                            <div class="nav-item"><p>Dragon-English</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=english.html">
+                            <div class="nav-item"><p>English-Dragon</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;lang=deutsch.html">
+                            <div class="nav-item"><p>Drachen-Deutsch</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=deutsch.html">
+                            <div class="nav-item"><p>Drachen-Deutsch</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;lang=francais.html">
+                            <div class="nav-item"><p>Dragon-Français</p></div>
+                        </a>
+                  		<a href="dictionary.php%3Fletter=A&amp;mode=francais.html">
+                            <div class="nav-item"><p>Français-Dragon</p></div>
+                        </a>
+                    </div>
+                    <div class="nav-item up"><p>Legacy Dictionary</p></div>
+                    <div class="nav-list">
+                        <a href="dictionary-legacy.php%3Fletter=A.html">
+                            <div class="nav-item"><p>Dragon-English</p></div>
+                        </a>
+                  		<a href="dictionary-legacy.php%3Fletter=A&amp;mode=english.html">
+                            <div class="nav-item"><p>English-Dragon</p></div>
+                        </a>
+                  		<a href="translate-legacy.php.html">
+                            <div class="nav-item"><p>Legacy Translator</p></div>
+                        </a>
+                  		<a href="search-legacy.php.html">
+                            <div class="nav-item"><p>Legacy Search</p></div>
+                        </a>
+                    </div>
+                    <a href="lesson1.php.html">
+                        <div class="nav-item"><p>Alphabet</p></div>
+                    </a>
+                    <a href="translate.php.html">
+                        <div class="nav-item"><p>Translator</p></div>
+                    </a>
+                    <a href="lesson1.php.html#3">
+                        <div class="nav-item"><p>Transcriber</p></div>
+                    </a>
+                    <a href="search.php.html">
+                        <div class="nav-item"><p>Search</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>Learn</p></div>
+                <div class="nav-list">
+                    <a href="lessons.php.html">
+                        <div class="nav-item"><p>Lessons</p></div>
+                    </a>
+                    <a href="library.php.html">
+                        <div class="nav-item"><p>Library</p></div>
+                    </a>
+                    <a href="https://www.memrise.com/course/183924/dovahzul-canon/">
+                        <div class="nav-item"><p>Memrise Course</p></div>
+                    </a>
+                    <a href="sikaav/index.html">
+                        <div class="nav-item"><p>Sikaav</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>Community</p></div>
+                <div class="nav-list">
+                    <a href="forums.php.html">
+                        <div class="nav-item"><p>Forums</p></div>
+                    </a>
+                    <a href="questions.php.html">
+                        <div class="nav-item"><p>Question Board</p></div>
+                    </a>
+					                    <a href="viewthread.php%3Fthread=390.html">
+                        <div class="nav-item"><p>Pel Pals</p></div>
+                    </a>
+                    <a href="memberslist.php.html">
+                        <div class="nav-item"><p>Members List</p></div>
+                    </a>
+                </div>
+                <div class="nav-item up"><p>About</p></div>
+                <div class="nav-list">
+                    <a href="about.php.html">
+                        <div class="nav-item"><p>About Thuum.org</p></div>
+                    </a>
+                    <a href="faq.php.html">
+                        <div class="nav-item"><p>FAQ</p></div>
+                    </a>
+                </div>
+                <a href="library.php.html">
+                    <div class="nav-item"><p>Library</p></div>
+                </a>
+                <a href="sitemap.php.html">
+                    <div class="nav-item"><p>Site Map</p></div>
+                </a>
+                                <a href="login.php.html">
+                    <div class="nav-item"><p>Login</p></div>
+                </a>
+                            </div>
+        </div>
+        
+        <div class="headingbar">
+        	<a href="message.php%3Fto=1.html" class="heading-content">
+            	<div class="square square-large square-t"></div>
+        		<h1>Thuum.org</h1>
+                <p>A community for the dragon language of <em>The Elder Scrolls V: Skyrim</em></p>
+            </a>
+        </div>
+        
+        <div class="mobile-header">
+        	<h1>Thuum.org</h1>
+            <p>A community for the dragon language of <em>The Elder Scrolls V: Skyrim</em></p>
+        </div>
+  <div class="content">
+<ul class="topnav">
+    <li><a href="index.php.html">Home</a></li>
+    <li>
+        <a href="dictionary.php%3Fletter=A.html">Language</a>
+        <ul class="subnav">
+            <li><a href="dictionary.php%3Fletter=A.html">Dictionary
+            <img src="assets/images/subscribed.png" style="position:relative; left:52px; top: 3px; border:0px;"/>
+            </a>
+                <ul class="subsubnav">
+                    <li><a href="dictionary.php%3Fletter=A.html">Dragon-English</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=english.html">English-Dragon</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;lang=deutsch.html">Drachen-Deutsch</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=deutsch.html">Deutsch-Drachen</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;lang=francais.html">Dragon-Français</a></li>
+                    <li><a href="dictionary.php%3Fletter=A&amp;mode=francais.html">Français-Dragon</a></li>
+                </ul>
+            </li>
+            <li><a href="dictionary-legacy.php%3Fletter=A.html">Legacy Dictionary
+            <img src="assets/images/subscribed.png" style="position:relative; left:5px; top: 3px; border:0px;"/>
+            </a>
+                <ul class="subsubnav">
+                    <li><a href="dictionary-legacy.php%3Fletter=A.html">Dragon-English</a></li>
+                    <li><a href="dictionary-legacy.php%3Fletter=A&amp;mode=english.html">English-Dragon</a></li>
+                    <li><a href="translate-legacy.php.html">Legacy Translator</a></li>
+                    <li><a href="search-legacy.php.html">Legacy Search</a></li>
+                </ul>
+            </li>
+            <li><a href="lesson1.php.html">Alphabet</a></li>
+            <li><a href="translate.php.html">Translator</a></li>
+            <li><a href="lesson1.php.html#3">Transcriber</a></li>
+            <li><a href="search.php.html">Search</a></li>
+        </ul>
+    </li>
+    <li>
+        <a href="lessons.php.html">Learn</a>
+        <ul class="subnav">
+            <li><a href="lessons.php.html">Lessons</a></li>
+            <li><a href="library.php.html">Library</a></li>
+            <li><a href="viewthread.php%3Fthread=455.html#">Games
+            <img src="assets/images/subscribed.png" style="position:relative; left:40px; top: 3px; border:0px;"/></a>
+            	<ul class="subsubnav">
+                	<li><a href="sikaav/index.html">Sikaav</a></li>
+                	<li><a href="forelnaar/index.html">Forelnaar</a></li>
+                    <li><a href="labyrinth.php.html">The Labyrinth</a></li>
+                </ul>
+            </li>
+            <li><a href="https://www.memrise.com/course/183924/dovahzul-canon/">Memrise Course</a></li>
+    	</ul>
+    </li>
+    <li>
+        <a href="forums.php.html">Community</a>
+        <ul class="subnav">
+            <li><a href="forums.php.html">Forums
+				<img src="assets/images/subscribed.png" style="position:relative; left:50px; top: 3px; border:0px;"/></a>
+                    <ul class="subsubnav">
+                        <li><a href="viewforum.php%3Fforum=2.html">Rules, FAQ & Help</a></li>
+                        <li><a href="viewforum.php%3Fforum=3.html">Site Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=4.html">Dragon Language Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=5.html">The Elder Scrolls General Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=10.html">International Translation Discussion</a></li>
+                        <li><a href="viewforum.php%3Fforum=14.html">Roleplay Forum</a></li>
+                        <li><a href="viewforum.php%3Fforum=6.html">The Hearth</a></li>
+                    </ul>
+                </li>
+            <li><a href="questions.php.html">Question Board</a></li>
+                            <li><a href="viewthread.php%3Fthread=390.html">Pel Pals</a></li>
+            <li><a href="memberslist.php.html">Members List</a></li>
+        </ul>
+    </li>
+    <li>
+    	<a href="about.php.html">About</a>
+        <ul class="subnav">
+            <li><a href="about.php.html">About Thuum.org</a></li>
+            <li><a href="faq.php.html">FAQ</a></li>
+        </ul>
+    </li>
+    <li>
+    	<a href="sitemap.php.html">Site Map</a>
+    </li>
+       
+              
+    	<li><a href="login.php%3Ferror=0.html">Login</a></li>  
+            </ul>
+    <div id="maincolumn">
+<script type="text/javascript">
+
+$(document).ready(function(){	
+	$("ul.topnav li ").mouseover(function() { //When trigger is clicked...
+		
+		//Following events are applied to the subnav itself (moving subnav up and down)
+		$(this).find("ul.subnav").show(); //Drop down the subnav on click
+
+		$(this).hover(function() {
+		}, function(){	
+			$(this).parent().find("ul.subnav").hide(); //When the mouse hovers out of the subnav, move it back up
+		});
+
+		//Following events are applied to the trigger (Hover events for the trigger)
+		}).hover(function() { 
+			$(this).addClass("subhover"); //On hover over, add class "subhover"
+		}, function(){	//On Hover Out
+			$(this).removeClass("subhover"); //On hover out, remove class "subhover"
+	});
+	
+	$(".subnav li ").mouseover(function() { //When trigger is clicked...
+		
+		//Following events are applied to the subnav itself (moving subnav up and down)
+		$(this).find("ul.subsubnav").show(); //Drop down the subnav on click
+
+		$(this).hover(function() {
+		}, function(){	
+			$(this).parent().find("ul.subsubnav").hide(); //When the mouse hovers out of the subnav, move it back up
+		});
+
+		//Following events are applied to the trigger (Hover events for the trigger)
+		}).hover(function() { 
+			$(this).addClass("subhover"); //On hover over, add class "subhover"
+		}, function(){	//On Hover Out
+			$(this).removeClass("subhover"); //On hover out, remove class "subhover"
+	});
+	
+	$("#nav-dropdown").click(function(){
+		if($("#nav-main").css("display") == "none"){
+			$("#nav-main").slideDown(250);
+		} else{
+			$("#nav-main").slideUp(250);
+		}
+	});
+	
+	$(".nav-item").click(function(){
+		$list = $(this).next();
+		if($list.attr("class") == "nav-list"){
+			if($list.css("display") == "none"){
+				$(this).removeClass("up");
+				$(this).addClass("down");
+				$list.slideDown(250);
+			} else{
+				$(this).removeClass("down");
+				$(this).addClass("up");
+				$list.slideUp(250);
+			}
+		}
+	});
+	
+	$(".notification-link").click(function(e){
+		e.preventDefault();
+		
+		$('<div id="modal"></div>').appendTo('body')
+			.html('<div id="content"><div id="msg-form"><p>Getting notifications...</p></div></div>')
+			.dialog({
+				modal: true, title: '', zIndex: 10000, autoOpen: true,
+				width: '480', resizable: false,
+				close: function (event, ui) {
+					$(this).remove();
+				}
+			});
+		
+		$.ajax({
+		   type: "POST",
+		   url: "ajax/get-notifications.php",
+		   success: function(data)
+		   {
+				$("#modal").dialog("close");
+				$('<div id="modal"></div>').appendTo('body')
+					.html('<div id="content"><div id="msg-form">'+data+'</div></div>')
+					.dialog({
+						modal: true, title: '', zIndex: 10000, autoOpen: true,
+						width: '480', resizable: false,
+						close: function (event, ui) {
+							$(this).remove();
+						}
+					});
+					
+				var notes = $(".ui-front #msg-form .notification").length;
+				
+				$(".total-notifications").each(function(){
+					var count = parseInt($(this).html());
+					count -= notes;
+					$(this).html(count);
+				});
+				
+				document.activeElement.blur();
+		   },
+		   error: function(){
+			   $(".ui-front #msg-form").html("An error occured while getting notifications. Please refresh and try again.");
+		   }
+		});
+		
+	});
+
+});
+</script>
+
+	<h1>Game dialog analysis</h1>
+
+<div class="forumtable">
+    	<div class="forumitem">
+            <a href="forums.php.html">Forums</a> >
+            <a href="viewforum.php%3Fforum=4.html">Dragon Language Discussion</a> ><a href="viewthread.php%3Fthread=455.html" > Game dialog analysis</a>        </div>
+</div>
+<div class="forumtable">
+    <div class="forumitem">
+    	<div style="text-align:right">
+        &nbsp;<span style="font-weight:bold; padding:5px; color:#111; background:#ccc;">1</span>&nbsp;        </div>
+    </div>
+</div>
+		<a name="5212"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/profiles/hiith_140302_1818_59.jpg" width="100" height="100"  /><br />
+                        <span id="postname5212" style="display: none"><a href="viewuser.php%3Fauthor=1123.html">hiith</a></span>
+                        <span id="postbody5212" style="display:none"><p>I&#39;ve been poking&nbsp;the game to see what aspects of the Dragon Tongue would fall out, and interesting things were discovered!</p><p>Here are my findings:</p><ul><li>Alduin says, &quot;Zu&#39;u lost kriaan hi ont, nu hin sille fen nahkip suleyki.&quot;, which is to say, &quot;I&#39;ve killed you once, now your souls will feed my power.&quot; (<a href="https://youtu.be/PRvbKgXjdbU?t=4m41s">CLICK HERE TO HEAR IT</a>)&nbsp;There are two interesting things here:<ul><li>In &quot;zu&#39;u lost kriaan&quot;, he uses both &quot;lost&quot; and &quot;-aan&quot;, both of which imply past tense, so this may be a redundancy?</li><li>The word &quot;hi&quot; is used to refer to multiple people, therefore replacing the non-canon &quot;hei&quot;.</li></ul></li><li>In the Dagonborn DLC, &nbsp;when&nbsp;Sahrotaar is commanded to attack, he states &quot;At once. Zu&#39;u fen al.&quot; (<a href="https://youtu.be/lHxRSGOknQ0?t=3m">CLICK HERE TO HEAR IT</a>) What intrigues me is the use of &quot;al&quot;, which seemed to mean &quot;destroy&quot;, &nbsp;though&nbsp;<a href="viewword.php%3Fword=16.html">we have it listed to mean &quot;destroyer&quot; (and have invented an erraneous word for &quot;destroy&quot;)</a>, though <a href="http://www.primagames.com/games/elder-scrolls-v-skyrim/primaguides/292/gameplay/8311/1">Prima Games Guide lists it as &quot;destroy&quot;</a>. Every other source, too, for that matter. This turns out&nbsp;to be&nbsp;just a falsehood in our dictionary.</li><li>This is hard to prove, but it seems that when a person or thing is neuter (neither male nor female) or&nbsp;if the gender is not known, then the masculine sense is assumed and&nbsp;used. For example, a dovah is referred to as &quot;rok&quot;, though dragons don&#39;t have a gender. I am looking for more evidence of this, and I will post more as I find more.</li></ul></span>
+                        <a href="viewuser.php%3Fauthor=1123.html">hiith</a>
+							<br/><span style="font-size:12px;">June 24, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>I&#39;ve been poking&nbsp;the game to see what aspects of the Dragon Tongue would fall out, and interesting things were discovered!</p><p>Here are my findings:</p><ul><li>Alduin says, &quot;Zu&#39;u lost kriaan hi ont, nu hin sille fen nahkip suleyki.&quot;, which is to say, &quot;I&#39;ve killed you once, now your souls will feed my power.&quot; (<a href="https://youtu.be/PRvbKgXjdbU?t=4m41s">CLICK HERE TO HEAR IT</a>)&nbsp;There are two interesting things here:<ul><li>In &quot;zu&#39;u lost kriaan&quot;, he uses both &quot;lost&quot; and &quot;-aan&quot;, both of which imply past tense, so this may be a redundancy?</li><li>The word &quot;hi&quot; is used to refer to multiple people, therefore replacing the non-canon &quot;hei&quot;.</li></ul></li><li>In the Dagonborn DLC, &nbsp;when&nbsp;Sahrotaar is commanded to attack, he states &quot;At once. Zu&#39;u fen al.&quot; (<a href="https://youtu.be/lHxRSGOknQ0?t=3m">CLICK HERE TO HEAR IT</a>) What intrigues me is the use of &quot;al&quot;, which seemed to mean &quot;destroy&quot;, &nbsp;though&nbsp;<a href="viewword.php%3Fword=16.html">we have it listed to mean &quot;destroyer&quot; (and have invented an erraneous word for &quot;destroy&quot;)</a>, though <a href="http://www.primagames.com/games/elder-scrolls-v-skyrim/primaguides/292/gameplay/8311/1">Prima Games Guide lists it as &quot;destroy&quot;</a>. Every other source, too, for that matter. This turns out&nbsp;to be&nbsp;just a falsehood in our dictionary.</li><li>This is hard to prove, but it seems that when a person or thing is neuter (neither male nor female) or&nbsp;if the gender is not known, then the masculine sense is assumed and&nbsp;used. For example, a dovah is referred to as &quot;rok&quot;, though dragons don&#39;t have a gender. I am looking for more evidence of this, and I will post more as I find more.</li></ul>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1123.html">
+                            <img class="thread-preview-img" src="http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/profiles/hiith_140302_1818_59.jpg" />
+                            <div>by hiith</div>
+                        </a>
+                        <div>June 24, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>I&#39;ve been poking&nbsp;the game to see what aspects of the Dragon Tongue would fall out, and interesting things were discovered!</p><p>Here are my findings:</p><ul><li>Alduin says, &quot;Zu&#39;u lost kriaan hi ont, nu hin sille fen nahkip suleyki.&quot;, which is to say, &quot;I&#39;ve killed you once, now your souls will feed my power.&quot; (<a href="https://youtu.be/PRvbKgXjdbU?t=4m41s">CLICK HERE TO HEAR IT</a>)&nbsp;There are two interesting things here:<ul><li>In &quot;zu&#39;u lost kriaan&quot;, he uses both &quot;lost&quot; and &quot;-aan&quot;, both of which imply past tense, so this may be a redundancy?</li><li>The word &quot;hi&quot; is used to refer to multiple people, therefore replacing the non-canon &quot;hei&quot;.</li></ul></li><li>In the Dagonborn DLC, &nbsp;when&nbsp;Sahrotaar is commanded to attack, he states &quot;At once. Zu&#39;u fen al.&quot; (<a href="https://youtu.be/lHxRSGOknQ0?t=3m">CLICK HERE TO HEAR IT</a>) What intrigues me is the use of &quot;al&quot;, which seemed to mean &quot;destroy&quot;, &nbsp;though&nbsp;<a href="viewword.php%3Fword=16.html">we have it listed to mean &quot;destroyer&quot; (and have invented an erraneous word for &quot;destroy&quot;)</a>, though <a href="http://www.primagames.com/games/elder-scrolls-v-skyrim/primaguides/292/gameplay/8311/1">Prima Games Guide lists it as &quot;destroy&quot;</a>. Every other source, too, for that matter. This turns out&nbsp;to be&nbsp;just a falsehood in our dictionary.</li><li>This is hard to prove, but it seems that when a person or thing is neuter (neither male nor female) or&nbsp;if the gender is not known, then the masculine sense is assumed and&nbsp;used. For example, a dovah is referred to as &quot;rok&quot;, though dragons don&#39;t have a gender. I am looking for more evidence of this, and I will post more as I find more.</li></ul>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="5213"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://tiarum.com/w/images/4/43/SR-achievement-Thu%27um_Master.png" width="100" height="100"  /><br />
+                        <span id="postname5213" style="display: none"><a href="viewuser.php%3Fauthor=1327.html">yaropolk</a></span>
+                        <span id="postbody5213" style="display:none"><blockquote>hiith<ul><li>Alduin says, &quot;Zu&#39;u lost kriaan hi ont, nu hin sille fen nahkip suleyki.&quot;<ul><li>In &quot;zu&#39;u lost kriaan&quot;, he uses both &quot;lost&quot; and &quot;-aan&quot;, both of which imply past tense, so this may be a redundancy?</li><li>The word &quot;hi&quot; is used to refer to multiple people, therefore replacing the non-canon &quot;hei&quot;.</li></ul></li></ul></blockquote><p>1) Past Continuous&nbsp;<br />Past Continuous Ð¾Ð±Ñ€Ð°Ð·ÑƒÐµÑ‚ÑÑ Ð¿Ñ€Ð¸ Ð¿Ð¾Ð¼Ð¾Ñ‰Ð¸ Ð²ÑÐ¿Ð¾Ð¼Ð¾Ð³Ð°Ñ‚ÐµÐ»ÑŒÐ½Ð¾Ð³Ð¾ Ð³Ð»Ð°Ð³Ð¾Ð»Ð° to be Ð² Ñ„Ð¾Ñ€Ð¼Ðµ Ð¿Ñ€Ð¾ÑˆÐµÐ´ÑˆÐµÐ³Ð¾ Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸ (was, were) &nbsp;Ð¸ Ñ„Ð¾Ñ€Ð¼Ñ‹ Ð¿Ñ€Ð¸Ñ‡Ð°ÑÑ‚Ð¸Ñ Ð½Ð°ÑÑ‚Ð¾ÑÑ‰ÐµÐ³Ð¾ Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸ (Present Participle) ÑÐ¼Ñ‹ÑÐ»Ð¾Ð²Ð¾Ð³Ð¾ Ð³Ð»Ð°Ð³Ð¾Ð»Ð°, Ñ‚. Ðµ. Ð³Ð»Ð°Ð³Ð¾Ð»Ð° Ñ Ð¾ÐºÐ¾Ð½Ñ‡Ð°Ð½Ð¸ÐµÐ¼ -ing:&nbsp;<br />I was working&nbsp;<br />We were working.&nbsp;</p><p>lost verd+aan = was/were kill+ing&nbsp;=&nbsp;lost&nbsp;kriaan</p><p>2) Hi -&nbsp;You (Formal)&nbsp;<br />Him -&nbsp;Your<br />Hin -&nbsp;Your (formal)&nbsp;</p><p>I understand here means you plural</p><p>&nbsp;</p></span>
+                        <a href="viewuser.php%3Fauthor=1327.html">yaropolk</a>
+							<br/><span style="font-size:12px;">June 24, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <blockquote>hiith<ul><li>Alduin says, &quot;Zu&#39;u lost kriaan hi ont, nu hin sille fen nahkip suleyki.&quot;<ul><li>In &quot;zu&#39;u lost kriaan&quot;, he uses both &quot;lost&quot; and &quot;-aan&quot;, both of which imply past tense, so this may be a redundancy?</li><li>The word &quot;hi&quot; is used to refer to multiple people, therefore replacing the non-canon &quot;hei&quot;.</li></ul></li></ul></blockquote><p>1) Past Continuous&nbsp;<br />Past Continuous Ð¾Ð±Ñ€Ð°Ð·ÑƒÐµÑ‚ÑÑ Ð¿Ñ€Ð¸ Ð¿Ð¾Ð¼Ð¾Ñ‰Ð¸ Ð²ÑÐ¿Ð¾Ð¼Ð¾Ð³Ð°Ñ‚ÐµÐ»ÑŒÐ½Ð¾Ð³Ð¾ Ð³Ð»Ð°Ð³Ð¾Ð»Ð° to be Ð² Ñ„Ð¾Ñ€Ð¼Ðµ Ð¿Ñ€Ð¾ÑˆÐµÐ´ÑˆÐµÐ³Ð¾ Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸ (was, were) &nbsp;Ð¸ Ñ„Ð¾Ñ€Ð¼Ñ‹ Ð¿Ñ€Ð¸Ñ‡Ð°ÑÑ‚Ð¸Ñ Ð½Ð°ÑÑ‚Ð¾ÑÑ‰ÐµÐ³Ð¾ Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸ (Present Participle) ÑÐ¼Ñ‹ÑÐ»Ð¾Ð²Ð¾Ð³Ð¾ Ð³Ð»Ð°Ð³Ð¾Ð»Ð°, Ñ‚. Ðµ. Ð³Ð»Ð°Ð³Ð¾Ð»Ð° Ñ Ð¾ÐºÐ¾Ð½Ñ‡Ð°Ð½Ð¸ÐµÐ¼ -ing:&nbsp;<br />I was working&nbsp;<br />We were working.&nbsp;</p><p>lost verd+aan = was/were kill+ing&nbsp;=&nbsp;lost&nbsp;kriaan</p><p>2) Hi -&nbsp;You (Formal)&nbsp;<br />Him -&nbsp;Your<br />Hin -&nbsp;Your (formal)&nbsp;</p><p>I understand here means you plural</p><p>&nbsp;</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1327.html">
+                            <img class="thread-preview-img" src="http://tiarum.com/w/images/4/43/SR-achievement-Thu%27um_Master.png" />
+                            <div>by yaropolk</div>
+                        </a>
+                        <div>June 24, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <blockquote>hiith<ul><li>Alduin says, &quot;Zu&#39;u lost kriaan hi ont, nu hin sille fen nahkip suleyki.&quot;<ul><li>In &quot;zu&#39;u lost kriaan&quot;, he uses both &quot;lost&quot; and &quot;-aan&quot;, both of which imply past tense, so this may be a redundancy?</li><li>The word &quot;hi&quot; is used to refer to multiple people, therefore replacing the non-canon &quot;hei&quot;.</li></ul></li></ul></blockquote><p>1) Past Continuous&nbsp;<br />Past Continuous Ð¾Ð±Ñ€Ð°Ð·ÑƒÐµÑ‚ÑÑ Ð¿Ñ€Ð¸ Ð¿Ð¾Ð¼Ð¾Ñ‰Ð¸ Ð²ÑÐ¿Ð¾Ð¼Ð¾Ð³Ð°Ñ‚ÐµÐ»ÑŒÐ½Ð¾Ð³Ð¾ Ð³Ð»Ð°Ð³Ð¾Ð»Ð° to be Ð² Ñ„Ð¾Ñ€Ð¼Ðµ Ð¿Ñ€Ð¾ÑˆÐµÐ´ÑˆÐµÐ³Ð¾ Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸ (was, were) &nbsp;Ð¸ Ñ„Ð¾Ñ€Ð¼Ñ‹ Ð¿Ñ€Ð¸Ñ‡Ð°ÑÑ‚Ð¸Ñ Ð½Ð°ÑÑ‚Ð¾ÑÑ‰ÐµÐ³Ð¾ Ð²Ñ€ÐµÐ¼ÐµÐ½Ð¸ (Present Participle) ÑÐ¼Ñ‹ÑÐ»Ð¾Ð²Ð¾Ð³Ð¾ Ð³Ð»Ð°Ð³Ð¾Ð»Ð°, Ñ‚. Ðµ. Ð³Ð»Ð°Ð³Ð¾Ð»Ð° Ñ Ð¾ÐºÐ¾Ð½Ñ‡Ð°Ð½Ð¸ÐµÐ¼ -ing:&nbsp;<br />I was working&nbsp;<br />We were working.&nbsp;</p><p>lost verd+aan = was/were kill+ing&nbsp;=&nbsp;lost&nbsp;kriaan</p><p>2) Hi -&nbsp;You (Formal)&nbsp;<br />Him -&nbsp;Your<br />Hin -&nbsp;Your (formal)&nbsp;</p><p>I understand here means you plural</p><p>&nbsp;</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="5216"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/oAqaFzQ.jpg" width="100" height="100"  /><br />
+                        <span id="postname5216" style="display: none"><a href="viewuser.php%3Fauthor=1.html">paarthurnax</a></span>
+                        <span id="postbody5216" style="display:none"><p>Great post hiith.</p><p>I think it&#39;s possible that Dovahzul&nbsp;<em>does&nbsp;</em>have a&nbsp;past tense form of verbs in <em>-aan</em>, but just doesn&#39;t use it very often. This makes it pretty much identical to English, but what&#39;s different is the removal of certain elements based on context.&nbsp;Consider the two canon examples, these are using translations directly from the dialogue file:</p><ul><li><i>Zu&#39;u lost kriaan hi ont.&nbsp;</i>&quot;I have killed you once.&quot;</li><li><i>Alduin sizaan midroti.</i> &quot;Alduin has lost my loyalty.&quot;</li></ul><p>In the first&nbsp;<em>lost&nbsp;</em>is kept and this is very literal. In the second, the way that I generally teach it,&nbsp;<em>lost&nbsp;</em>is cut so here&nbsp;<em>sizaan</em> on its own does mean &quot;have lost.&quot;</p><p>Then you might think to look for examples where&nbsp;<em>-aan</em> alone is used to mean simple past tense. This is seen most often in the Word Walls, specifically with&nbsp;<em>wahlaan</em>. &quot;<em>Nafni wahlaan qethsegol ...&nbsp;</em>&quot; &quot;Nafni raised this stone ... &quot; Paarthurnax also uses&nbsp;<em>wahlaan&nbsp;</em>as simple past tense in one line, &quot;<em>Alduin wahlaan daanii</em>,&quot; &quot;Alduin created his (own) doom.&quot; I can&#39;t seem to find verbs other than&nbsp;<em>wahlaan</em> that use&nbsp;<em>-aan</em>&nbsp;for the simple past tense.</p><p>I think using&nbsp;<em>-aan</em> is a way to indicate simple past tense but shouldn&#39;t be used very often.</p></span>
+                        <a href="viewuser.php%3Fauthor=1.html">paarthurnax</a>
+							<br/><span style="color:#e8a523; font-size:12px;">Administrator</span><br/><span style="font-size:12px;">June 25, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Great post hiith.</p><p>I think it&#39;s possible that Dovahzul&nbsp;<em>does&nbsp;</em>have a&nbsp;past tense form of verbs in <em>-aan</em>, but just doesn&#39;t use it very often. This makes it pretty much identical to English, but what&#39;s different is the removal of certain elements based on context.&nbsp;Consider the two canon examples, these are using translations directly from the dialogue file:</p><ul><li><i>Zu&#39;u lost kriaan hi ont.&nbsp;</i>&quot;I have killed you once.&quot;</li><li><i>Alduin sizaan midroti.</i> &quot;Alduin has lost my loyalty.&quot;</li></ul><p>In the first&nbsp;<em>lost&nbsp;</em>is kept and this is very literal. In the second, the way that I generally teach it,&nbsp;<em>lost&nbsp;</em>is cut so here&nbsp;<em>sizaan</em> on its own does mean &quot;have lost.&quot;</p><p>Then you might think to look for examples where&nbsp;<em>-aan</em> alone is used to mean simple past tense. This is seen most often in the Word Walls, specifically with&nbsp;<em>wahlaan</em>. &quot;<em>Nafni wahlaan qethsegol ...&nbsp;</em>&quot; &quot;Nafni raised this stone ... &quot; Paarthurnax also uses&nbsp;<em>wahlaan&nbsp;</em>as simple past tense in one line, &quot;<em>Alduin wahlaan daanii</em>,&quot; &quot;Alduin created his (own) doom.&quot; I can&#39;t seem to find verbs other than&nbsp;<em>wahlaan</em> that use&nbsp;<em>-aan</em>&nbsp;for the simple past tense.</p><p>I think using&nbsp;<em>-aan</em> is a way to indicate simple past tense but shouldn&#39;t be used very often.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/oAqaFzQ.jpg" />
+                            <div>by paarthurnax</div>
+                        </a>
+                        <div>June 25, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Great post hiith.</p><p>I think it&#39;s possible that Dovahzul&nbsp;<em>does&nbsp;</em>have a&nbsp;past tense form of verbs in <em>-aan</em>, but just doesn&#39;t use it very often. This makes it pretty much identical to English, but what&#39;s different is the removal of certain elements based on context.&nbsp;Consider the two canon examples, these are using translations directly from the dialogue file:</p><ul><li><i>Zu&#39;u lost kriaan hi ont.&nbsp;</i>&quot;I have killed you once.&quot;</li><li><i>Alduin sizaan midroti.</i> &quot;Alduin has lost my loyalty.&quot;</li></ul><p>In the first&nbsp;<em>lost&nbsp;</em>is kept and this is very literal. In the second, the way that I generally teach it,&nbsp;<em>lost&nbsp;</em>is cut so here&nbsp;<em>sizaan</em> on its own does mean &quot;have lost.&quot;</p><p>Then you might think to look for examples where&nbsp;<em>-aan</em> alone is used to mean simple past tense. This is seen most often in the Word Walls, specifically with&nbsp;<em>wahlaan</em>. &quot;<em>Nafni wahlaan qethsegol ...&nbsp;</em>&quot; &quot;Nafni raised this stone ... &quot; Paarthurnax also uses&nbsp;<em>wahlaan&nbsp;</em>as simple past tense in one line, &quot;<em>Alduin wahlaan daanii</em>,&quot; &quot;Alduin created his (own) doom.&quot; I can&#39;t seem to find verbs other than&nbsp;<em>wahlaan</em> that use&nbsp;<em>-aan</em>&nbsp;for the simple past tense.</p><p>I think using&nbsp;<em>-aan</em> is a way to indicate simple past tense but shouldn&#39;t be used very often.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="5217"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/oAqaFzQ.jpg" width="100" height="100"  /><br />
+                        <span id="postname5217" style="display: none"><a href="viewuser.php%3Fauthor=1.html">paarthurnax</a></span>
+                        <span id="postbody5217" style="display:none"><p><em>Al&nbsp;</em>as &quot;destroy&quot; is interesting and does make things simpler. I&#39;ve edited our invented word&nbsp;<em>ald&nbsp;</em>to&nbsp;<em>al</em>, now canon. Prima Game&#39;s print version of the guide does list&nbsp;<em>al&nbsp;</em>as &quot;destroyer&quot; as well, so we will also keep that definition.</p></span>
+                        <a href="viewuser.php%3Fauthor=1.html">paarthurnax</a>
+							<br/><span style="color:#e8a523; font-size:12px;">Administrator</span><br/><span style="font-size:12px;">June 25, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p><em>Al&nbsp;</em>as &quot;destroy&quot; is interesting and does make things simpler. I&#39;ve edited our invented word&nbsp;<em>ald&nbsp;</em>to&nbsp;<em>al</em>, now canon. Prima Game&#39;s print version of the guide does list&nbsp;<em>al&nbsp;</em>as &quot;destroyer&quot; as well, so we will also keep that definition.</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/oAqaFzQ.jpg" />
+                            <div>by paarthurnax</div>
+                        </a>
+                        <div>June 25, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p><em>Al&nbsp;</em>as &quot;destroy&quot; is interesting and does make things simpler. I&#39;ve edited our invented word&nbsp;<em>ald&nbsp;</em>to&nbsp;<em>al</em>, now canon. Prima Game&#39;s print version of the guide does list&nbsp;<em>al&nbsp;</em>as &quot;destroyer&quot; as well, so we will also keep that definition.</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="5226"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/profiles/hiith_140302_1818_59.jpg" width="100" height="100"  /><br />
+                        <span id="postname5226" style="display: none"><a href="viewuser.php%3Fauthor=1123.html">hiith</a></span>
+                        <span id="postbody5226" style="display:none"><p>When fighting Alduin on The Throught of The World, he states &quot;Maar saraan ko Sovngarde.&quot;, which is to say, &quot;Terror awaits (for you) in Sovngarde.&quot; (<a href="https://youtu.be/wkzyAOvTaAs?t=1m31s">CLICK HERE TO HEAR IT</a>) What is interesting about this is that it indicates that the Dovahzul word for &quot;Sovngarde&quot; is still &quot;Sovngarde&quot;, since this statement is in the Dragon Tongue. (submitted)</p></span>
+                        <a href="viewuser.php%3Fauthor=1123.html">hiith</a>
+							<br/><span style="font-size:12px;">June 25, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>When fighting Alduin on The Throught of The World, he states &quot;Maar saraan ko Sovngarde.&quot;, which is to say, &quot;Terror awaits (for you) in Sovngarde.&quot; (<a href="https://youtu.be/wkzyAOvTaAs?t=1m31s">CLICK HERE TO HEAR IT</a>) What is interesting about this is that it indicates that the Dovahzul word for &quot;Sovngarde&quot; is still &quot;Sovngarde&quot;, since this statement is in the Dragon Tongue. (submitted)</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1123.html">
+                            <img class="thread-preview-img" src="http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/profiles/hiith_140302_1818_59.jpg" />
+                            <div>by hiith</div>
+                        </a>
+                        <div>June 25, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>When fighting Alduin on The Throught of The World, he states &quot;Maar saraan ko Sovngarde.&quot;, which is to say, &quot;Terror awaits (for you) in Sovngarde.&quot; (<a href="https://youtu.be/wkzyAOvTaAs?t=1m31s">CLICK HERE TO HEAR IT</a>) What is interesting about this is that it indicates that the Dovahzul word for &quot;Sovngarde&quot; is still &quot;Sovngarde&quot;, since this statement is in the Dragon Tongue. (submitted)</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="5230"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/profiles/hiith_140302_1818_59.jpg" width="100" height="100"  /><br />
+                        <span id="postname5230" style="display: none"><a href="viewuser.php%3Fauthor=1123.html">hiith</a></span>
+                        <span id="postbody5230" style="display:none"><p>And even more things! ***SPOILER ALERT***</p><ul><li>When fighting Alduin for the last time, he states &quot;Nust wo ni qiilaan fen kos duaan.&quot;, which is to say, &quot;They who (do)&nbsp;not bow will be devoured.&quot; (<a href="https://youtu.be/SFLYHGchYWU?t=5m15s">AS CAN BE SEEN HERE</a>&nbsp;though you can&#39;t hear it in the vid:/ )&nbsp;What stands out in this is &quot;duaan&quot;, which here means &quot;devoured&quot;, yet <a href="viewword.php%3Fword=63&amp;mode=dragon.html">we have it listed to mean &quot;devourer&quot;, non-canonically</a>.</li><li>Odahviing, in conversation while trapped, states &quot;zu&#39;u lost ofan hi laan... now that I have answered your question, you will allow me to go free?&quot;. (<a href="https://youtu.be/PDgKydhEKZA?t=4m58s">CLICK HERE TO HEAR IT WITH A FUNNY COMMENT</a>)&nbsp;I&#39;m interested in his&nbsp;use of &quot;laan&quot;: he uses it as a noun. We have it listed to be &quot;inquirey&quot;, but it seems that he may be using it to mean &quot;question&quot; (the dragonborn had asked a question prior to this), which seems to be backed up by his English follow-up explaination, &quot;now that I have answered your question&quot;. This could mean that &quot;laan&quot; also encompasses the meanings of the non-canon &quot;luaan&quot;.</li><li>When you agree to free him,&nbsp;Odahviing states &quot;Onikaan koraav gein miraad.&quot; (<a href="https://youtu.be/PDgKydhEKZA?t=4m55s">CAN BE SEEN HERE</a>, though he impatiently skips the line half-way through) What interests me is &quot;miraad&quot;. one &quot;i&quot;. It seems to mean choice/option/way/path(metaphorically), and to be related to &quot;miiraad&quot;, &quot;door/doorway&quot;. &nbsp;(I submitted &quot;miraad&quot;.) Yay! new canon words! I always wanted to find some.</li></ul></span>
+                        <a href="viewuser.php%3Fauthor=1123.html">hiith</a>
+							<br/><span style="font-size:12px;">June 25, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>And even more things! ***SPOILER ALERT***</p><ul><li>When fighting Alduin for the last time, he states &quot;Nust wo ni qiilaan fen kos duaan.&quot;, which is to say, &quot;They who (do)&nbsp;not bow will be devoured.&quot; (<a href="https://youtu.be/SFLYHGchYWU?t=5m15s">AS CAN BE SEEN HERE</a>&nbsp;though you can&#39;t hear it in the vid:/ )&nbsp;What stands out in this is &quot;duaan&quot;, which here means &quot;devoured&quot;, yet <a href="viewword.php%3Fword=63&amp;mode=dragon.html">we have it listed to mean &quot;devourer&quot;, non-canonically</a>.</li><li>Odahviing, in conversation while trapped, states &quot;zu&#39;u lost ofan hi laan... now that I have answered your question, you will allow me to go free?&quot;. (<a href="https://youtu.be/PDgKydhEKZA?t=4m58s">CLICK HERE TO HEAR IT WITH A FUNNY COMMENT</a>)&nbsp;I&#39;m interested in his&nbsp;use of &quot;laan&quot;: he uses it as a noun. We have it listed to be &quot;inquirey&quot;, but it seems that he may be using it to mean &quot;question&quot; (the dragonborn had asked a question prior to this), which seems to be backed up by his English follow-up explaination, &quot;now that I have answered your question&quot;. This could mean that &quot;laan&quot; also encompasses the meanings of the non-canon &quot;luaan&quot;.</li><li>When you agree to free him,&nbsp;Odahviing states &quot;Onikaan koraav gein miraad.&quot; (<a href="https://youtu.be/PDgKydhEKZA?t=4m55s">CAN BE SEEN HERE</a>, though he impatiently skips the line half-way through) What interests me is &quot;miraad&quot;. one &quot;i&quot;. It seems to mean choice/option/way/path(metaphorically), and to be related to &quot;miiraad&quot;, &quot;door/doorway&quot;. &nbsp;(I submitted &quot;miraad&quot;.) Yay! new canon words! I always wanted to find some.</li></ul>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1123.html">
+                            <img class="thread-preview-img" src="http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/profiles/hiith_140302_1818_59.jpg" />
+                            <div>by hiith</div>
+                        </a>
+                        <div>June 25, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>And even more things! ***SPOILER ALERT***</p><ul><li>When fighting Alduin for the last time, he states &quot;Nust wo ni qiilaan fen kos duaan.&quot;, which is to say, &quot;They who (do)&nbsp;not bow will be devoured.&quot; (<a href="https://youtu.be/SFLYHGchYWU?t=5m15s">AS CAN BE SEEN HERE</a>&nbsp;though you can&#39;t hear it in the vid:/ )&nbsp;What stands out in this is &quot;duaan&quot;, which here means &quot;devoured&quot;, yet <a href="viewword.php%3Fword=63&amp;mode=dragon.html">we have it listed to mean &quot;devourer&quot;, non-canonically</a>.</li><li>Odahviing, in conversation while trapped, states &quot;zu&#39;u lost ofan hi laan... now that I have answered your question, you will allow me to go free?&quot;. (<a href="https://youtu.be/PDgKydhEKZA?t=4m58s">CLICK HERE TO HEAR IT WITH A FUNNY COMMENT</a>)&nbsp;I&#39;m interested in his&nbsp;use of &quot;laan&quot;: he uses it as a noun. We have it listed to be &quot;inquirey&quot;, but it seems that he may be using it to mean &quot;question&quot; (the dragonborn had asked a question prior to this), which seems to be backed up by his English follow-up explaination, &quot;now that I have answered your question&quot;. This could mean that &quot;laan&quot; also encompasses the meanings of the non-canon &quot;luaan&quot;.</li><li>When you agree to free him,&nbsp;Odahviing states &quot;Onikaan koraav gein miraad.&quot; (<a href="https://youtu.be/PDgKydhEKZA?t=4m55s">CAN BE SEEN HERE</a>, though he impatiently skips the line half-way through) What interests me is &quot;miraad&quot;. one &quot;i&quot;. It seems to mean choice/option/way/path(metaphorically), and to be related to &quot;miiraad&quot;, &quot;door/doorway&quot;. &nbsp;(I submitted &quot;miraad&quot;.) Yay! new canon words! I always wanted to find some.</li></ul>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="5236"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/oAqaFzQ.jpg" width="100" height="100"  /><br />
+                        <span id="postname5236" style="display: none"><a href="viewuser.php%3Fauthor=1.html">paarthurnax</a></span>
+                        <span id="postbody5236" style="display:none"><p><em>-aan&nbsp;</em>is used in a lot of canon words in the same way&nbsp;<em>-iik</em> is. See&nbsp;<em>tovitaan</em>,&nbsp;<em>fahluaan</em>,&nbsp;<em>krivaan</em>,&nbsp;and&nbsp;<em>ronaan</em>. This is the basis of&nbsp;<em>duaan</em>, it could mean both &quot;devourer&quot; or &quot;devoured&quot; in the same way that&nbsp;<em>tovitaan</em> can mean &quot;seaker&quot; or &quot;sought&quot; depending on context.</p><p><em>laan&nbsp;</em>could have been used as a noun before meaning &quot;want&quot; or &quot;request,&quot; we had the separate word&nbsp;<em>luaan</em> meaning &quot;to ask&quot; and &quot;question.&quot; This is all in&nbsp;<em>laan&nbsp;</em>now.</p><p>The dialogue file translates&nbsp;<em>Onikaan koraav gein miraad&nbsp;</em>as &quot;Wisdom sees the one doorway.&quot; M<em>iraad&nbsp;</em>is likely just a typo of&nbsp;<em>miiraad</em> rather than a separate word. I&#39;ve added it anyhow as an &quot;alternate spelling.&quot;</p></span>
+                        <a href="viewuser.php%3Fauthor=1.html">paarthurnax</a>
+							<br/><span style="color:#e8a523; font-size:12px;">Administrator</span><br/><span style="font-size:12px;">June 26, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p><em>-aan&nbsp;</em>is used in a lot of canon words in the same way&nbsp;<em>-iik</em> is. See&nbsp;<em>tovitaan</em>,&nbsp;<em>fahluaan</em>,&nbsp;<em>krivaan</em>,&nbsp;and&nbsp;<em>ronaan</em>. This is the basis of&nbsp;<em>duaan</em>, it could mean both &quot;devourer&quot; or &quot;devoured&quot; in the same way that&nbsp;<em>tovitaan</em> can mean &quot;seaker&quot; or &quot;sought&quot; depending on context.</p><p><em>laan&nbsp;</em>could have been used as a noun before meaning &quot;want&quot; or &quot;request,&quot; we had the separate word&nbsp;<em>luaan</em> meaning &quot;to ask&quot; and &quot;question.&quot; This is all in&nbsp;<em>laan&nbsp;</em>now.</p><p>The dialogue file translates&nbsp;<em>Onikaan koraav gein miraad&nbsp;</em>as &quot;Wisdom sees the one doorway.&quot; M<em>iraad&nbsp;</em>is likely just a typo of&nbsp;<em>miiraad</em> rather than a separate word. I&#39;ve added it anyhow as an &quot;alternate spelling.&quot;</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/oAqaFzQ.jpg" />
+                            <div>by paarthurnax</div>
+                        </a>
+                        <div>June 26, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p><em>-aan&nbsp;</em>is used in a lot of canon words in the same way&nbsp;<em>-iik</em> is. See&nbsp;<em>tovitaan</em>,&nbsp;<em>fahluaan</em>,&nbsp;<em>krivaan</em>,&nbsp;and&nbsp;<em>ronaan</em>. This is the basis of&nbsp;<em>duaan</em>, it could mean both &quot;devourer&quot; or &quot;devoured&quot; in the same way that&nbsp;<em>tovitaan</em> can mean &quot;seaker&quot; or &quot;sought&quot; depending on context.</p><p><em>laan&nbsp;</em>could have been used as a noun before meaning &quot;want&quot; or &quot;request,&quot; we had the separate word&nbsp;<em>luaan</em> meaning &quot;to ask&quot; and &quot;question.&quot; This is all in&nbsp;<em>laan&nbsp;</em>now.</p><p>The dialogue file translates&nbsp;<em>Onikaan koraav gein miraad&nbsp;</em>as &quot;Wisdom sees the one doorway.&quot; M<em>iraad&nbsp;</em>is likely just a typo of&nbsp;<em>miiraad</em> rather than a separate word. I&#39;ve added it anyhow as an &quot;alternate spelling.&quot;</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="5240"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/profiles/hiith_140302_1818_59.jpg" width="100" height="100"  /><br />
+                        <span id="postname5240" style="display: none"><a href="viewuser.php%3Fauthor=1123.html">hiith</a></span>
+                        <span id="postbody5240" style="display:none"><p>Before flying to Skuldafn, Odahviing states &quot;Amativ! Mu bo kotin stinselok.&quot;&nbsp;<a href="https://youtu.be/5f44jkBimXU?t=1m29s">HERE</a>.<br />It states that you two will fly into &quot;stinselok&quot;, which doesn&#39;t make sense in the context if &quot;stin&quot; is only an adjective. I&#39;ve had two theories about this, with evidence against both.</p><ol><li>Stinselok is the name for Skuldafn: this is disproved because it is not capitalized in the captions.</li><li>Stin is also a noun (freedom): Prima Games Guide explicitly states that stin is an adjective</li></ol><p>I&#39;d like to know what&#39;s going on here. Can anybody explain?</p></span>
+                        <a href="viewuser.php%3Fauthor=1123.html">hiith</a>
+							<br/><span style="font-size:12px;">June 26, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>Before flying to Skuldafn, Odahviing states &quot;Amativ! Mu bo kotin stinselok.&quot;&nbsp;<a href="https://youtu.be/5f44jkBimXU?t=1m29s">HERE</a>.<br />It states that you two will fly into &quot;stinselok&quot;, which doesn&#39;t make sense in the context if &quot;stin&quot; is only an adjective. I&#39;ve had two theories about this, with evidence against both.</p><ol><li>Stinselok is the name for Skuldafn: this is disproved because it is not capitalized in the captions.</li><li>Stin is also a noun (freedom): Prima Games Guide explicitly states that stin is an adjective</li></ol><p>I&#39;d like to know what&#39;s going on here. Can anybody explain?</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1123.html">
+                            <img class="thread-preview-img" src="http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/profiles/hiith_140302_1818_59.jpg" />
+                            <div>by hiith</div>
+                        </a>
+                        <div>June 26, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>Before flying to Skuldafn, Odahviing states &quot;Amativ! Mu bo kotin stinselok.&quot;&nbsp;<a href="https://youtu.be/5f44jkBimXU?t=1m29s">HERE</a>.<br />It states that you two will fly into &quot;stinselok&quot;, which doesn&#39;t make sense in the context if &quot;stin&quot; is only an adjective. I&#39;ve had two theories about this, with evidence against both.</p><ol><li>Stinselok is the name for Skuldafn: this is disproved because it is not capitalized in the captions.</li><li>Stin is also a noun (freedom): Prima Games Guide explicitly states that stin is an adjective</li></ol><p>I&#39;d like to know what&#39;s going on here. Can anybody explain?</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="5241"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://i.imgur.com/oAqaFzQ.jpg" width="100" height="100"  /><br />
+                        <span id="postname5241" style="display: none"><a href="viewuser.php%3Fauthor=1.html">paarthurnax</a></span>
+                        <span id="postbody5241" style="display:none"><p>The translation in the dialogue file is:</p><blockquote><p>Mu bo kotin stinselok! = <div style="font-family:dragonscript;" title="QUOTE">QUOTE</div>Onward! We fly into the sky&#39;s freedom.<div style="font-family:dragonscript;" title="QUOTE">QUOTE</div></p></blockquote><p>So it would appear that&nbsp;<em>stin&nbsp;</em>also means &quot;freedom.&quot; This doesn&#39;t necessarily contradict Prima Games Guide. I think what it means there is that&nbsp;<em>stin&nbsp;</em>doesn&#39;t mean the verb &quot;to free.&quot;</p></span>
+                        <a href="viewuser.php%3Fauthor=1.html">paarthurnax</a>
+							<br/><span style="color:#e8a523; font-size:12px;">Administrator</span><br/><span style="font-size:12px;">June 26, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <p>The translation in the dialogue file is:</p><blockquote><p>Mu bo kotin stinselok! = <div style="font-family:dragonscript;" title="QUOTE">QUOTE</div>Onward! We fly into the sky&#39;s freedom.<div style="font-family:dragonscript;" title="QUOTE">QUOTE</div></p></blockquote><p>So it would appear that&nbsp;<em>stin&nbsp;</em>also means &quot;freedom.&quot; This doesn&#39;t necessarily contradict Prima Games Guide. I think what it means there is that&nbsp;<em>stin&nbsp;</em>doesn&#39;t mean the verb &quot;to free.&quot;</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1.html">
+                            <img class="thread-preview-img" src="http://i.imgur.com/oAqaFzQ.jpg" />
+                            <div>by paarthurnax</div>
+                        </a>
+                        <div>June 26, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <p>The translation in the dialogue file is:</p><blockquote><p>Mu bo kotin stinselok! = <div style="font-family:dragonscript;" title="QUOTE">QUOTE</div>Onward! We fly into the sky&#39;s freedom.<div style="font-family:dragonscript;" title="QUOTE">QUOTE</div></p></blockquote><p>So it would appear that&nbsp;<em>stin&nbsp;</em>also means &quot;freedom.&quot; This doesn&#39;t necessarily contradict Prima Games Guide. I think what it means there is that&nbsp;<em>stin&nbsp;</em>doesn&#39;t mean the verb &quot;to free.&quot;</p>                    </div>
+                </div>
+                                </div>
+        </div>
+			<a name="5243"></a>
+        <div class="forumtable">
+                <div class="forumitem">
+                <table class="desktop">
+                	<tr>
+                        <td valign="top">
+                        <img src="http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/profiles/hiith_140302_1818_59.jpg" width="100" height="100"  /><br />
+                        <span id="postname5243" style="display: none"><a href="viewuser.php%3Fauthor=1123.html">hiith</a></span>
+                        <span id="postbody5243" style="display:none"><blockquote><a href="viewuser.php%3Fauthor=1.html">paarthurnax</a><p>This doesn&#39;t necessarily contradict Prima Games Guide. I think what it means there is that&nbsp;stin&nbsp;doesn&#39;t mean the verb &quot;to free.&quot;</p></blockquote><p>Yes, this makes sense now!</p></span>
+                        <a href="viewuser.php%3Fauthor=1123.html">hiith</a>
+							<br/><span style="font-size:12px;">June 26, 2014</span>                        </td>
+                        <td class="post-content" valign="top" style="padding-left:10px;">
+                        	 <blockquote><a href="viewuser.php%3Fauthor=1.html">paarthurnax</a><p>This doesn&#39;t necessarily contradict Prima Games Guide. I think what it means there is that&nbsp;stin&nbsp;doesn&#39;t mean the verb &quot;to free.&quot;</p></blockquote><p>Yes, this makes sense now!</p>                        </td>
+                    </tr>
+                </table>
+                <div class="mobile">
+                    <div class="mobile-thread-preview post">
+                        <a href="viewuser.php%3Fauthor=1123.html">
+                            <img class="thread-preview-img" src="http://d2rhekw5qr4gcj.cloudfront.net/img/100sqf/from/uploads/profiles/hiith_140302_1818_59.jpg" />
+                            <div>by hiith</div>
+                        </a>
+                        <div>June 26, 2014</div>
+                        <div class="clear:both;"></div>
+                    </div>
+                    <div class="post-content">
+						 <blockquote><a href="viewuser.php%3Fauthor=1.html">paarthurnax</a><p>This doesn&#39;t necessarily contradict Prima Games Guide. I think what it means there is that&nbsp;stin&nbsp;doesn&#39;t mean the verb &quot;to free.&quot;</p></blockquote><p>Yes, this makes sense now!</p>                    </div>
+                </div>
+                                </div>
+        </div>
+	<p>This thread is more than 6 months old and is no longer open to new posts. If you have a topic you want to discuss, consider starting a new thread. Contact the administrator for assistance if you are the author of this thread.</p><script type="text/javascript">
+function replyToPost(nameelement, postelement){
+	var namehtml = document.getElementById(nameelement).innerHTML;
+	
+	$("#"+postelement + " blockquote").remove();
+	
+	var $post = $(".forumtable #"+postelement).clone();
+	$post.remove("blockquote");
+	
+	var posthtml = $post.html();
+	location.hash = "";
+	location.hash = "reply";
+
+if($(window).width() > 800){
+	document.getElementById('postspan').innerHTML = '<textarea name="body" id="postreply"><blockquote>' + namehtml + '<br />' + posthtml + '</blockquote><br /></textarea>';
+	CKEDITOR.replace( 'body', {
+		  uiColor : '#0B0B0B'});
+	CKEDITOR.on('instanceReady', function(e) {
+		// First time
+		e.editor.document.getBody().setStyle('background-color', '#0b0b0b');
+		e.editor.document.getBody().setStyle('color', '#a3a3a3');
+		e.editor.document.getBody().setStyle('font', '100%/1.4 "Palatino Linotype", "Book Antiqua", Palatino, serif');
+		// in case the user switches to source and back
+		e.editor.on('contentDom', function() {
+			e.editor.document.getBody().setStyle('background-color', '#0b0b0b');
+			e.editor.document.getBody().setStyle('color', '#a3a3a3');
+			e.editor.document.getBody().setStyle('font', '100%/1.4 "Palatino Linotype", "Book Antiqua", Palatino, serif');
+		});
+	});
+	} else{
+		document.getElementById('postreply').innerHTML = '@' + $(namehtml).html() + ' ';
+	}
+}
+
+function makesureDelete() {
+  if (confirm('Are you sure you want to delete this thread?  This will entirely remove the thread and all associated posts from the database.')) {
+    document.getElementById('editthreadform').action = "transact-thread.php?action=Delete%20Thread"
+    document.getElementById('editthreadform').submit();
+  }
+}
+function validatePost(){
+	var valid = true;
+	var error = "";
+	
+	if(CKEDITOR.instances.postreply){
+		if(CKEDITOR.instances.postreply.getData() == ""){
+			error = "Please enter text for your post";
+			valid = false;
+		}
+	} else{
+		if(document.getElementById("postreply").value == ""){
+			error = "Please enter text for your post";
+			valid = false;
+		}
+	}
+
+	if(! valid){
+		document.getElementById('errorText').innerHTML = '<div class="forumtable"><div class="forumitem">' + error + '</div></div>';
+	}
+	
+	if(valid){
+		window.onbeforeunload = null;
+		document.getElementById('newpost').target = "";
+		document.getElementById('newpost').action = "transact-thread.php?action=Post"
+		document.getElementById('newpost').submit();
+	}
+}
+
+function previewPost(){
+	document.getElementById('newpost').action = "previewpost.php"
+	document.getElementById('newpost').target = "_blank";
+	document.getElementById('newpost').submit();
+}
+
+/* Safety net for posts in progress */
+
+var confirmOnPageExit = function (e) 
+{
+	e = e || window.event;
+	
+	var postInProgress = false;
+	
+	if(CKEDITOR.instances.postreply){
+		if(CKEDITOR.instances.postreply.getData() != ""){
+			postInProgress = true;
+		}
+	} else{
+		if(document.getElementById("postreply").value != ""){
+			postInProgress = true;
+		}
+	}
+	
+	if(postInProgress){
+		var message = "If you leave this page, your post in progress will be lost.";
+		if (e) 
+		{
+			e.returnValue = message;
+		}
+		return message;
+	}
+};
+
+window.onbeforeunload = confirmOnPageExit;
+
+$(document).ready(function(){
+	
+	//Dragonscript conversion
+	$(".post-content").each(function(){
+		var content = $(this).html();
+		
+		content = content.replace(/\[/gi, '<span class="dragonspan" style="font-family:dragonscript">');
+		content = content.replace(/\]/gi, '</span>');
+		
+		$(this).html(content);
+		
+		$(this).find(".dragonspan").each(function(){
+			var text = $(this).html();
+			var dragonText = text.replace("", ""); //set by value
+			
+			dragonText = dragonText.replace(/aa/gi, "1");
+			dragonText = dragonText.replace(/ei/gi, "2");
+			dragonText = dragonText.replace(/ii/gi, "3");
+			dragonText = dragonText.replace(/ah/gi, "4");
+			dragonText = dragonText.replace(/uu/gi, "5");
+			dragonText = dragonText.replace(/u'u/gi, "5");
+			dragonText = dragonText.replace(/ur/gi, "6");
+			dragonText = dragonText.replace(/ir/gi, "7");
+			dragonText = dragonText.replace(/oo/gi, "8");
+			dragonText = dragonText.replace(/ey/gi, "9");
+			
+			$(this).html(dragonText);
+			$(this).attr("title", text);			
+		});
+		
+	});
+	
+});
+</script>
+    <br style="clear:both" />
+
+</div>
+</div>
+<div class="footer-new">
+	<div class="footer-tile">
+    	<h3>Language</h3>
+        <ul>
+        	<li><a href="dictionary.php%3Fletter=A.html">Dictionary</a></li>
+            <li><a href="lesson1.php.html">Alphabet</a></li>
+            <li><a href="library.php.html">Library</a></li>
+            <li><a href="lessons.php.html">Learn</a></li>
+        </ul>
+    </div>
+	<div class="footer-tile tile-middle">
+    	<h3>Community</h3>
+        <ul>
+        	<li><a href="forums.php.html">Forums</a></li>
+            <li><a href="questions.php.html">Question Board</a></li>
+            <li><a href="memberslist.php.html">Members List</a></li>
+			<li><a href="privacy-policy.php.html">Privacy Policy</a></li>
+            <li><a href="useraccount.php%3Ferror=0.html">Sign up</a></li>
+        </ul>
+    </div>
+	<div class="footer-tile">
+		<h3>Social</h3>
+		<div class="footer-social"><a href="https://www.facebook.com/Thuumorg"><img src="assets/images/facebook.png" height="32" width="32" /></a>
+        </div>
+		<div class="footer-social"><a href="https://diaryofadragonborn.tumblr.com"><img src="assets/images/tumblr.png" height="32" width="32" /></a>
+        </div>
+		<div class="footer-social"><a href="https://twitter.com/thuumorg"><img src="assets/images/twitter.png" height="32" width="32" /></a>
+        </div>
+    </div>
+    <p>This is an independent site and is not affiliated with Bethesda Softworks, LLC<br/>Background art by <a href="https://www.videogamesartwork.com/games/elder-scrolls-v-skyrim/barrow-entrance" target="_blank">Adam Adamowicz</a></p>
+    </div>
+</div>
+</body>
+
+</html>
